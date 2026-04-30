@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u7D42\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -308,6 +308,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 453b9c5b364bae348a24b42e5260ffe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
+  targetImage: {fileID: 0}
+  newSprite: {fileID: 0}
 --- !u!114 &217798569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -454,6 +456,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 453b9c5b364bae348a24b42e5260ffe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
+  targetImage: {fileID: 0}
+  newSprite: {fileID: 0}
 --- !u!114 &326073137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -831,6 +835,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 453b9c5b364bae348a24b42e5260ffe9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneController
+  targetImage: {fileID: 0}
+  newSprite: {fileID: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1053,8 +1059,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B9\u30BF\u30FC\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1327,8 +1333,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AE\u30E3\u30E9\u30EA\u30FC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1570,8 +1576,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C8\u30EA\u30BA\u30E0\u30C9\u30A5\u30AB\u30EB\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: e7eb0b22ef2b9ce41bcdd4f9465c94f0, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

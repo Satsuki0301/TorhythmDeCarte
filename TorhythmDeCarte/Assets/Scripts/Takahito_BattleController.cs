@@ -16,7 +16,7 @@ public class Takahito_BattleContolre : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        turnButton.onClick.AddListener(turnManagement);
+        //turnButton.onClick.AddListener(turnManagement);
     }
 
     // Update is called once per frame
@@ -25,14 +25,14 @@ public class Takahito_BattleContolre : MonoBehaviour
         
     }
 
-    void turnManagement()
-    {
-        Debug.Log("ターン終了");
-        for (int i = 0; i < Takahito_DeckController.; i++)
-        {
-            Spawn();
-        }
-    }
+    //void turnManagement()
+    //{
+    //    Debug.Log("ターン終了");
+    //    for (int i = 0; i < Takahito_DeckController.; i++)
+    //    {
+    //        //Spawn();
+    //    }
+    //}
 
 
 }
