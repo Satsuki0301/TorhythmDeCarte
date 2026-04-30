@@ -1196,8 +1196,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ~~ Torhythm De Carte ~~
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
