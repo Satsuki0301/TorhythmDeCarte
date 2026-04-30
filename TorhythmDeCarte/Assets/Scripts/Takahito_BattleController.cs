@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class Takahito_BattleContolre : MonoBehaviour
@@ -10,29 +11,39 @@ public class Takahito_BattleContolre : MonoBehaviour
      * 
      */
     [SerializeField] Button turnButton;
+    [SerializeField] Takahito_DeckController deckController;
+    [SerializeField] Takahito_HandController handController;
+    private int drawInt; 
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //turnButton.onClick.AddListener(turnManagement);
+        //DeckController = GetComponent<Takahito_DeckController>();
+        turnButton.onClick.AddListener(turnManagement);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            deckController.TurnStartHand(1);
+        }
     }
 
-    //void turnManagement()
-    //{
-    //    Debug.Log("É^Å[ÉìèIóπ");
-    //    for (int i = 0; i < Takahito_DeckController.; i++)
-    //    {
-    //        //Spawn();
-    //    }
-    //}
+    void turnManagement()
+    {
+        Debug.Log("É^Å[ÉìèIóπ");
+        Debug.Log("é©ï™ÇÃçUåÇ");
+        Debug.Log("éËéDÇÃîjä¸");
+        Debug.Log("ëäéËÇÃçUåÇ");
+        drawInt = 4;
+        deckController.TurnStartHand(drawInt);
+        
+        
+    }
 
 
 }

@@ -15,9 +15,9 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
     Transform cardParent;
 
     // 浮かせる高さ
-    public float hoverHeight = 0.2f;
+    private float hoverHeight = 0.2f;
     // 浮かせる速度
-    public float moveSpeed = 5f;
+    private float moveSpeed = 5f;
 
     private Vector3 originalPosition;
     private Vector3 targetPosition;
@@ -25,7 +25,8 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
+        //rend = GetComponent<Renderer>();
     }
 
     // Update is called once per frame
@@ -41,20 +42,28 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
     }
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = eventData.position;
+        //transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         transform.SetParent(cardParent, false);
     }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        
+        //targetPosition = originalPosition + Vector3.up * hoverHeight;
+    }
     void OnMouseEnter()
     {
-        targetPosition = originalPosition + Vector3.up * hoverHeight;
+        Debug.Log("重なった");
+        //var rend = GetComponent<Renderer>();
+        //targetPosition = originalPosition + Vector3.up * hoverHeight;
     }
 
     // マウスがカードから離れた瞬間
-    void OnMouseExit()
+    public void OnMouseExit(PointerEventData eventData)
     {
         targetPosition = originalPosition;
     }
