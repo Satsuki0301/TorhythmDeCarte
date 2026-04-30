@@ -1206,8 +1206,13 @@ MonoBehaviour:
       m_Calls: []
   m_text: ~~ Torhythm De Carte ~~
   m_isRightToLeft: 0
+<<<<<<< HEAD
   m_fontAsset: {fileID: 11400000, guid: 57a08681d1282e64b816a12ff757125b, type: 2}
   m_sharedMaterial: {fileID: -4896367569308994885, guid: 57a08681d1282e64b816a12ff757125b, type: 2}
+=======
+  m_fontAsset: {fileID: 11400000, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 520cb070624c2384f9f20d157c8610ad, type: 2}
+>>>>>>> origin/takahito
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
