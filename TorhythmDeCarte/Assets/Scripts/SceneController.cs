@@ -1,14 +1,9 @@
 using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class SceneController : MonoBehaviour
 {
-    //クリックしたカードを表示させるための変数
-    [SerializeField] private Image targetImage;
-    [SerializeField] private Sprite newSprite;
-
     /// <summary>
     /// タイトルに戻るボタン
     /// </summary>
@@ -43,29 +38,5 @@ public class SceneController : MonoBehaviour
         #else
             Application.Quit();
         #endif
-    }
-
-    /// <summary>
-    /// カードの画像をクリックしたときにUIとして画像を表示する
-    /// </summary>
-    public void OpenPopupButton()
-    {
-        if (targetImage != null && newSprite != null)
-        {
-            //画像を変更
-            targetImage.sprite = newSprite;
-
-            //Imageを画像表示する
-            targetImage.enabled = true;
-        }
-    }
-
-    /// <summary>
-    /// 画像を非表示にする
-    /// </summary>
-    public void ClosePopupButton()
-    {
-        //Imageを非表示にする
-        targetImage.enabled = false;
     }
 }
