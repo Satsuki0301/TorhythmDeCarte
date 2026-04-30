@@ -1,7 +1,8 @@
 using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Takahito_HandController : Takahito_BattleContolre
+public class Takahito_HandController : MonoBehaviour
 {
     /*
      * やること
@@ -10,8 +11,7 @@ public class Takahito_HandController : Takahito_BattleContolre
      * 使う判定
      */
 
-    //int childCanvase = 0;
-    Transform parent;
+    List<GameObject> cards = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,28 +22,31 @@ public class Takahito_HandController : Takahito_BattleContolre
     // Update is called once per frame
     void Update()
     {
-        //parent = this.transform;
-        //childCanvase = parent.childCount;
-        //Debug.Log(parent.childCount);
-        //ArrangeCards();
+        ArrangeCards();
+    }
+
+    //呼び出し用
+    //手札のカードリストに追加
+    public void AddCards(GameObject cardObj)
+    {
+        cards.Add(cardObj);
     }
 
     //手札の整理
-    //public void ArrangeCards()
-    //{
-    //    //Debug.Log(childCanvase);
-    //    for (int i = 0; i < parent.childCount; i++)
-    //    {
-    //        Transform child = parent.GetChild(i);
-    //        //中心を0
-    //        float center = (parent.childCount - 1) / 2.0f;
-    //        //カードの間隔
-    //        float interval = 150.0f;
-    //        //カードの位置
-    //        float x = (i - center) + interval;
-    //        child.transform.localPosition = new Vector3(x, 0, 0);
-    //    }
-    //}
+    private void ArrangeCards()
+    {
+        //Debug.Log(childCanvase);
+        for (int i = 0; i < cards.Count; i++)
+        {
+            //中心を0
+            float center = (cards.Count - 1) / 2.0f;
+            //カードの間隔
+            float interval = 150.0f;
+            //カードの位置
+            float x = (i - center) * interval;
+            cards[i].transform.localPosition = new Vector3(x, 0, 0);
+        }
+    }
 
 
 }
