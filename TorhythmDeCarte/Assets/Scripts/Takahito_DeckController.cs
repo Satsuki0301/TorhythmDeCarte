@@ -26,9 +26,13 @@ public class Takahito_DeckController : MonoBehaviour
         //起動したらHandにカード生成
         for (int i = 0; i < startHands; i++)
         {
+            //カード生成
             drawCard = Spawn();
+            //HandControllerのListに追加
             AddCard(drawCard);
         }
+        //手札整理
+        Invoke("ArrangeCards", 0.05f);
     }
 
     // Update is called once per frame
@@ -41,9 +45,15 @@ public class Takahito_DeckController : MonoBehaviour
         //Debug.Log("配る");
         for (int i = 0; i < drawInt; i++)
         {
+            //カード生成
             drawCard = Spawn();
+            //HandControllerのListに追加
             AddCard(drawCard);
         }
+
+        Debug.Log("手札整理");
+        //手札整理
+        Invoke("ArrangeCards", 0.05f);
     }
 
     //カード生成
@@ -55,5 +65,10 @@ public class Takahito_DeckController : MonoBehaviour
     private void AddCard( GameObject cardObj)
     {
         handController.AddCards(cardObj);
+    }
+
+    private void ArrangeCards()
+    {
+        handController.CallArrangeCards();
     }
 }
