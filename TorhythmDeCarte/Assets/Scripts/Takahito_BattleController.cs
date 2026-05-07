@@ -30,6 +30,7 @@ public class Takahito_BattleContolre : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             deckController.TurnStartHand(1);
+            //handController.CallArrangeCards();
         }
     }
 

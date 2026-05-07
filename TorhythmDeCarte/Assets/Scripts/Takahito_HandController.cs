@@ -22,16 +22,23 @@ public class Takahito_HandController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ArrangeCards();
+        //ArrangeCards();
     }
 
-    //呼び出し用
+    //呼び出し用(public)
     //手札のカードリストに追加
     public void AddCards(GameObject cardObj)
     {
         cards.Add(cardObj);
+        Debug.Log(cards.Count);
     }
 
+    public void CallArrangeCards()
+    {
+        ArrangeCards();
+    }
+
+    //自分用(private)
     //手札の整理
     private void ArrangeCards()
     {

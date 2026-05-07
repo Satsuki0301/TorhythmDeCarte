@@ -1,8 +1,9 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Events;
 
-public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandler, IEndDragHandler
+public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
 {
     /*
      * やること
@@ -11,8 +12,11 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
      * 
      */
 
-    //[SerializeField] GameObject CardObj;
+    //[SerializeField] Takahito_HandController handController;
+    private Takahito_HandController handController;
+    GameObject handCall;
     Transform cardParent;
+    CanvasGroup canvasGroup;
 
     // 浮かせる高さ
     private float hoverHeight = 0.2f;
@@ -25,7 +29,8 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        handCall = GameObject.Find("Hand");
+        canvasGroup = GetComponent<CanvasGroup>();
         //rend = GetComponent<Renderer>();
     }
 
@@ -37,34 +42,37 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IBeginDragHandl
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        //親を持ってくる
         cardParent = transform.parent;
-        transform.SetParent(cardParent.parent, false);
+        transform.SetParent(cardParent, false);
+        canvasGroup.blocksRaycasts = false;
+        //Debug.Log(cardParent);
     }
     public void OnDrag(PointerEventData eventData)
     {
-        //transform.position = eventData.position;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         transform.SetParent(cardParent, false);
+        canvasGroup.blocksRaycasts = true;
+        handCall.GetComponent<Takahito_HandController>().CallArrangeCards();
+        //EndDragAction?.Invoke(eventData);
+        //Debug.Log(cardParent);
+        //rectTransform.anchoredPosition = cardParent;
     }
 
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        
-        //targetPosition = originalPosition + Vector3.up * hoverHeight;
-    }
-    void OnMouseEnter()
-    {
-        Debug.Log("重なった");
-        //var rend = GetComponent<Renderer>();
-        //targetPosition = originalPosition + Vector3.up * hoverHeight;
-    }
+    //public void OnPointerExit(PointerEventData eventData)
+    //{
+    //    //Debug.Log("離れた");
+    //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
+    //}
 
-    // マウスがカードから離れた瞬間
-    public void OnMouseExit(PointerEventData eventData)
-    {
-        targetPosition = originalPosition;
-    }
+    //public void OnPointerEnter(PointerEventData eventData)
+    //{
+    //    //Debug.Log("重なった");
+    //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
+    //}
+
 }
