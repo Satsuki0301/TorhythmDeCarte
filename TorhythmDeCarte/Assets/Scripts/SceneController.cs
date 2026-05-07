@@ -23,9 +23,25 @@ public class SceneController : MonoBehaviour
     /// <summary>
     /// ギャラリーを確認するボタン
     /// </summary>
-    public void GallerytButton()
+    public void GalleryButton()
     {
         SceneManager.LoadScene("GalleryScene");
+    }
+
+    /// <summary>
+    /// クリア画面に遷移するボタン(仮で遷移可能にするため)
+    /// </summary>
+    public void ClearButton()
+    {
+        SceneManager.LoadScene("ClearScene");
+    }
+
+    /// <summary>
+    /// ショップ画面に遷移するボタン(仮で遷移可能にするため)
+    /// </summary>
+    public void ShopButton()
+    {
+        SceneManager.LoadScene("ShopScene");
     }
 
     /// <summary>
