@@ -11,8 +11,10 @@ public class Takahito_BattleContolre : MonoBehaviour
      * 
      */
     [SerializeField] Button turnButton;
-    [SerializeField] Takahito_DeckController deckController;
-    [SerializeField] Takahito_HandController handController;
+    private Takahito_DeckController deckController;
+    private Takahito_HandController handController;
+
+    private Takahito_EnemyController enemyController;
     private int drawInt; 
 
 
@@ -20,8 +22,12 @@ public class Takahito_BattleContolre : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //DeckController = GetComponent<Takahito_DeckController>();
         turnButton.onClick.AddListener(turnManagement);
+        deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
+        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
+        //DeckController = GetComponent<Takahito_DeckController>();
+        
     }
 
     // Update is called once per frame
@@ -34,12 +40,14 @@ public class Takahito_BattleContolre : MonoBehaviour
         }
     }
 
-    void turnManagement()
+    private void turnManagement()
     {
         Debug.Log("ƒ^[ƒ“I—¹");
         Debug.Log("©•ª‚ÌUŒ‚");
         Debug.Log("èD‚Ì”jŠü");
+        handController.TurnEnd();
         Debug.Log("‘Šè‚ÌUŒ‚");
+        enemyController.Attack();
         drawInt = 4;
         deckController.TurnStartHand(drawInt);
         
