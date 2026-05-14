@@ -4,23 +4,23 @@ public class HSNotesGenerator : MonoBehaviour
 {
     public GameObject notes;
 
-    // ここはexcelの配列からspanとmaxSpawn を呼び出す、HSJudgeのmaxNotes をexcel配列からlengthで設定する
-    // excelに"0.5f"と書いたcellを32個用意してもらう　←　全部4分音符の場合のやつ
-    // "0.25f"と書いたcellを64個用意してもらう ← 全部8分音符のやつ
+    // ここは???からspanとmaxSpawn を呼び出す、HSJudgeのmaxNotes をexcel配列からlengthで設定する
+    // excelに"0.5f"と書いた???を32個用意してもらう　←　全部4分音符の場合のやつ
+    // "0.25f"と書いた???を64個用意してもらう ← 全部8分音符のやつ
 
     // span 0.5f , maxSpawn 32 で４分音符８小節
-    //float span = 0.5f;
-    //int maxSpawn = 32;
+    float span = 0.5f;
+    int maxSpawn = 32;
 
     // span 0.25f , maxSpawn 64 で ８分音符８小節
-    float span = 0.25f;
-    int maxSpawn = 64;
+    //float span = 0.25f;
+    //int maxSpawn = 64;
 
     float delta = 0;
 
     int spawnCount = 0;
 
-
+    
     void Start()
     {
 
