@@ -11,18 +11,19 @@ public class Takahito_DeckController : MonoBehaviour
      * デッキの動作と宣言分けたい
     */
 
-    private GameObject CardObj;
+    //private GameObject CardObj;
     private GameObject drawCard;
-    [SerializeField] GameObject cardObj;
-    [SerializeField] GameObject hand;
-    [SerializeField] Takahito_HandController handController;
-    int startHands = 4;
-    GameObject prameter;
+    [SerializeField] private GameObject cardObj;
+    [SerializeField] private GameObject hand;
+    private Takahito_HandController handController;
+    private int startHands = 4;
+    //private GameObject prameter;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        CardObj = GameObject.Find("CardTest");
+        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        //CardObj = GameObject.Find("CardTest");
         //起動したらHandにカード生成
         for (int i = 0; i < startHands; i++)
         {
@@ -51,22 +52,24 @@ public class Takahito_DeckController : MonoBehaviour
             AddCard(drawCard);
         }
 
-        Debug.Log("手札整理");
+        //Debug.Log("手札整理");
         //手札整理
         Invoke("ArrangeCards", 0.05f);
     }
 
-    //カード生成
+    //カード生成の関数
     private GameObject Spawn()
     {
         return Instantiate(cardObj, hand.transform);
     }
 
+    //HandControllerのListに追加の関数
     private void AddCard( GameObject cardObj)
     {
         handController.AddCards(cardObj);
     }
 
+    //手札整理の関数
     private void ArrangeCards()
     {
         handController.CallArrangeCards();

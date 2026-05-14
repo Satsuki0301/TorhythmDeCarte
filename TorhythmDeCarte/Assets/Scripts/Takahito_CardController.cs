@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
-public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
+public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
 {
     /*
      * Ç‚ÇÈÇ±Ç∆
@@ -14,7 +14,7 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler
 
     //[SerializeField] Takahito_HandController handController;
     private Takahito_HandController handController;
-    GameObject handCall;
+    //GameObject handController;
     Transform cardParent;
     CanvasGroup canvasGroup;
 
@@ -29,7 +29,7 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        handCall = GameObject.Find("Hand");
+        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         canvasGroup = GetComponent<CanvasGroup>();
         //rend = GetComponent<Renderer>();
     }
@@ -37,7 +37,6 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -57,7 +56,7 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler
     {
         transform.SetParent(cardParent, false);
         canvasGroup.blocksRaycasts = true;
-        handCall.GetComponent<Takahito_HandController>().CallArrangeCards();
+        handController.CallArrangeCards();
         //EndDragAction?.Invoke(eventData);
         //Debug.Log(cardParent);
         //rectTransform.anchoredPosition = cardParent;
@@ -74,5 +73,13 @@ public class Takahito_CardContolre : MonoBehaviour,IDragHandler, IEndDragHandler
     //    //Debug.Log("èdÇ»Ç¡ÇΩ");
     //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
     //}
+
+    public void useCard()
+    {
+        Debug.Log("égÇ¡ÇΩ");
+        handController.myListPosition(this.gameObject);
+        Destroy(this.gameObject);
+        //return;
+    }
 
 }
