@@ -11,12 +11,19 @@ public class Takahito_DeckController : MonoBehaviour
      * デッキの動作と宣言分けたい
     */
 
-    //private GameObject CardObj;
+    //ほかのスクリプト呼び出し
+    private Takahito_HandController handController;
+
+    //保存用変数
     private GameObject drawCard;
+
+    //オブジェクト
     [SerializeField] private GameObject cardObj;
     [SerializeField] private GameObject hand;
-    private Takahito_HandController handController;
+
+    //スタートに必要な変数
     private int startHands = 4;
+    //private GameObject CardObj;
     //private GameObject prameter;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

@@ -12,8 +12,10 @@ public class Takahito_HandController : MonoBehaviour
      * 使う判定
      */
 
+    //ほかのスクリプト呼び出し
     private Takahito_StatusController statusController;
 
+    //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
     private List<GameObject> deckLoghList = new List<GameObject>();
 

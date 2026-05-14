@@ -4,8 +4,12 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class Takahito_StatusController : MonoBehaviour
 {
+    //テキストのオブジェクト
     [SerializeField] private TextMeshProUGUI playerHPText;
+    [SerializeField] private TextMeshProUGUI costText;
     [SerializeField] private TextMeshProUGUI deckLogText;
+
+    //テキストに表示する変数
     private int playerHP = 0;
     private int cost = 0;
     private int deckLogNumber = 0;
@@ -19,6 +23,7 @@ public class Takahito_StatusController : MonoBehaviour
     void Update()
     {
         playerHPText.text = "HP: " + playerHP;
+        costText.text = cost.ToString();
         deckLogText.text = deckLogNumber.ToString();
     }
 
