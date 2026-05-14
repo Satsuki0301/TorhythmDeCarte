@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,18 +18,15 @@ public class HSJudge : MonoBehaviour
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 1;
 
-    private double score;
-    private double fullCombo;
+    private int score = 0;
+    // ↓↓↓ NotesGeneratorからデータをもらってくる ← やっていいのか、できるのか不明
+    private int maxSpawn = 64;
+    string ritsu = "0";
 
-    //private float Speed = 3;// 光の消える速度
-    
-    // Start is called before the first frame update
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
-        //notes = GameObject.Find("notes");
-        //notes = GameObject.Find("notes1(Clone)");
 
     }
 
@@ -41,26 +39,10 @@ public class HSJudge : MonoBehaviour
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             //Debug.Log("スペース");
-            //GetComponent<SpriteRenderer>().color = new Color32(255, 255, 255, 255);
+            float  offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
 
-            //float offset = 1.0f;
-
-            //if (notes.transform.position.x > 6.3 && notes.transform.position.x < 7.3)
-            //{
-               float  offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
-            //}
-
-            //Debug.Log(offset);
-            //Debug.Log(i);
-            //i++;
             Judgement(offset);
         }
-
-        //if (Keyboard.current.enterKey.wasPressedThisFrame)
-        //{
-        //    Debug.Log("エンター");
-        //    GetComponent<SpriteRenderer>().color = new Color32(190, 190, 190, 255);
-        //}
 
     }
 
@@ -75,60 +57,53 @@ public class HSJudge : MonoBehaviour
             if (offset < 0.1f)
             {
                 // 100%
-                //Debug.Log("Perfect");
                 PGBM.text = "perfect";
                 PGBM.color = new Color(255, 255, 0);
-                score += 1;
+                score += 100;
             }
             else if (offset < 0.2f)
             {
                 // 75%
-                //Debug.Log("Great");
                 PGBM.text = "great";
                 PGBM.color = new Color(255, 165, 0);
-                score += 0.75;
+                score += 75;
             }
             else if (offset < 0.3f)
             {
                 // 50%
-                //Debug.Log("Good");
                 PGBM.text = "Good";
                 PGBM.color = new Color(0, 0, 255);
-                score += 0.5;
+                score += 50;
             }
             else if (offset < 0.4f)
             {
                 // 25%
-                //Debug.Log("Bad");
                 PGBM.text = "bad";
                 PGBM.color = new Color(0, 0, 255);
-                score += 0.25;
+                score += 25;
             }
             else
             {
                 // 0%
-                //Debug.Log("Miss");
                 PGBM.text = "miss";
                 PGBM.color = new Color(255, 0, 0);
             }
 
             Destroy(notes);
 
-            // 今は全部押せた場合のみperfect率が出るようになっております
-            // ノーツをスルーした場合にはcountされないので、直しておいてください
+            // ここで score / maxNotes のperfect率を出します。
+            // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
+            string ritsu = (score / maxSpawn).ToString();
 
-            fullCombo += 1;
-            Debug.Log(score / fullCombo);
+            COMBO.text = ritsu + "%";
 
-            // ここで score / fullCombo のperfect率を出します。
-            // COMBO.text で出力できるようにする
+            // 将来的な話
+            // カードの小節が切り替わるタイミングでカードごとの成功率をだす
 
-            //COMBO.text = this.score.ToString();
+
         }
     }
 
-    //private void OnCollisionEnter2D(Collision2D collision)
-    //{
-    //}
+
 
 }
