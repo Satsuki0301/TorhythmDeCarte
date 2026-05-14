@@ -10,6 +10,7 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
     //タグ
     private string tagName = "card";
 
+    //テスト用
     private int intattack = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,7 +27,28 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
     public void OnDrop(PointerEventData eventData)
     {
         Debug.Log("攻撃された");
+        if (costCheck())
+        {
+            searchCard();
+        }
+        else
+        {
+            Debug.Log("コスト超過");
+        }
+       
+    }
 
+    //呼び出し用
+    //敵の攻撃
+    public void Attack()
+    {
+        playerController.HpDecrease(intattack);
+    }
+
+    /*自分用*/
+    //ドロップされたカードを探す
+    private void searchCard()
+    {
         GameObject[] objs = GameObject.FindGameObjectsWithTag(tagName);
 
         GameObject searchTargetObj = objs
@@ -35,14 +57,14 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
 
         //Debug.Log(searchTargetObj);
         searchTargetObj.GetComponent<Takahito_CardController>().useCard();
-
-
     }
 
-    //呼び出し用
-    //敵の攻撃
-    public void Attack()
+    private bool costCheck()
     {
-        playerController.HpDecrease(intattack);
+        if(playerController.costChack() <= 0)
+        {
+            return false;
+        }
+        return true;
     }
 }

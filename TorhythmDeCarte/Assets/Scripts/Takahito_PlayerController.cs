@@ -26,4 +26,19 @@ public class Takahito_PlayerController : MonoBehaviour
     {
         playerHp -= attack;
     }
+
+    public void costDecrease(int useCost)
+    {
+        cost -= useCost;
+    }
+
+    public void costReset()
+    {
+        cost = 8;
+    }
+
+    public int costChack()
+    {
+        return cost;
+    }
 }

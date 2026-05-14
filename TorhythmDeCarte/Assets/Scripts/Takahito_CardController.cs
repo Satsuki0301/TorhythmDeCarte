@@ -12,10 +12,12 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
      * 
      */
 
-    //[SerializeField] Takahito_HandController handController;
+    //ほかのスクリプト呼び出し
     private Takahito_HandController handController;
-    //GameObject handController;
+    private Takahito_PlayerController playerController;
+    //親の情報を入れる変数
     Transform cardParent;
+    //判定用
     CanvasGroup canvasGroup;
 
     // 浮かせる高さ
@@ -26,10 +28,14 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     private Vector3 originalPosition;
     private Vector3 targetPosition;
 
+    //テスト用
+    private int cost = 4;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
         canvasGroup = GetComponent<CanvasGroup>();
         //rend = GetComponent<Renderer>();
     }
@@ -39,6 +45,7 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     {
     }
 
+    //ドラッグ関数
     public void OnBeginDrag(PointerEventData eventData)
     {
         //親を持ってくる
@@ -74,12 +81,25 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
     //}
 
+    /*呼び出し用関数*/
     public void useCard()
     {
         Debug.Log("使った");
+        useCost();
         handController.myListPosition(this.gameObject);
-        Destroy(this.gameObject);
+        cardDestroy();
         //return;
     }
 
+    /*このスクリプトで使う関数*/
+    //コスト使用
+    private void useCost()
+    {
+        playerController.costDecrease(cost);
+    }
+
+    private void cardDestroy()
+    {
+        Destroy(this.gameObject);
+    }
 }
