@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ClearScene.unity
     guid: d164d8c71fa1ade4d9eac66178451d4c
+  - enabled: 1
+    path: Assets/Scenes/TakahitoScene.unity
+    guid: 55d7e83006d488447a98a06a220ec507
+  - enabled: 1
+    path: Assets/Scenes/HayatoSScene.unity
+    guid: 226fa0656ea04674cb092b2b8553c9c6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

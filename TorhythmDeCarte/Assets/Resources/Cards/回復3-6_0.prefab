@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1964244181649885041}
   - component: {fileID: 1824316588728431250}
   - component: {fileID: 1259156388120207193}
+  - component: {fileID: 5447648848517577834}
   m_Layer: 0
   m_Name: "\u56DE\u5FA93-6_0"
   m_TagString: Untagged
@@ -138,3 +139,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5447648848517577834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608354905653608661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5ca81298e2fb7e4b9fdea2bd1016554, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClickToDelete

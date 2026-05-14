@@ -1,4 +1,5 @@
 using System.Xml.Serialization;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -17,7 +18,7 @@ public class SceneController : MonoBehaviour
     /// </summary>
     public void StartButton()
     {
-        SceneManager.LoadScene("GameScene");
+        SceneManager.LoadScene("TakahitoScene");
     }
 
     /// <summary>
@@ -26,6 +27,11 @@ public class SceneController : MonoBehaviour
     public void GalleryButton()
     {
         SceneManager.LoadScene("GalleryScene");
+    }
+
+    public void RhythmButton()
+    {
+        SceneManager.LoadScene("HayatoSScene");
     }
 
     /// <summary>

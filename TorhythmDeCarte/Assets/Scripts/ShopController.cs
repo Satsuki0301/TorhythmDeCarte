@@ -60,24 +60,4 @@ public class ShopController : MonoBehaviour
             selectedCard.transform.localScale = new Vector2(cardSize, cardSize);
         }
     }
-
-    //アイテムにカーソルを合わせてクリックしたらそのアイテムを削除
-
-    //private void Update()
-    //{
-    //    // マウスの左クリックを検知
-    //    if (Input.GetMouseButtonDown(0))
-    //    {
-    //        // マウス位置からRay（光線）を飛ばす
-    //        Vector2 rayPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-    //        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.zero);
-
-    //        // Rayがコライダーに当たった場合
-    //        if (hit.collider != null)
-    //        {
-    //            // 当たったGameObjectを削除
-    //            Destroy(hit.collider.gameObject);
-    //        }
-    //    }
-    //}
 }
