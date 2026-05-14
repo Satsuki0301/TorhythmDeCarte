@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
+using System.Collections;
+using System.Collections.Generic;
 
 public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
 {
@@ -28,8 +30,11 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     private Vector3 originalPosition;
     private Vector3 targetPosition;
 
+    //Excelデータ
+
     //テスト用
-    private int cost = 4;
+    private int costs;
+    private int cost11 = 2;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -38,6 +43,9 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
         playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
         canvasGroup = GetComponent<CanvasGroup>();
         //rend = GetComponent<Renderer>();
+
+
+
     }
 
     // Update is called once per frame
@@ -95,11 +103,13 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     //コスト使用
     private void useCost()
     {
-        playerController.costDecrease(cost);
+        Debug.Log(costs);
+        playerController.costDecrease(cost11);
     }
 
     private void cardDestroy()
     {
         Destroy(this.gameObject);
     }
+
 }

@@ -89,6 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bbf11bc9b848094fb32a11e051a67c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_CardContolre
+  cardData: {fileID: 11400000, guid: d8763317a9d57cb4b976b29714e35aef, type: 2}
 --- !u!225 &-5395689650069077092
 CanvasGroup:
   m_ObjectHideFlags: 0
