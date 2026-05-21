@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class Takahito_BattleContolre : MonoBehaviour
 {
@@ -40,10 +41,15 @@ public class Takahito_BattleContolre : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //ƒeƒXƒg
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             deckController.TurnStartHand(1);
             //handController.CallArrangeCards();
+        }
+        if(playerController.hpChack() <= 0)
+        {
+            SceneManager.LoadScene("TitleScene");
         }
     }
 

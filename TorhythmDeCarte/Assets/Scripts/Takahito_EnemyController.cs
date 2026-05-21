@@ -1,3 +1,4 @@
+using NUnit.Framework.Internal;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,6 +7,9 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
 {
     //呼び出し用
     private Takahito_PlayerController playerController;
+
+    private int enemyHp = 0;
+    private int enemyAttack = 5;
 
     //タグ
     private string tagName = "card";
@@ -42,7 +46,15 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
     //敵の攻撃
     public void Attack()
     {
-        playerController.HpDecrease(intattack);
+        if(playerController.defenseChack() <= 0)
+        {
+            playerController.HpDecrease(intattack);
+        }
+        else
+        {
+            playerController.defenseDecrease(intattack);
+        }
+        
     }
 
     /*自分用*/
