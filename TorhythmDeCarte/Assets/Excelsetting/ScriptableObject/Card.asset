@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b15ef706feda984eb05ab7a719130bd, type: 3}
+  m_Name: Card
+  m_EditorClassIdentifier: Assembly-CSharp::Card
+  SheetName: Assets/Excelsetting/Excel/Card.xlsx
+  WorksheetName: Card
+  dataArray:
+  - cardid: A001
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A002
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A003
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A004
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A005
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A006
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A007
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 3
+    minattack: 2
+    cost: 1
+    rarity: common
+  - cardid: A008
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 4
+    minattack: 2
+    cost: 1
+    rarity: common
+  - cardid: A009
+    cardtype: ATK
+    rhythmlevel: 1
+    maxattack: 5
+    minattack: 2
+    cost: 1
+    rarity: common
+  - cardid: A010
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 10
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A011
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 10
+    minattack: 2
+    cost: 1
+    rarity: common
+  - cardid: A012
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 10
+    minattack: 3
+    cost: 1
+    rarity: common
+  - cardid: A013
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 10
+    minattack: 4
+    cost: 1
+    rarity: common
+  - cardid: A014
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 10
+    minattack: 5
+    cost: 1
+    rarity: common
+  - cardid: A015
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 15
+    minattack: 5
+    cost: 1
+    rarity: common
+  - cardid: A016
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 15
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A017
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 15
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A018
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 15
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A019
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 20
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A020
+    cardtype: ATK
+    rhythmlevel: 3
+    maxattack: 25
+    minattack: 5
+    cost: 1
+    rarity: common
+  - cardid: A021
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 25
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A022
+    cardtype: ATK
+    rhythmlevel: 3
+    maxattack: 30
+    minattack: 15
+    cost: 1
+    rarity: common
+  - cardid: A023
+    cardtype: ATK
+    rhythmlevel: 3
+    maxattack: 30
+    minattack: 20
+    cost: 1
+    rarity: common
+  - cardid: A024
+    cardtype: ATK
+    rhythmlevel: 4
+    maxattack: 40
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A025
+    cardtype: ATK
+    rhythmlevel: 4
+    maxattack: 45
+    minattack: 15
+    cost: 1
+    rarity: common
+  - cardid: A026
+    cardtype: ATK
+    rhythmlevel: 2
+    maxattack: 15
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A027
+    cardtype: ATK
+    rhythmlevel: 6
+    maxattack: 50
+    minattack: 5
+    cost: 1
+    rarity: common
+  - cardid: A028
+    cardtype: ATK
+    rhythmlevel: 7
+    maxattack: 75
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A029
+    cardtype: ATK
+    rhythmlevel: 6
+    maxattack: 60
+    minattack: 10
+    cost: 1
+    rarity: common
+  - cardid: A030
+    cardtype: ATK
+    rhythmlevel: 8
+    maxattack: 100
+    minattack: 1
+    cost: 1
+    rarity: common
+  - cardid: A031
+    cardtype: ATK
+    rhythmlevel: 3
+    maxattack: 25
+    minattack: 5
+    cost: 1
+    rarity: common
+  - cardid: 
+    cardtype: 
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 
+    cardtype: 
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 
+    cardtype: 
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
