@@ -11,7 +11,6 @@ public class HSNotesGenerator : MonoBehaviour
     // excel.csvファイルのデータ（例えば32768）を2進数に直すシステムと、1が立ってる場所で音符を発生させる
 
 
-
     // span 0.5f , maxSpawn 32 で４分音符８小節
     float span = 0.5f;
     int maxSpawn = 32;
@@ -24,7 +23,8 @@ public class HSNotesGenerator : MonoBehaviour
 
     int spawnCount = 0;
 
-    
+    int roop = 0;
+
     void Start()
     {
 
@@ -40,6 +40,7 @@ public class HSNotesGenerator : MonoBehaviour
 
 
         this.delta += Time.deltaTime;
+
         if (this.delta > this.span)
         {
             this.delta = 0f;
@@ -47,6 +48,14 @@ public class HSNotesGenerator : MonoBehaviour
             go.transform.position = new Vector3(10, 0, 0);
 
             spawnCount++;
+
+            // ここにquicksheetからデータをもらって1,0により分岐(if)
+            // １だったら、ノーツを流して
+            // ０だったら、ノーツを流さない　分岐により時間を変えればいけそう
+            // 16ビットなので、16分音符がベースになるのですが、
+            // 全部16分音符だったらspan=0.125fでいけるように、なんかがんばれ
+
+
 
         }
     }
