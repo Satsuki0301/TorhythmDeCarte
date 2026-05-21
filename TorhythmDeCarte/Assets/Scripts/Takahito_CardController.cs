@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using System.Collections;
 using System.Collections.Generic;
 
-public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
+public class Takahito_CardController : MonoBehaviour//,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
 {
     /*
      * やること
@@ -53,29 +53,36 @@ public class Takahito_CardController : MonoBehaviour,IDragHandler, IEndDragHandl
     {
     }
 
-    //ドラッグ関数
-    public void OnBeginDrag(PointerEventData eventData)
+    private void OnMouseEnter()
     {
-        //親を持ってくる
-        cardParent = transform.parent;
-        transform.SetParent(cardParent, false);
-        canvasGroup.blocksRaycasts = false;
-        //Debug.Log(cardParent);
-    }
-    public void OnDrag(PointerEventData eventData)
-    {
-        transform.position = eventData.position;
+        Debug.Log("重なった");
     }
 
-    public void OnEndDrag(PointerEventData eventData)
+    private void OnMouseDrag()
     {
-        transform.SetParent(cardParent, false);
-        canvasGroup.blocksRaycasts = true;
-        handController.CallArrangeCards();
-        //EndDragAction?.Invoke(eventData);
-        //Debug.Log(cardParent);
-        //rectTransform.anchoredPosition = cardParent;
+        Debug.Log("つかんだ");
     }
+
+    //ドラッグ関数
+    //public void OnBeginDrag(PointerEventData eventData)
+    //{
+    //    //親を持ってくる
+    //    cardParent = transform.parent;
+    //    transform.SetParent(cardParent, false);
+    //    canvasGroup.blocksRaycasts = false;
+    //    //Debug.Log(cardParent);
+    //}
+    //public void OnDrag(PointerEventData eventData)
+    //{
+    //    transform.position = eventData.position;
+    //}
+
+    //public void OnEndDrag(PointerEventData eventData)
+    //{
+    //    transform.SetParent(cardParent, false);
+    //    canvasGroup.blocksRaycasts = true;
+    //    handController.CallArrangeCards();
+    //}
 
     //public void OnPointerExit(PointerEventData eventData)
     //{

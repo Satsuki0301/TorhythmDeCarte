@@ -23,6 +23,7 @@ public class Takahito_DeckController : MonoBehaviour
 
     //スタートに必要な変数
     private int startHands = 4;
+    private float cardSize = 2000f;
     //private GameObject CardObj;
     //private GameObject prameter;
 
@@ -36,6 +37,7 @@ public class Takahito_DeckController : MonoBehaviour
         {
             //カード生成
             drawCard = Spawn();
+            
             //HandControllerのListに追加
             AddCard(drawCard);
         }
@@ -55,6 +57,7 @@ public class Takahito_DeckController : MonoBehaviour
         {
             //カード生成
             drawCard = Spawn();
+            drawCard.transform.localScale = new Vector2(cardSize, cardSize);
             //HandControllerのListに追加
             AddCard(drawCard);
         }
@@ -74,6 +77,7 @@ public class Takahito_DeckController : MonoBehaviour
     private void AddCard( GameObject cardObj)
     {
         handController.AddCards(cardObj);
+        //cardObj.transform.SetAsLastSibling();
     }
 
     //手札整理の関数
