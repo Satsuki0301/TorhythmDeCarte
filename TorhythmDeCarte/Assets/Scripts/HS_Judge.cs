@@ -20,7 +20,7 @@ public class HSJudge : MonoBehaviour
 
     private int score = 0;
     // ↓↓↓ NotesGeneratorからデータをもらってくる ← やっていいのか、できるのか不明
-    private int maxSpawn = 64;
+    private int maxSpawn = 32;
     string ritsu = "0";
 
     void Start()
