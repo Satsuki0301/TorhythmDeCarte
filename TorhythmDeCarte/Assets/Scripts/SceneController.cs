@@ -29,6 +29,17 @@ public class SceneController : MonoBehaviour
         SceneManager.LoadScene("GalleryScene");
     }
 
+    /// <summary>
+    /// チュートリアル画面に遷移するボタン
+    /// </summary>
+    public void TutorialButton()
+    {
+        SceneManager.LoadScene("TutorialScene");
+    }
+
+    /// <summary>
+    /// リズム画面に遷移するボタン(仮で遷移可能にするため)
+    /// </summary>
     public void RhythmButton()
     {
         SceneManager.LoadScene("HayatoSScene");
