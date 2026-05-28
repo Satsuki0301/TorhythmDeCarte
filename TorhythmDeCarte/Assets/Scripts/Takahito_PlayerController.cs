@@ -2,21 +2,20 @@ using UnityEngine;
 
 public class Takahito_PlayerController : MonoBehaviour
 {
-    //やりたいこと
-    //HPをマイナスにしない
 
     //ほかのスクリプト呼び出し
     private Takahito_StatusController statusController;
 
     //プレイヤーステータス
-    private int playerHp = 5;
-    private int playerDefense = 4;
-    private int cost = 8;
+    private int playerHp = 5; //HP
+    private int playerDefense = 0; //防御
+    private int cost = 8; //コスト
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //他スクリプトの宣言
         statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
     }
 
@@ -24,10 +23,12 @@ public class Takahito_PlayerController : MonoBehaviour
     //プレイヤーに関するステータスを更新
     void Update()
     {
+        //プレイヤーのHP,コスト、防御の更新
         statusController.PlayerStatus(playerHp, cost, playerDefense);
     }
 
     /*呼び出し用*/
+    //防御力をあげる
     public void DefenseUp(int defense)
     {
         playerDefense += defense;
@@ -42,7 +43,8 @@ public class Takahito_PlayerController : MonoBehaviour
     //敵からの攻撃を防ぐ防御
     public void defenseDecrease(int enemyAttack)
     {
-        if(enemyAttack < playerDefense)
+        //防御力が攻撃力より高いときは防御力を減らすだけ
+        if (enemyAttack < playerDefense)
         {
             Debug.Log("防いだ");
             playerDefense -= enemyAttack;

@@ -5,12 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class Takahito_BattleContolre : MonoBehaviour
 {
-    /*
-     * やること
-     * ターンの判定
-     * HPの増減
-     * 
-     */
 
     //ほかのスクリプト呼び出し
     private Takahito_DeckController deckController;
@@ -18,6 +12,7 @@ public class Takahito_BattleContolre : MonoBehaviour
     private Takahito_EnemyController enemyController;
     private Takahito_PlayerController playerController;
 
+    //カメラ
     [SerializeField] private GameObject mainCamera;
     [SerializeField] private GameObject subCamera;
     
@@ -36,14 +31,15 @@ public class Takahito_BattleContolre : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //ボタンのイベントリスナー
         turnButton.onClick.AddListener(turnManagement);
         deckLogButton.onClick.AddListener(deckLogList);
         backButton.onClick.AddListener(back);
+        //他スクリプトの宣言
         deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
         playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        //DeckController = GetComponent<Takahito_DeckController>();
 
     }
 
@@ -73,6 +69,7 @@ public class Takahito_BattleContolre : MonoBehaviour
         handController.TurnEnd();
         //コストリセット
         playerController.costReset();
+        playerController.defenseReset();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
         enemyController.Attack();
@@ -85,21 +82,19 @@ public class Takahito_BattleContolre : MonoBehaviour
     //デッキログのボタンが押されたとき
     private void deckLogList()
     {
+        //メインカメラを消す
         mainCamera.SetActive(false);
+        //サブカメラを表示
         subCamera.SetActive(true);
     }
 
     //戻るボタンが押されたとき
     private void back()
     {
+        //メインカメラを表示
         mainCamera.SetActive(true);
+        //サブカメラを消す
         subCamera.SetActive(false);
     }
-
-    private void costUpdate(int useCost)
-    {
-
-    }
-
     /*自分用ここまで*/
 }
