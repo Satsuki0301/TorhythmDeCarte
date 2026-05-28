@@ -6,12 +6,6 @@ using UnityEngine.XR;
 
 public class Takahito_HandController : MonoBehaviour
 {
-    /*
-     * やること
-     * カードを固定
-     * カードを整理
-     * 使う判定
-     */
 
     //ほかのスクリプト呼び出し
     private Takahito_StatusController statusController;
@@ -21,13 +15,16 @@ public class Takahito_HandController : MonoBehaviour
     private List<GameObject> handList = new List<GameObject>();
     private List<GameObject> deckLoghList = new List<GameObject>();
 
+    //ハンドの親オブジェクト
     [SerializeField]private Transform parentObject;
 
+    //手札整理用の初期場所
     int x = -5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //他スクリプトの宣言
         statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
         deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
     }
@@ -67,6 +64,7 @@ public class Takahito_HandController : MonoBehaviour
         Invoke("ArrangeCards", 0.05f);
     }
 
+    //ターン終了時の手札破棄
     public void TurnEnd()
     {
         HandDiscard();
@@ -79,10 +77,12 @@ public class Takahito_HandController : MonoBehaviour
         Debug.Log(handList.Count);
         for (int i = 0; i < handList.Count; i++)
         {
+            //初期位置から順番にカードの位置をずらしていく
             handList[i].transform.localPosition = new Vector3((x + i * 1.5f), -4, 0);
         }
     }
 
+    //手札の破棄
     private void HandDiscard()
     {
         //手札をすべて破棄する
@@ -102,7 +102,7 @@ public class Takahito_HandController : MonoBehaviour
             Debug.Log(handList.Count);
         }
 
-        //Hand(Canvas)に残っているカードを消す
+        //Handに残っているカードを消す
         for (int i = parentObject.childCount - 1; i >= 0; i--)
         {
             Debug.Log(parentObject.childCount);

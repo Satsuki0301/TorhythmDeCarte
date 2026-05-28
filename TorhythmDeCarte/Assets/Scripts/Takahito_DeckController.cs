@@ -3,10 +3,7 @@ using UnityEngine;
 
 public class Takahito_DeckController : MonoBehaviour
 {
-    /*やること
-     * カード生成
-     * 手札に配る
-     * 
+    /*
      * 決めたい
      * デッキの内容どこでもつ？
      * デッキの動作と宣言分けたい
@@ -27,8 +24,10 @@ public class Takahito_DeckController : MonoBehaviour
     private float cardSize = 2f;
     int x = -5;
     int y = -4;
+    //カードイラストのリスト
     [SerializeField] Sprite[] sprite = new Sprite[3];
 
+    //デッキログのリスト
     private List<GameObject> deckLoghList = new List<GameObject>();
     //private GameObject CardObj;
     //private GameObject prameter;
@@ -36,8 +35,9 @@ public class Takahito_DeckController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // 他スクリプトの宣言
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        Debug.Log(hand.transform);
+        //Debug.Log(hand.transform);
         //CardObj = GameObject.Find("CardTest");
         //起動したらHandにカード生成
         for (int i = 0; i < startHands; i++)
@@ -90,6 +90,7 @@ public class Takahito_DeckController : MonoBehaviour
     private GameObject Spawn(int i)
     {
         GameObject card = Instantiate(cardObj, new Vector3(-100, 0, 0), Quaternion.identity, hand.transform);
+        //リストからランダムにカードイラストを選ぶ
         SpriteRenderer s = card.GetComponent<SpriteRenderer>();
         s.sprite = sprite[Random.Range(0, 3)];
         return card;

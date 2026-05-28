@@ -8,13 +8,12 @@ public class Takahito_CardController : MonoBehaviour
     private Takahito_PlayerController playerController;
     private Takahito_EnemyController enemyController;
 
-    //親の情報を入れる変数
-    Transform cardParent;
+    //カード位置の保存変数
     private Vector3 offset;
     private bool isDragging = false;
     Vector3 pos;
 
-    //テスト
+    //テスト用
     bool isEnter = false;
     string tagName = "";
     private int cost = 2;
@@ -23,6 +22,7 @@ public class Takahito_CardController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //他スクリプトを宣言
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
         enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
@@ -46,6 +46,7 @@ public class Takahito_CardController : MonoBehaviour
 
     private void OnMouseDrag()
     {
+        //マウスをドラックしている間
         if (isDragging)
         {
             Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -57,6 +58,7 @@ public class Takahito_CardController : MonoBehaviour
     {
         if (isEnter && costCheck())
         {
+            //プレイヤーにカードを使用
             if(Ptag == tagName)
             {
                 Debug.Log("バフ");
@@ -64,6 +66,7 @@ public class Takahito_CardController : MonoBehaviour
                 buff();
                 handController.myListPosition(this.gameObject);
                 cardDestroy();
+            //敵にカードを使用
             }else if(Etag == tagName)
             {
                 Debug.Log("攻撃");
@@ -72,6 +75,7 @@ public class Takahito_CardController : MonoBehaviour
                 handController.myListPosition(this.gameObject);
                 cardDestroy();
             }
+            //エラー
             else
             {
                 Debug.Log("Error");
@@ -99,8 +103,10 @@ public class Takahito_CardController : MonoBehaviour
     }
 
     /*自分用(private)*/
+    //コストチェック
     private bool costCheck()
     {
+        //コストが足りているか
         if (playerController.costChack() <= 0)
         {
             return false;
@@ -111,6 +117,7 @@ public class Takahito_CardController : MonoBehaviour
     //コスト使用
     private void useCost()
     {
+        //playerControllerのスクリプト呼び出し
         playerController.costDecrease(cost);
     }
 
@@ -120,6 +127,7 @@ public class Takahito_CardController : MonoBehaviour
         Destroy(this.gameObject);
     }
 
+    /*テスト用*/
     private void attack()
     {
         enemyController.HpDecrease(5);
@@ -129,6 +137,7 @@ public class Takahito_CardController : MonoBehaviour
     {
         playerController.DefenseUp(5);
     }
+    /*テスト用ここまで*/
     /*自分用ここまで*/
 
 }

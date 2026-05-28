@@ -5,16 +5,15 @@ using UnityEngine.EventSystems;
 
 public class Takahito_EnemyController : MonoBehaviour
 {
-    //呼び出し用
+    //ほかのスクリプト呼び出し
     private Takahito_PlayerController playerController;
     private Takahito_StatusController statusController;
 
-    private int enemyMaxHp = 10;
-    private int enemyHp = 10;
-    private int enemyAttack = 5;
+    //敵のステータス
+    private int enemyMaxHp = 10; //HPバーに必要な最大値
+    private int enemyHp = 10; //HP
+    private int enemyAttack = 5; //攻撃力
 
-    //テスト用
-    private int intattack = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,20 +33,23 @@ public class Takahito_EnemyController : MonoBehaviour
     //敵の攻撃
     public void Attack()
     {
-        if(playerController.defenseChack() <= 0)
+        //プレイヤーの防御力が0以下のときはHPを減らす
+        if (playerController.defenseChack() <= 0)
         {
-            playerController.HpDecrease(intattack);
+            playerController.HpDecrease(enemyAttack);
         }
         else
         {
-            playerController.defenseDecrease(intattack);
+            playerController.defenseDecrease(enemyAttack);
         }
         
     }
 
+    //プレイヤーからの攻撃でHpを減少
     public void HpDecrease(int damage)
     {
         enemyHp -= damage;
+        //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
         {
             Destroy(this.gameObject);
@@ -57,13 +59,5 @@ public class Takahito_EnemyController : MonoBehaviour
 
 
     /*自分用*/
-    private bool costCheck()
-    {
-        if(playerController.costChack() <= 0)
-        {
-            return false;
-        }
-        return true;
-    }
     /*自分用ここまで*/
 }
