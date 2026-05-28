@@ -5,23 +5,24 @@ using System.Xml.Serialization;
 
 public class ShopController : MonoBehaviour
 {
-    //カードのパスを指定
+    //カードがある場所のパス
     private string cardsPath = "Cards";
 
-    //取得するカードの枚数
+    //取得するカードの枚数(3で固定)
     private const int cardsQuantity = 3;
 
     //カード表示の際の間隔と表示倍率
     private const float cardsInterval = 5f;
     private const float cardSize = 4f;
 
+    //ショップシーンが読み込まれたときに動作する
     private void Start()
     {
         RandomItemSpawn();
     }
 
     /// <summary>
-    /// Objectsフォルダからランダムで3つ取得し画面に表示する
+    /// Assets/Resourceフォルダからランダムで3つ取得し画面に表示する
     /// </summary>
     private void RandomItemSpawn()
     {

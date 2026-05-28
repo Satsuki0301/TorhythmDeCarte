@@ -14,7 +14,7 @@ public class ClickToDelete : MonoBehaviour
     }
 
     /// <summary>
-    /// クリックしたらアタッチされたオブジェクトを削除
+    /// クリックしたらこのスクリプトがアタッチされたオブジェクトを削除
     /// </summary>
     private void OnMouseDown()
     {
