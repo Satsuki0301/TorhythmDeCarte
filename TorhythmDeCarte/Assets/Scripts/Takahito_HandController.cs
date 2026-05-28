@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR;
 
 public class Takahito_HandController : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class Takahito_HandController : MonoBehaviour
 
     //ほかのスクリプト呼び出し
     private Takahito_StatusController statusController;
+    private Takahito_DeckController deckController;
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
@@ -21,10 +23,13 @@ public class Takahito_HandController : MonoBehaviour
 
     [SerializeField]private Transform parentObject;
 
+    int x = -5;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
+        deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
     }
 
     // Update is called once per frame
@@ -53,7 +58,8 @@ public class Takahito_HandController : MonoBehaviour
         //使ったカード自身を手札リストから抜く
         int myIndex = handList.IndexOf(my);
         //deckLogリストに入れてから抜く
-        deckLoghList.Add(handList[myIndex]);
+        //deckLoghList.Add(handList[myIndex]);
+        deckController.deckLogListAdd(handList[myIndex]);
         handList.RemoveAt(myIndex);
         //deckLogの更新
         statusController.DeckLog(deckLoghList.Count);
@@ -66,20 +72,14 @@ public class Takahito_HandController : MonoBehaviour
         HandDiscard();
     }
 
-    //自分用(private)
+    /*自分用(private)*/
     //手札の整理
     private void ArrangeCards()
     {
-        //Debug.Log(childCanvase);
+        Debug.Log(handList.Count);
         for (int i = 0; i < handList.Count; i++)
         {
-            //中心を0
-            float center = (handList.Count - 1) / 2.0f;
-            //カードの間隔
-            float interval = 150.0f;
-            //カードの位置
-            float x = (i - center) * interval;
-            handList[i].transform.localPosition = new Vector3(x, 0, 0);
+            handList[i].transform.localPosition = new Vector3((x + i * 1.5f), -4, 0);
         }
     }
 
@@ -112,4 +112,5 @@ public class Takahito_HandController : MonoBehaviour
         //deckLogの更新
         statusController.DeckLog(deckLoghList.Count);
     }
+    /*自分用ここまで*/
 }

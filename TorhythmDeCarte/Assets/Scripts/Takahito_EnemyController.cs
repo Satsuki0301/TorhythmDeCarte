@@ -3,16 +3,15 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class Takahito_EnemyController : MonoBehaviour, IDropHandler
+public class Takahito_EnemyController : MonoBehaviour
 {
     //呼び出し用
     private Takahito_PlayerController playerController;
+    private Takahito_StatusController statusController;
 
-    private int enemyHp = 0;
+    private int enemyMaxHp = 10;
+    private int enemyHp = 10;
     private int enemyAttack = 5;
-
-    //タグ
-    private string tagName = "card";
 
     //テスト用
     private int intattack = 5;
@@ -21,28 +20,17 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
     void Start()
     {
         playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
+        statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        statusController.EnemyHp(enemyMaxHp, enemyHp);
     }
 
-    public void OnDrop(PointerEventData eventData)
-    {
-        Debug.Log("攻撃された");
-        if (costCheck())
-        {
-            searchCard();
-        }
-        else
-        {
-            Debug.Log("コスト超過");
-        }
-       
-    }
 
-    //呼び出し用
+    /*呼び出し用(public)*/
     //敵の攻撃
     public void Attack()
     {
@@ -57,20 +45,18 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
         
     }
 
-    /*自分用*/
-    //ドロップされたカードを探す
-    private void searchCard()
+    public void HpDecrease(int damage)
     {
-        GameObject[] objs = GameObject.FindGameObjectsWithTag(tagName);
-
-        GameObject searchTargetObj = objs
-        .OrderBy(obj => Vector3.Distance(obj.transform.position, transform.position))
-        .FirstOrDefault();
-
-        //Debug.Log(searchTargetObj);
-        searchTargetObj.GetComponent<Takahito_CardController>().useCard();
+        enemyHp -= damage;
+        if (enemyHp <= 0)
+        {
+            Destroy(this.gameObject);
+        }
     }
+    /*呼び出し用ここまで*/
 
+
+    /*自分用*/
     private bool costCheck()
     {
         if(playerController.costChack() <= 0)
@@ -79,4 +65,5 @@ public class Takahito_EnemyController : MonoBehaviour, IDropHandler
         }
         return true;
     }
+    /*自分用ここまで*/
 }

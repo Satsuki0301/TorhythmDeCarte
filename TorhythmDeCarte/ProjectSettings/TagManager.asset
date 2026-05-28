@@ -8,14 +8,16 @@ TagManager:
   - notes
   - bar
   - card
+  - enemy
+  - player
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - card
+  - Character
   - Water
   - UI
-  - 
+  - Card
   - 
   - 
   - 

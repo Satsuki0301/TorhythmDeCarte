@@ -28,6 +28,11 @@ public class Takahito_PlayerController : MonoBehaviour
     }
 
     /*呼び出し用*/
+    public void DefenseUp(int defense)
+    {
+        playerDefense += defense;
+    }
+
     //敵からの攻撃でHpを減少
     public void HpDecrease(int enemyAttack)
     {
@@ -71,7 +76,6 @@ public class Takahito_PlayerController : MonoBehaviour
     {
         cost = 8;
     }
-    /*!ターン終了呼び出し*/
 
     /*プレイヤーのステータスを参照するよう*/
     //プレイヤーHPチェック
@@ -91,5 +95,5 @@ public class Takahito_PlayerController : MonoBehaviour
     {
         return cost;
     }
-    /*!プレイヤーのステータスを参照するよう*/
+    /*呼び出し用ここまで*/
 }

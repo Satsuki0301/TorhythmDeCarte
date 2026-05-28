@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Takahito_DeckController : MonoBehaviour
@@ -23,7 +24,12 @@ public class Takahito_DeckController : MonoBehaviour
 
     //スタートに必要な変数
     private int startHands = 4;
-    private float cardSize = 2000f;
+    private float cardSize = 2f;
+    int x = -5;
+    int y = -4;
+    [SerializeField] Sprite[] sprite = new Sprite[3];
+
+    private List<GameObject> deckLoghList = new List<GameObject>();
     //private GameObject CardObj;
     //private GameObject prameter;
 
@@ -31,17 +37,19 @@ public class Takahito_DeckController : MonoBehaviour
     void Start()
     {
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        Debug.Log(hand.transform);
         //CardObj = GameObject.Find("CardTest");
         //起動したらHandにカード生成
         for (int i = 0; i < startHands; i++)
         {
             //カード生成
-            drawCard = Spawn();
-            
+            drawCard = Spawn(i);
+            drawCard.transform.localScale = new Vector2(cardSize, cardSize);
             //HandControllerのListに追加
             AddCard(drawCard);
         }
         //手札整理
+        Debug.Log("手札整理");
         Invoke("ArrangeCards", 0.05f);
     }
 
@@ -50,15 +58,18 @@ public class Takahito_DeckController : MonoBehaviour
     {
     }
 
+    /*呼び出し用(public)*/
+    //ターン開始時の手札配り
     public void TurnStartHand(int drawInt)
     {
         //Debug.Log("配る");
         for (int i = 0; i < drawInt; i++)
         {
             //カード生成
-            drawCard = Spawn();
+            drawCard = Spawn(i);
             drawCard.transform.localScale = new Vector2(cardSize, cardSize);
             //HandControllerのListに追加
+            Debug.Log("手札整理");
             AddCard(drawCard);
         }
 
@@ -67,10 +78,21 @@ public class Takahito_DeckController : MonoBehaviour
         Invoke("ArrangeCards", 0.05f);
     }
 
-    //カード生成の関数
-    private GameObject Spawn()
+    //使ったカードのリスト追加
+    public void deckLogListAdd(GameObject deleteCard)
     {
-        return Instantiate(cardObj, hand.transform);
+        deckLoghList.Add(deleteCard);
+    }
+    /*呼び出し用ここまで*/
+
+    /*自分用(private)*/
+    //カード生成の関数
+    private GameObject Spawn(int i)
+    {
+        GameObject card = Instantiate(cardObj, new Vector3(-100, 0, 0), Quaternion.identity, hand.transform);
+        SpriteRenderer s = card.GetComponent<SpriteRenderer>();
+        s.sprite = sprite[Random.Range(0, 3)];
+        return card;
     }
 
     //HandControllerのListに追加の関数
@@ -85,4 +107,5 @@ public class Takahito_DeckController : MonoBehaviour
     {
         handController.CallArrangeCards();
     }
+    /*自分用ここまで*/
 }

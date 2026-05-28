@@ -18,8 +18,15 @@ public class Takahito_BattleContolre : MonoBehaviour
     private Takahito_EnemyController enemyController;
     private Takahito_PlayerController playerController;
 
+    [SerializeField] private GameObject mainCamera;
+    [SerializeField] private GameObject subCamera;
+    
+
     //ターン終了ボタン
     [SerializeField] Button turnButton;
+    [SerializeField] Button deckLogButton;
+    [SerializeField] Button backButton;
+
 
     //テスト用
     private int drawInt; 
@@ -30,6 +37,8 @@ public class Takahito_BattleContolre : MonoBehaviour
     void Start()
     {
         turnButton.onClick.AddListener(turnManagement);
+        deckLogButton.onClick.AddListener(deckLogList);
+        backButton.onClick.AddListener(back);
         deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
@@ -53,6 +62,8 @@ public class Takahito_BattleContolre : MonoBehaviour
         }
     }
 
+    /*自分用(private)*/
+    //ターン終了のボタンが押された時
     private void turnManagement()
     {
         Debug.Log("ターン終了");
@@ -71,10 +82,24 @@ public class Takahito_BattleContolre : MonoBehaviour
         
     }
 
+    //デッキログのボタンが押されたとき
+    private void deckLogList()
+    {
+        mainCamera.SetActive(false);
+        subCamera.SetActive(true);
+    }
+
+    //戻るボタンが押されたとき
+    private void back()
+    {
+        mainCamera.SetActive(true);
+        subCamera.SetActive(false);
+    }
+
     private void costUpdate(int useCost)
     {
 
     }
 
-
+    /*自分用ここまで*/
 }

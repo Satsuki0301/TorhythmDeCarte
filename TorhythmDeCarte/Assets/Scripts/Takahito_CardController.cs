@@ -1,122 +1,134 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.Events;
-using System.Collections;
-using System.Collections.Generic;
+using UnityEngine.UIElements;
 
-public class Takahito_CardController : MonoBehaviour//,IDragHandler, IEndDragHandler, IBeginDragHandler//,IPointerEnterHandler, IPointerExitHandler
+public class Takahito_CardController : MonoBehaviour
 {
-    /*
-     * やること
-     * カードのドラッグ＆ドロップ
-     * カード事の効果実装
-     * 
-     */
-
     //ほかのスクリプト呼び出し
     private Takahito_HandController handController;
     private Takahito_PlayerController playerController;
+    private Takahito_EnemyController enemyController;
+
     //親の情報を入れる変数
     Transform cardParent;
-    //判定用
-    CanvasGroup canvasGroup;
+    private Vector3 offset;
+    private bool isDragging = false;
+    Vector3 pos;
 
-    // 浮かせる高さ
-    private float hoverHeight = 0.2f;
-    // 浮かせる速度
-    private float moveSpeed = 5f;
-
-    private Vector3 originalPosition;
-    private Vector3 targetPosition;
-
-    //Excelデータ
-
-    //テスト用
-    private int costs;
-    private int cost11 = 2;
-
+    //テスト
+    bool isEnter = false;
+    string tagName = "";
+    private int cost = 2;
+    private string Ptag = "player";
+    private string Etag = "enemy";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        canvasGroup = GetComponent<CanvasGroup>();
-        //rend = GetComponent<Renderer>();
-
-
-
+        enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        
     }
 
-    private void OnMouseEnter()
+    //マウスのドラッグ操作
+    private void OnMouseDown()
     {
-        Debug.Log("重なった");
+        //現在地を保存
+        pos = transform.position;
+        Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        offset = transform.position - mousePosition;
+        isDragging = true;
     }
 
     private void OnMouseDrag()
     {
-        Debug.Log("つかんだ");
+        if (isDragging)
+        {
+            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            transform.position = mousePosition + offset;
+        }
     }
 
-    //ドラッグ関数
-    //public void OnBeginDrag(PointerEventData eventData)
-    //{
-    //    //親を持ってくる
-    //    cardParent = transform.parent;
-    //    transform.SetParent(cardParent, false);
-    //    canvasGroup.blocksRaycasts = false;
-    //    //Debug.Log(cardParent);
-    //}
-    //public void OnDrag(PointerEventData eventData)
-    //{
-    //    transform.position = eventData.position;
-    //}
-
-    //public void OnEndDrag(PointerEventData eventData)
-    //{
-    //    transform.SetParent(cardParent, false);
-    //    canvasGroup.blocksRaycasts = true;
-    //    handController.CallArrangeCards();
-    //}
-
-    //public void OnPointerExit(PointerEventData eventData)
-    //{
-    //    //Debug.Log("離れた");
-    //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
-    //}
-
-    //public void OnPointerEnter(PointerEventData eventData)
-    //{
-    //    //Debug.Log("重なった");
-    //    //targetPosition = originalPosition + Vector3.up * hoverHeight;
-    //}
-
-    /*呼び出し用関数*/
-    public void useCard()
+    private void OnMouseUp()
     {
-        Debug.Log("使った");
-        useCost();
-        handController.myListPosition(this.gameObject);
-        cardDestroy();
-        //return;
+        if (isEnter && costCheck())
+        {
+            if(Ptag == tagName)
+            {
+                Debug.Log("バフ");
+                useCost();
+                buff();
+                handController.myListPosition(this.gameObject);
+                cardDestroy();
+            }else if(Etag == tagName)
+            {
+                Debug.Log("攻撃");
+                useCost();
+                attack();
+                handController.myListPosition(this.gameObject);
+                cardDestroy();
+            }
+            else
+            {
+                Debug.Log("Error");
+                Debug.Log(tagName);
+            }
+
+        }
+        //カードを元の位置に戻す
+        transform.position = pos;
+        isDragging = false;
     }
 
-    /*このスクリプトで使う関数*/
+    //カードがキャラクターに当たっているか
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        isEnter = true;
+        //当たったオブジェクトのタグを取得
+        tagName = collision.gameObject.tag;
+    }
+
+    //カードがキャラクターから離れた時
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        isEnter = false;
+    }
+
+    /*自分用(private)*/
+    private bool costCheck()
+    {
+        if (playerController.costChack() <= 0)
+        {
+            return false;
+        }
+        return true;
+    }
+
     //コスト使用
     private void useCost()
     {
-        Debug.Log(costs);
-        playerController.costDecrease(cost11);
+        playerController.costDecrease(cost);
     }
 
+    //カード削除
     private void cardDestroy()
     {
         Destroy(this.gameObject);
     }
+
+    private void attack()
+    {
+        enemyController.HpDecrease(5);
+    }
+
+    private void buff()
+    {
+        playerController.DefenseUp(5);
+    }
+    /*自分用ここまで*/
 
 }
