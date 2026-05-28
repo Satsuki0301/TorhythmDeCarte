@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// 今は使っておりません！！！！
+
 public class HSBar : MonoBehaviour
 {
 
