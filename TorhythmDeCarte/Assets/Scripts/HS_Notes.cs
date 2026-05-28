@@ -7,10 +7,10 @@ public class HSNotesScripts : MonoBehaviour
 
     void Start()
     {
+        // フレームレートは120
         Application.targetFrameRate = 120;       
     }
 
-    // Update is called once per frame
     void Update()
     {
         // ノーツを前方（-Z方向）に移動させる
