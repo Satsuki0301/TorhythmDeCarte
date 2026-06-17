@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8de39995677f1246a5093a97ee1b3e5, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8de39995677f1246a5093a97ee1b3e5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
