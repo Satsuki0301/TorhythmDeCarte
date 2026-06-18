@@ -1645,7 +1645,7 @@ SpriteRenderer:
   m_Size: {x: 15.62, y: 19.02}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &968708915
 Transform:
@@ -1878,14 +1878,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1182862761}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: TitleButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: TitleScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1182862763
@@ -2123,6 +2123,8 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: 801735bebd295ea458da50e6337ca80c, type: 2}
   my: {fileID: 1265076791}
   sprite1: {fileID: -1680290480696829314, guid: eee8ab7b5b2bd89498810c71cfa3be2c, type: 3}
+  spritename: '"C:\Users\2411095\Documents\TorhythmDeCarte\TorhythmDeCarte\Assets\EnemyImage\slime\slime
+    1.png"'
 --- !u!212 &1265076791
 SpriteRenderer:
   serializedVersion: 2
@@ -2180,7 +2182,7 @@ SpriteRenderer:
   m_Size: {x: 18.82, y: 17.62}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1265076792
 Transform:
