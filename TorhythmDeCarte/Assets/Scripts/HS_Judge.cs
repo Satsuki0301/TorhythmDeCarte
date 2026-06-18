@@ -14,18 +14,24 @@ public class HSJudge : MonoBehaviour
     public GameObject judge;
     public GameObject notes;
 
+    public notes notesData;
+
     [SerializeField] TextMeshProUGUI PGBM;
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 1;
 
     private int score = 0;          // ノーツを叩けた精度 を初期化
     // ↓↓↓ NotesGeneratorからデータをもらってくる?
-    private int maxSpawn = 32;      // 最大ノーツ生成個数をとりあえず
+    //private int maxSpawn = 16;      // 最大ノーツ生成個数をとりあえず
+    public int maxSpawn;
 
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
+
+        // fuguaidetemasu
+        maxSpawn = notesData.dataArray[0].Truenumber;
     }
 
     void Update()

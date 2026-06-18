@@ -363,6 +363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 0}
   notes: {fileID: 0}
+  notesData: {fileID: 0}
   PGBM: {fileID: 1036686777}
   COMBO: {fileID: 131257549}
 --- !u!58 &158852155
@@ -432,6 +433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
+  notesData: {fileID: 11400000, guid: 3ae0417052e28fe408c8863d9350682d, type: 2}
 --- !u!4 &210882074
 Transform:
   m_ObjectHideFlags: 0
