@@ -2491,7 +2491,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6705984063039480421, guid: 8295d907558630e43984eebf996beacc, type: 3}
+  m_Sprite: {fileID: 6705984063039480421, guid: 89612f8ee494a99429aeae504d835e21, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2499,7 +2499,7 @@ SpriteRenderer:
   m_Size: {x: 15.62, y: 19.02}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!4 &968708915
 Transform:
@@ -2637,6 +2637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
+  notesData: {fileID: 0}
 --- !u!1 &1150802524
 GameObject:
   m_ObjectHideFlags: 0
@@ -3448,7 +3449,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3618851452078965172, guid: 4669e83e557fbeb419cb971a5deab8bb, type: 3}
+  m_Sprite: {fileID: -3618851452078965172, guid: dce02dd9718d3f34c9957dbaf2d920d0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3456,7 +3457,7 @@ SpriteRenderer:
   m_Size: {x: 18.82, y: 17.62}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!4 &1265076792
 Transform:
@@ -5103,8 +5104,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 0}
   notes: {fileID: 0}
+  notesData: {fileID: 0}
   PGBM: {fileID: 1741918091}
   COMBO: {fileID: 1209281807}
+  maxSpawn: 0
 --- !u!212 &1799491289
 SpriteRenderer:
   serializedVersion: 2
