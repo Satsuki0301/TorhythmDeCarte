@@ -8,8 +8,8 @@ public class Takahito_HandController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    private Takahito_StatusController statusController;
-    private Takahito_DeckController deckController;
+    [SerializeField] private Takahito_StatusController statusController;
+    [SerializeField] private Takahito_DeckController deckController;
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
@@ -25,8 +25,8 @@ public class Takahito_HandController : MonoBehaviour
     void Start()
     {
         //他スクリプトの宣言
-        statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
-        deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
+        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
+        //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
     }
 
     // Update is called once per frame

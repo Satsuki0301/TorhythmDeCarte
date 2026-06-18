@@ -25,7 +25,11 @@ public class EnemyData
   public int Attack { get {return attack; } set { this.attack = value;} }
   
   [SerializeField]
-  float debuff;
-  public float Debuff { get {return debuff; } set { this.debuff = value;} }
+  int debuff;
+  public int Debuff { get {return debuff; } set { this.debuff = value;} }
+  
+  [SerializeField]
+  string image;
+  public string Image { get {return image; } set { this.image = value;} }
   
 }

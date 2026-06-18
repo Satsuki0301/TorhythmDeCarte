@@ -7,10 +7,10 @@ public class Takahito_BattleContolre : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    private Takahito_DeckController deckController;
-    private Takahito_HandController handController;
-    private Takahito_EnemyController enemyController;
-    private Takahito_PlayerController playerController;
+    [SerializeField] private Takahito_DeckController deckController;
+    [SerializeField] private Takahito_HandController handController;
+    [SerializeField] private Takahito_EnemyController enemyController;
+    [SerializeField] private Takahito_PlayerController playerController;
 
     //カメラ
     [SerializeField] private GameObject mainCamera;
@@ -18,9 +18,9 @@ public class Takahito_BattleContolre : MonoBehaviour
     
 
     //ターン終了ボタン
-    [SerializeField] Button turnButton;
-    [SerializeField] Button deckLogButton;
-    [SerializeField] Button backButton;
+    [SerializeField] private Button turnButton;
+    [SerializeField] private Button deckLogButton;
+    [SerializeField] private Button backButton;
 
 
     //テスト用
@@ -36,16 +36,21 @@ public class Takahito_BattleContolre : MonoBehaviour
         deckLogButton.onClick.AddListener(deckLogList);
         backButton.onClick.AddListener(back);
         //他スクリプトの宣言
-        deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
-        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
-        playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
+        //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
+        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        //enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
+        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
 
     }
 
     // Update is called once per frame
     void Update()
     {
+        //敵がいないなら終了
+        if(enemyController == null)
+        {
+            SceneManager.LoadScene("TitleScene");
+        }
         //テスト
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
@@ -56,6 +61,16 @@ public class Takahito_BattleContolre : MonoBehaviour
         {
             SceneManager.LoadScene("TitleScene");
         }
+    }
+
+    public Takahito_EnemyController test()
+    {
+        return enemyController;
+    }
+
+    public Takahito_PlayerController test2()
+    {
+        return playerController;
     }
 
     /*自分用(private)*/
@@ -72,7 +87,10 @@ public class Takahito_BattleContolre : MonoBehaviour
         playerController.defenseReset();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
-        enemyController.Attack();
+        if(enemyController != null)
+        {
+            enemyController.Attack();
+        }
         drawInt = 4;
         deckController.TurnStartHand(drawInt);
         
