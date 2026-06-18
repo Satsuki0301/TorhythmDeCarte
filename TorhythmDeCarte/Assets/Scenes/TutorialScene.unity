@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -315,8 +315,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -639,14 +639,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 326073136}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: TitleButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: TitleScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &326073138
@@ -746,8 +746,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AE\u30E3\u30E9\u30EA\u30FC\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1183,8 +1183,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1875,8 +1875,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2161,8 +2161,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30EA\u30BA\u30E0\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

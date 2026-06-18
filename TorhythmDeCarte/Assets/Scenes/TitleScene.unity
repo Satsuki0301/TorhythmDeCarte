@@ -217,14 +217,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8905548}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: RhythmButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: HayatoSScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &8905550
@@ -324,8 +324,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u7D42\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -500,14 +500,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 217798568}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: GalleryButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: GalleryScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &217798570
@@ -917,14 +917,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 554671422}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: StartButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: TakahitoScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &554671420
@@ -1199,8 +1199,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1336,8 +1336,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30EA\u30BA\u30E0\u30B7\u30FC\u30F3\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1473,8 +1473,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B9\u30BF\u30FC\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1649,14 +1649,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1180821198}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: TutorialButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: TutorialScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1180821200
@@ -1756,8 +1756,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AF\u30EA\u30A2\u30B7\u30FC\u30F3\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1932,14 +1932,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1371815267}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: ShopButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: ShopScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1371815269
@@ -2039,8 +2039,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ~ Torhythm De Carte ~
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2215,14 +2215,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1550432548}
         m_TargetAssemblyTypeName: SceneController, Assembly-CSharp
-        m_MethodName: ClearButton
-        m_Mode: 1
+        m_MethodName: ChangeSceneButton
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: ClearScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1550432550
@@ -2322,8 +2322,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7\u30B7\u30FC\u30F3\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2459,8 +2459,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AE\u30E3\u30E9\u30EA\u30FC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2706,8 +2706,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C8\u30EA\u30BA\u30E0\u30C9\u30A5\u30AB\u30EB\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
