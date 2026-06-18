@@ -10,8 +10,8 @@ public class Takahito_EnemyController : MonoBehaviour
     private Takahito_StatusController statusController;
 
     //敵のステータス
-    private int enemyMaxHp = 10; //HPバーに必要な最大値
-    private int enemyHp = 10; //HP
+    private int enemyMaxHp = 70; //HPバーに必要な最大値
+    private int enemyHp = 70; //HP
     private int enemyAttack = 5; //攻撃力
 
 

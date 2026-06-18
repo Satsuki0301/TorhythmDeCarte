@@ -22,7 +22,6 @@ public class Takahito_StatusController : MonoBehaviour
     private float useCardtime = 2.0f; //カードを使ったことをテキストに表示する時間
     private string CardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
-    private string usedCardMessage = ""; //カードを使ったこと表示するテキストをなくすための変数
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
 
     private int enemyHp = 0;
@@ -36,12 +35,10 @@ public class Takahito_StatusController : MonoBehaviour
     //テキストの更新
     void Update()
     {
-        playerHPText.text = "HP: " + playerHP;
-        playerDefenseText.text = playerDefense.ToString();
-        costText.text = cost.ToString();
-        deckLogText.text = deckLogNumber.ToString();
-        useCardText.text = CardMessage;
-        enemyHpUI.value = enemyHp;
+
+        
+        
+        //enemyHpUI.value = enemyHp;
     }
 
     /*呼び出し用*/
@@ -51,6 +48,9 @@ public class Takahito_StatusController : MonoBehaviour
         this.playerHP = HP;
         this.cost = cost;
         this.playerDefense = defense;
+        playerHPText.text = "HP: " + playerHP;
+        playerDefenseText.text = playerDefense.ToString();
+        costText.text = cost.ToString();
     }
 
     //敵のHPの更新
@@ -59,15 +59,17 @@ public class Takahito_StatusController : MonoBehaviour
         //HPの変数の更新
         this.enemyHp = enemyHp;
         //HPバーのマックス値の設定
-        enemyHpUI.maxValue = enemyMaxHp;
+        //enemyHpUI.maxValue = enemyMaxHp;
     }
 
     //使ったカード(捨てた)の枚数の更新
     public void DeckLog(int deckLogNumber)
     {
         this.deckLogNumber = deckLogNumber;
+        deckLogText.text = deckLogNumber.ToString();
         //カードを使ったことを表示2秒後に空白にする
         CardMessage = useCardMessage;
+        useCardText.text = CardMessage;
         Invoke("MessageTextReset", useCardtime);
     }
 
@@ -78,7 +80,8 @@ public class Takahito_StatusController : MonoBehaviour
     //メッセージのリセット
     private void MessageTextReset()
     {
-        CardMessage = usedCardMessage;
+        CardMessage = "";
+        useCardText.text = CardMessage;
     }
     /*自分用ここまで*/
 }

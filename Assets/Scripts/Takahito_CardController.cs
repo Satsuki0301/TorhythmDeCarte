@@ -8,6 +8,8 @@ public class Takahito_CardController : MonoBehaviour
     private Takahito_PlayerController playerController;
     private Takahito_EnemyController enemyController;
 
+    [SerializeField] private Card cardData;
+
     //カード位置の保存変数
     private Vector3 offset;
     private bool isDragging = false;
@@ -16,9 +18,15 @@ public class Takahito_CardController : MonoBehaviour
     //テスト用
     bool isEnter = false;
     string tagName = "";
-    private int cost = 2;
+    private int cost = 0;
+    private int maxPower = 0;
+    private int minPower = 0;
+    private string Type = "";
     private string Ptag = "player";
     private string Etag = "enemy";
+
+    //カードイラストのリスト
+    [SerializeField] Sprite[] sprite = new Sprite[3];
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,6 +42,19 @@ public class Takahito_CardController : MonoBehaviour
         
     }
 
+    private void Awake()
+    {
+        int s = Random.Range(1, 32);
+        cost = cardData.dataArray[s].Cost;
+        maxPower = cardData.dataArray[s].Maxattack;
+        minPower = cardData.dataArray[s].Minattack;
+        Type = cardData.dataArray[s].Cardtype;
+        //リストからランダムにカードイラストを選ぶ
+        //SpriteRenderer image = this.GetComponent<SpriteRenderer>();
+        //image.sprite = sprite[Random.Range(0, sprite.Length)];
+        cardType(Type);
+    }
+
     //マウスのドラッグ操作
     private void OnMouseDown()
     {
@@ -42,6 +63,8 @@ public class Takahito_CardController : MonoBehaviour
         Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         offset = transform.position - mousePosition;
         isDragging = true;
+        Debug.Log(cost);
+        Debug.Log(maxPower);
     }
 
     private void OnMouseDrag()
@@ -59,7 +82,7 @@ public class Takahito_CardController : MonoBehaviour
         if (isEnter && costCheck())
         {
             //プレイヤーにカードを使用
-            if(Ptag == tagName)
+            if(Ptag == tagName && Type == "DEF")
             {
                 Debug.Log("バフ");
                 useCost();
@@ -67,11 +90,11 @@ public class Takahito_CardController : MonoBehaviour
                 handController.myListPosition(this.gameObject);
                 cardDestroy();
             //敵にカードを使用
-            }else if(Etag == tagName)
+            }else if(Etag == tagName && Type == "ATK")
             {
                 Debug.Log("攻撃");
                 useCost();
-                attack();
+                attack(this.maxPower);
                 handController.myListPosition(this.gameObject);
                 cardDestroy();
             }
@@ -127,10 +150,23 @@ public class Takahito_CardController : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    /*テスト用*/
-    private void attack()
+    private void cardType(string type)
     {
-        enemyController.HpDecrease(5);
+        SpriteRenderer image = this.GetComponent<SpriteRenderer>();
+        switch (type) {
+            case "ATK":
+                image.sprite = sprite[0];
+                break;
+            case "DEF":
+                image.sprite = sprite[1];
+                break;
+        }
+    }
+
+    /*テスト用*/
+    private void attack(int power)
+    {
+        enemyController.HpDecrease(power);
     }
 
     private void buff()
