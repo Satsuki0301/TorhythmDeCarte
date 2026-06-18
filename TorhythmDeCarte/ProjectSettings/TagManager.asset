@@ -3,21 +3,15 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags:
-  - delete
-  - notes
-  - bar
-  - card
-  - enemy
-  - player
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Character
+  - 
   - Water
   - UI
-  - Card
+  - 
   - 
   - 
   - 
