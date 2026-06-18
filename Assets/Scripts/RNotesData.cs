@@ -18,7 +18,7 @@ namespace Assets.Scripts
         Binary3,
         Binary2,
         Binary1,
-        NotesDecimal,
+        Truenumber,
         NotesLevel,
 
 
