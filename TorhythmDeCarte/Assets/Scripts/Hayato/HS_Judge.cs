@@ -20,18 +20,24 @@ public class HSJudge : MonoBehaviour
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 1;
 
-    private int score = 0;          // ノーツを叩けた精度 を初期化
-    // ↓↓↓ NotesGeneratorからデータをもらってくる?
-    //private int maxSpawn = 16;      // 最大ノーツ生成個数をとりあえず
-    public int maxSpawn;
+    private int score = 0;      // ノーツを叩けた精度 を初期化
+    private int maxSpawn;       // 叩くノーツがいくつあるか
+
+    // ここは Card の Excelファイルからを参照
+    private int rhythmLevel = 1;
 
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
 
-        // fuguaidetemasu
-        maxSpawn = notesData.dataArray[0].Truenumber;
+        // rhythmLevel が ○○のもののうち、
+        // ランダムでnotesData.dataArray[ここがランダム！].Truenumberをもらう
+        if (notesData.dataArray[22].Noteslevel == rhythmLevel)
+        {
+
+        }
+        maxSpawn = notesData.dataArray[22].Truenumber;
     }
 
     void Update()
@@ -41,9 +47,13 @@ public class HSJudge : MonoBehaviour
         // スペースを押すと
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            // "ノーツの判定位置とノーツの距離"を測る
-            float  offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
-            Judgement(offset);
+            try
+            {
+                // "ノーツの判定位置とノーツの距離"を測る
+                float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
+                Judgement(offset);
+            }
+            catch{}
         }
 
     }
@@ -55,7 +65,6 @@ public class HSJudge : MonoBehaviour
         // "ノーツの判定位置とノーツの距離"が0.5f以内の場合のみ
         if (offset < 0.5f)
         { 
-
             switch (offset)
             {
                 case < 0.1f:
@@ -92,7 +101,7 @@ public class HSJudge : MonoBehaviour
             // 打ったノーツを消す
             Destroy(notes);
 
-            // score ÷ maxNotes でperfect率を出す。
+            // score ÷ maxSpawn でperfect率を出す。
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
             string ritsu = (score / maxSpawn).ToString();
             COMBO.text = ritsu + "%";

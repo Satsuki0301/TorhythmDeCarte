@@ -10,51 +10,62 @@ public class HSNotesGenerator : MonoBehaviour
     public notes notesData;
 
     private float span = 0.125f;    // 生成速度
-    private int maxSpawn;           // 最大生成個数
-
     private float delta = 0;        // 時間カウントの初期化
     private int spawnCount = 0;     // ノーツの生成数の初期化
 
+    private const int measure = 16;       // 最大生成個数16個の定数
+
+    private int roop;       // 何回処理を行うか
+    private int cardNum;    // カードを何枚使ったかを入れるやつ
+
     private bool rhythm;
-    private int i = 16;
+    private int rCount = 16;
 
     void Start()
     {
-        maxSpawn = notesData.dataArray[0].Truenumber;      
+        // カードを何枚使ったか
+        cardNum = 1;
     }
 
     void Update()
     {
-        if(spawnCount >= maxSpawn)
+        // cardNum に応じて処理の回数を変更
+        if(roop <= cardNum)
         {
-            return;
-        }
-
-        // 時間カウント
-        this.delta += Time.deltaTime;
-
-        // spanの値によって生成速度が変わる
-        if (this.delta > this.span)
-        {
-            this.delta = 0f;
-
-            spawnCount++;
-
-            if (i == 0)
+            if (spawnCount >= measure)
             {
-                i = 16;
+                return;
             }
 
-            rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{i}").GetValue(notesData.dataArray[0]);
-            i--;
+            // 時間カウント
+            this.delta += Time.deltaTime;
 
-            if (rhythm == true)
+            // spanの値によって生成速度が変わる
+            if (this.delta > this.span)
             {
-                // ここでノーツを生成する
-                GameObject go = Instantiate(notes);
-                go.transform.position = new Vector3(10, 0, 0);
-            }
+                this.delta = 0f;
 
-        }
-    }
+                spawnCount++;
+
+                if (rCount == 0)
+                {
+                    rCount = 16;
+                }
+
+                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[22]);
+                rCount--;
+
+                if (rhythm == true)
+                {
+                    // ここでノーツを生成する
+                    GameObject go = Instantiate(notes);
+                    go.transform.position = new Vector3(10, 0, 0);
+                } // if rhythm == true
+            } // if delta > span
+
+            roop++;
+
+        } // if roop <= cardNum
+
+    } // update
 }
