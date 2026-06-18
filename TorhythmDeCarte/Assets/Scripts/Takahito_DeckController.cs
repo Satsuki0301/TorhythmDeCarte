@@ -19,6 +19,9 @@ public class Takahito_DeckController : MonoBehaviour
     [SerializeField] private GameObject cardObj;
     [SerializeField] private GameObject hand;
 
+    //[SerializeField] private ExcelExample excelExample;
+    [SerializeField] private Card cardDate;
+
     //スタートに必要な変数
     private int startHands = 4;
     private float cardSize = 2f;
@@ -28,9 +31,16 @@ public class Takahito_DeckController : MonoBehaviour
     [SerializeField] Sprite[] sprite = new Sprite[3];
 
     //デッキログのリスト
-    private List<GameObject> deckLoghList = new List<GameObject>();
+    private List<CardData> deckList = new List<CardData>();
+    private List<GameObject> deckLogList = new List<GameObject>();
     //private GameObject CardObj;
     //private GameObject prameter;
+
+    //List<EnemyData> list = new List<EnemyData>();
+    private EnemyData list;
+    int d0 = 0;
+    int d1 = 1;
+    int d2 = 2;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,6 +50,11 @@ public class Takahito_DeckController : MonoBehaviour
         //Debug.Log(hand.transform);
         //CardObj = GameObject.Find("CardTest");
         //起動したらHandにカード生成
+        //test();
+
+
+        //Debug.Log(tempmaster.dataArray[1].Hp);
+        //deckList.Add();
         for (int i = 0; i < startHands; i++)
         {
             //カード生成
@@ -81,7 +96,7 @@ public class Takahito_DeckController : MonoBehaviour
     //使ったカードのリスト追加
     public void deckLogListAdd(GameObject deleteCard)
     {
-        deckLoghList.Add(deleteCard);
+        deckLogList.Add(deleteCard);
     }
     /*呼び出し用ここまで*/
 
@@ -91,8 +106,8 @@ public class Takahito_DeckController : MonoBehaviour
     {
         GameObject card = Instantiate(cardObj, new Vector3(-100, 0, 0), Quaternion.identity, hand.transform);
         //リストからランダムにカードイラストを選ぶ
-        SpriteRenderer s = card.GetComponent<SpriteRenderer>();
-        s.sprite = sprite[Random.Range(0, 3)];
+        //SpriteRenderer s = card.GetComponent<SpriteRenderer>();
+        //s.sprite = sprite[Random.Range(0, 3)];
         return card;
     }
 
@@ -109,4 +124,21 @@ public class Takahito_DeckController : MonoBehaviour
         handController.CallArrangeCards();
     }
     /*自分用ここまで*/
+
+    private void test()
+    {
+        
+        //list = tempmaster.dataArray[0];
+        for ( int i = 0; i <= 2; i++)
+        {
+            List<string> s = new List<string> { "Hp", "Debuff" };
+            //var d = GetType().GetField("d" + i, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            //Debug.Log(d.GetValue(this));
+            //string name = "hp" + i;
+            //float hp = tempmaster.dataArray[0].;
+            ;
+        }
+        
+
+    }
 }

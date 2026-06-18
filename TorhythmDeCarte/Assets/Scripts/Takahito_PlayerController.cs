@@ -7,7 +7,7 @@ public class Takahito_PlayerController : MonoBehaviour
     private Takahito_StatusController statusController;
 
     //プレイヤーステータス
-    private int playerHp = 5; //HP
+    private int playerHp = 20; //HP
     private int playerDefense = 0; //防御
     private int cost = 8; //コスト
 
