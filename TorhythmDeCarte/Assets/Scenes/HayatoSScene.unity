@@ -363,7 +363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 0}
   notes: {fileID: 0}
-  notesData: {fileID: 0}
+  notesData: {fileID: 11400000, guid: 3664a7f3f7d8e06448821f651f01f489, type: 2}
   PGBM: {fileID: 1036686777}
   COMBO: {fileID: 131257549}
 --- !u!58 &158852155
@@ -433,7 +433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 3ae0417052e28fe408c8863d9350682d, type: 2}
+  notesData: {fileID: 11400000, guid: 3664a7f3f7d8e06448821f651f01f489, type: 2}
 --- !u!4 &210882074
 Transform:
   m_ObjectHideFlags: 0
@@ -1075,8 +1075,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: f8c3b8bf20476d94f8f82a567858e261, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
