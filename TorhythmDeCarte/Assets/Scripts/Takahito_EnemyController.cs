@@ -2,12 +2,23 @@ using NUnit.Framework.Internal;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
+using UnityEngine.UI;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class Takahito_EnemyController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
-    private Takahito_PlayerController playerController;
-    private Takahito_StatusController statusController;
+    [SerializeField] private Takahito_PlayerController playerController;
+    //敵のHPバー
+    [SerializeField] private Slider enemyHpUI;
+
+    [SerializeField] private Enemy enemyData;
+
+    [SerializeField] private SpriteRenderer my;
+    [SerializeField] private Sprite sprite1;
+    [SerializeField]private string spritename = "\"C:\\Users\\2411095\\Documents\\TorhythmDeCarte\\TorhythmDeCarte\\Assets\\EnemyImage\\slime\\slime 1.png\"";
 
     //敵のステータス
     private int enemyMaxHp = 70; //HPバーに必要な最大値
@@ -18,14 +29,21 @@ public class Takahito_EnemyController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
+        //HPバーのマックス値の設定
+        enemyHpUI.maxValue = enemyMaxHp;
+        enemyHpUI.value = enemyHp;
+        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
+        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        statusController.EnemyHp(enemyMaxHp, enemyHp);
+        if (Keyboard.current.wKey.wasPressedThisFrame)
+        {
+            my.sprite = Resources.Load<Sprite>("Sprites/" + spritename);
+            Debug.Log(sprite1);
+        }
     }
 
 
@@ -49,6 +67,7 @@ public class Takahito_EnemyController : MonoBehaviour
     public void HpDecrease(int damage)
     {
         enemyHp -= damage;
+        EnemyHp(enemyHp);
         //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
         {
@@ -59,5 +78,13 @@ public class Takahito_EnemyController : MonoBehaviour
 
 
     /*自分用*/
+
+    //敵のHPの更新
+    private void EnemyHp(int enemyHp)
+    {
+        //HPの変数の更新
+        this.enemyHp = enemyHp;
+        enemyHpUI.value = enemyHp;
+    }
     /*自分用ここまで*/
 }

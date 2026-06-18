@@ -4,19 +4,19 @@ public class Takahito_PlayerController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    private Takahito_StatusController statusController;
+    [SerializeField] private Takahito_StatusController statusController;
 
     //プレイヤーステータス
-    private int playerHp = 20; //HP
-    private int playerDefense = 0; //防御
-    private int cost = 8; //コスト
+    [SerializeField]private int playerHp = 20; //HP
+    [SerializeField]private int playerDefense = 0; //防御
+    [SerializeField]private int cost = 8; //コスト
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //他スクリプトの宣言
-        statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
+        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
     }
 
     // Update is called once per frame

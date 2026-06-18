@@ -10,7 +10,12 @@ public class Takahito_DeckController : MonoBehaviour
     */
 
     //ほかのスクリプト呼び出し
-    private Takahito_HandController handController;
+    [SerializeField] private Takahito_EnemyController enemyController;
+    [SerializeField] private Takahito_HandController handController;
+    [SerializeField] private Takahito_PlayerController playerController;
+
+    //カードコントローラーの宣言
+    private Takahito_CardController cardController;
 
     //保存用変数
     private GameObject drawCard;
@@ -24,11 +29,11 @@ public class Takahito_DeckController : MonoBehaviour
 
     //スタートに必要な変数
     private int startHands = 4;
-    private float cardSize = 2f;
-    int x = -5;
-    int y = -4;
+    private const float cardSize = 2f;
+    private const int x = -5;
+    private const int y = -4;
     //カードイラストのリスト
-    [SerializeField] Sprite[] sprite = new Sprite[3];
+    [SerializeField] private Sprite[] sprite = new Sprite[3];
 
     //デッキログのリスト
     private List<CardData> deckList = new List<CardData>();
@@ -36,17 +41,11 @@ public class Takahito_DeckController : MonoBehaviour
     //private GameObject CardObj;
     //private GameObject prameter;
 
-    //List<EnemyData> list = new List<EnemyData>();
-    private EnemyData list;
-    int d0 = 0;
-    int d1 = 1;
-    int d2 = 2;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // 他スクリプトの宣言
-        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
         //Debug.Log(hand.transform);
         //CardObj = GameObject.Find("CardTest");
         //起動したらHandにカード生成
@@ -104,7 +103,10 @@ public class Takahito_DeckController : MonoBehaviour
     //カード生成の関数
     private GameObject Spawn(int i)
     {
-        GameObject card = Instantiate(cardObj, new Vector3(-100, 0, 0), Quaternion.identity, hand.transform);
+        GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);
+        //カードコントローラーに他スクリプトを渡す
+        cardController = card.GetComponent<Takahito_CardController>();
+        cardController.StartSet(enemyController, handController, playerController);
         //リストからランダムにカードイラストを選ぶ
         //SpriteRenderer s = card.GetComponent<SpriteRenderer>();
         //s.sprite = sprite[Random.Range(0, 3)];
@@ -124,21 +126,4 @@ public class Takahito_DeckController : MonoBehaviour
         handController.CallArrangeCards();
     }
     /*自分用ここまで*/
-
-    private void test()
-    {
-        
-        //list = tempmaster.dataArray[0];
-        for ( int i = 0; i <= 2; i++)
-        {
-            List<string> s = new List<string> { "Hp", "Debuff" };
-            //var d = GetType().GetField("d" + i, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            //Debug.Log(d.GetValue(this));
-            //string name = "hp" + i;
-            //float hp = tempmaster.dataArray[0].;
-            ;
-        }
-        
-
-    }
 }

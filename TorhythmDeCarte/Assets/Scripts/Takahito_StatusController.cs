@@ -11,7 +11,6 @@ public class Takahito_StatusController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI costText;
     [SerializeField] private TextMeshProUGUI deckLogText;
     [SerializeField] private TextMeshProUGUI useCardText;
-    [SerializeField] private Slider enemyHpUI;
 
     //テキストに表示する変数
     private int playerHP = 0;　//プレイヤーのHP
@@ -23,8 +22,6 @@ public class Takahito_StatusController : MonoBehaviour
     private string CardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
-
-    private int enemyHp = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,10 +32,6 @@ public class Takahito_StatusController : MonoBehaviour
     //テキストの更新
     void Update()
     {
-
-        
-        
-        //enemyHpUI.value = enemyHp;
     }
 
     /*呼び出し用*/
@@ -51,15 +44,6 @@ public class Takahito_StatusController : MonoBehaviour
         playerHPText.text = "HP: " + playerHP;
         playerDefenseText.text = playerDefense.ToString();
         costText.text = cost.ToString();
-    }
-
-    //敵のHPの更新
-    public void EnemyHp(int enemyMaxHp, int enemyHp)
-    {
-        //HPの変数の更新
-        this.enemyHp = enemyHp;
-        //HPバーのマックス値の設定
-        //enemyHpUI.maxValue = enemyMaxHp;
     }
 
     //使ったカード(捨てた)の枚数の更新

@@ -4,36 +4,40 @@ using UnityEngine.UIElements;
 public class Takahito_CardController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
-    private Takahito_HandController handController;
-    private Takahito_PlayerController playerController;
-    private Takahito_EnemyController enemyController;
+    /*[SerializeField]*/private Takahito_HandController handController;
+    /*[SerializeField]*/private Takahito_PlayerController playerController;
+    /*[SerializeField]*/ private Takahito_EnemyController enemyController;
+    private Takahito_BattleContolre battleContolre;
 
     [SerializeField] private Card cardData;
 
     //カード位置の保存変数
     private Vector3 offset;
     private bool isDragging = false;
-    Vector3 pos;
+    private Vector3 pos;
 
     //テスト用
-    bool isEnter = false;
-    string tagName = "";
+    private bool isEnter = false;
+    private string tagName = "";
     private int cost = 0;
     private int maxPower = 0;
     private int minPower = 0;
     private string Type = "";
-    private string Ptag = "player";
-    private string Etag = "enemy";
+    private const string Ptag = "player";
+    private const string Etag = "enemy";
 
     //カードイラストのリスト
-    [SerializeField] Sprite[] sprite = new Sprite[3];
+    [SerializeField] private Sprite[] sprite = new Sprite[3];
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //他スクリプトを宣言
-        handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
+        //battleContolre = GameObject.Find("BattleSystem").GetComponent<Takahito_BattleContolre>();
+        //enemyController = battleContolre.test();
+        //playerController = battleContolre.test2();
+        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
+        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
+        //enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
     }
 
     // Update is called once per frame
@@ -44,7 +48,7 @@ public class Takahito_CardController : MonoBehaviour
 
     private void Awake()
     {
-        int s = Random.Range(1, 32);
+        int s = Random.Range(0, 32);
         cost = cardData.dataArray[s].Cost;
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
@@ -53,6 +57,14 @@ public class Takahito_CardController : MonoBehaviour
         //SpriteRenderer image = this.GetComponent<SpriteRenderer>();
         //image.sprite = sprite[Random.Range(0, sprite.Length)];
         cardType(Type);
+    }
+
+    public void StartSet(Takahito_EnemyController enemyController, Takahito_HandController takahito_HandController, Takahito_PlayerController playerController)
+    {
+        this.enemyController = enemyController;
+        this.handController = takahito_HandController;
+        this.playerController = playerController;
+        Debug.Log(enemyController);
     }
 
     //マウスのドラッグ操作
@@ -159,6 +171,9 @@ public class Takahito_CardController : MonoBehaviour
                 break;
             case "DEF":
                 image.sprite = sprite[1];
+                break;
+            default:
+                image.sprite = sprite[2];
                 break;
         }
     }
