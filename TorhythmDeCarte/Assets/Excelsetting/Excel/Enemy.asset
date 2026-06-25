@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6801a2b1c4f0c94aa24172fc6efab20, type: 3}
+  m_Name: Enemy
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  SheetName: Assets/Excelsetting/Excel/Enemy.xlsx
+  WorksheetName: Enemy
+  dataArray:
+  - enemyid: E001
+    enemyname: Slime
+    hp: 15
+    attack: 1
+    debuff: 10
+    image: slime 1
+  - enemyid: E002
+    enemyname: BigSlime
+    hp: 30
+    attack: 1
+    debuff: 10
+    image: slime 2
+  - enemyid: E003
+    enemyname: Slimeboxer
+    hp: 40
+    attack: 4
+    debuff: 10
+    image: slime 3
+  - enemyid: E004
+    enemyname: SlimeKing
+    hp: 100
+    attack: 3
+    debuff: 10
+    image: slime 4
+  - enemyid: E005
+    enemyname: BronzeSlime
+    hp: 50
+    attack: 2
+    debuff: 10
+    image: slime 5
+  - enemyid: E006
+    enemyname: SIilverSlime
+    hp: 90
+    attack: 6
+    debuff: 10
+    image: slime 6
+  - enemyid: E007
+    enemyname: GoldSlime
+    hp: 190
+    attack: 11
+    debuff: 10
+    image: slime 7
+  - enemyid: E008
+    enemyname: PlatinumSlime
+    hp: 520
+    attack: 30
+    debuff: 10
+    image: slime 8
+  - enemyid: E009
+    enemyname: Goblin
+    hp: 10
+    attack: 3
+    debuff: 20
+    image: slime 9
+  - enemyid: E010
+    enemyname: SlayerGoblin
+    hp: 20
+    attack: 7
+    debuff: 20
+    image: slime 10
+  - enemyid: E011
+    enemyname: BronzeGoblin
+    hp: 30
+    attack: 5
+    debuff: 20
+    image: slime 11
+  - enemyid: E012
+    enemyname: SilverGoblin
+    hp: 40
+    attack: 10
+    debuff: 20
+    image: slime 12
+  - enemyid: E013
+    enemyname: GoldGoblin
+    hp: 50
+    attack: 15
+    debuff: 20
+    image: slime 13
+  - enemyid: E014
+    enemyname: PlatinumGoblin
+    hp: 150
+    attack: 40
+    debuff: 20
+    image: slime 14
+  - enemyid: E015
+    enemyname: Golem
+    hp: 40
+    attack: 5
+    debuff: 5
+    image: slime 15
+  - enemyid: E016
+    enemyname: KnightGolem
+    hp: 60
+    attack: 5
+    debuff: 5
+    image: slime 16
+  - enemyid: E017
+    enemyname: Golemusic
+    hp: 85
+    attack: 8
+    debuff: 10
+    image: slime 17
+  - enemyid: E018
+    enemyname: BronzeGolem
+    hp: 100
+    attack: 10
+    debuff: 5
+    image: slime 18
+  - enemyid: E019
+    enemyname: SilverGolem
+    hp: 155
+    attack: 12
+    debuff: 5
+    image: slime 19
+  - enemyid: E020
+    enemyname: GoldGolem
+    hp: 225
+    attack: 15
+    debuff: 5
+    image: slime 20
+  - enemyid: E021
+    enemyname: PlatinumGolem
+    hp: 665
+    attack: 55
+    debuff: 15
+    image: slime 21
+  - enemyid: E022
+    enemyname: Goat
+    hp: 50
+    attack: 10
+    debuff: 30
+    image: slime 22
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    debuff: 0
+    image: 
