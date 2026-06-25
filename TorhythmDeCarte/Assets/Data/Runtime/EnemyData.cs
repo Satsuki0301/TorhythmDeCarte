@@ -32,4 +32,8 @@ public class EnemyData
   string image;
   public string Image { get {return image; } set { this.image = value;} }
   
+  [SerializeField]
+  int test;
+  public int Test { get {return test; } set { this.test = value;} }
+  
 }

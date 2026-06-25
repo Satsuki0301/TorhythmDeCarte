@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: a7deb4e667be83147974f3ac068c5478
+=======
+guid: 56e4ee69e570c944f8822ed490271db4
+>>>>>>> origin/takahito
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
