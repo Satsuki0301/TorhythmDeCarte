@@ -93,7 +93,7 @@ public class Takahito_DeckController : MonoBehaviour
     }
 
     //使ったカードのリスト追加
-    public void deckLogListAdd(GameObject deleteCard)
+    public void DeckLogListAdd(GameObject deleteCard)
     {
         deckLogList.Add(deleteCard);
     }
