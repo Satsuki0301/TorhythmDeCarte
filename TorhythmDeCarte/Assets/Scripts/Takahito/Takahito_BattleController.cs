@@ -36,13 +36,13 @@ public class Takahito_BattleContolre : MonoBehaviour
     void Start()
     {
         //ボタンのイベントリスナー
-        turnButton.onClick.AddListener(turnManagement);
+        turnButton.onClick.AddListener(TurnManagement);
         //今はない
-        //deckLogButton.onClick.AddListener(deckLogList);
-        //backButton.onClick.AddListener(back);
+        //deckLogButton.onClick.AddListener(DeckLogList);
+        //backButton.onClick.AddListener(Back);
 
         //敵を生成
-        //enemyGenerate();
+        EnemyGenerate();
 
         //他スクリプトの宣言
         //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
@@ -66,12 +66,13 @@ public class Takahito_BattleContolre : MonoBehaviour
             deckController.TurnStartHand(1);
             //handController.CallArrangeCards();
         }
-        if(playerController.hpChack() <= 0)
+        if(playerController.HpChack() <= 0)
         {
             SceneManager.LoadScene("TitleScene");
         }
     }
 
+    //テスト用
     public Takahito_EnemyController test()
     {
         return enemyController;
@@ -84,7 +85,7 @@ public class Takahito_BattleContolre : MonoBehaviour
 
     /*自分用(private)*/
     //ターン終了のボタンが押された時
-    private void turnManagement()
+    private void TurnManagement()
     {
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
@@ -92,8 +93,8 @@ public class Takahito_BattleContolre : MonoBehaviour
         //手札破棄
         handController.TurnEnd();
         //コストリセット
-        playerController.costReset();
-        playerController.defenseReset();
+        playerController.CostReset();
+        playerController.DefenseReset();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
         if(enemyController != null)
@@ -108,7 +109,7 @@ public class Takahito_BattleContolre : MonoBehaviour
 
     //後で実装
     //デッキログのボタンが押されたとき
-    //private void deckLogList()
+    //private void DeckLogList()
     //{
     //    //メインカメラを消す
     //    mainCamera.SetActive(false);
@@ -117,7 +118,7 @@ public class Takahito_BattleContolre : MonoBehaviour
     //}
 
     ////戻るボタンが押されたとき
-    //private void back()
+    //private void Back()
     //{
     //    //メインカメラを表示
     //    mainCamera.SetActive(true);
@@ -126,11 +127,11 @@ public class Takahito_BattleContolre : MonoBehaviour
     //}
 
     //敵の生成
-    //private void enemyGenerate()
-    //{
-    //    GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-    //    enemyController = enemy.GetComponent<Takahito_EnemyController>();
-    //    enemyController.StartSet(playerController);
-    //}
+    private void EnemyGenerate()
+    {
+        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
+        enemyController = enemy.GetComponent<Takahito_EnemyController>();
+        enemyController.StartSet(playerController);
+    }
     /*自分用ここまで*/
 }

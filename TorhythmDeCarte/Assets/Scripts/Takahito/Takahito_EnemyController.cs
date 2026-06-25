@@ -19,7 +19,7 @@ public class Takahito_EnemyController : MonoBehaviour
     [SerializeField] private Enemy enemyData;
 
     [SerializeField] private SpriteRenderer my;
-    [SerializeField]private Sprite[] spriteList = new Sprite[2];
+    [SerializeField] private Sprite[] spriteList = new Sprite[2];
 
     //敵のステータス
     private int enemyMaxHp = 70; //HPバーに必要な最大値
@@ -69,13 +69,13 @@ public class Takahito_EnemyController : MonoBehaviour
     public void Attack()
     {
         //プレイヤーの防御力が0以下のときはHPを減らす
-        if (playerController.defenseChack() <= 0)
+        if (playerController.DefenseChack() <= 0)
         {
             playerController.HpDecrease(enemyAttack);
         }
         else
         {
-            playerController.defenseDecrease(enemyAttack);
+            playerController.DefenseDecrease(enemyAttack);
         }
         
     }

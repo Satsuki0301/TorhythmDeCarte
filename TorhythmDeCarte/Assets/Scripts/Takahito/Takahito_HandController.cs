@@ -50,13 +50,13 @@ public class Takahito_HandController : MonoBehaviour
     }
 
     //カードを使用したときにリストから削除
-    public void myListPosition(GameObject my)
+    public void MyListPosition(GameObject my)
     {
         //使ったカード自身を手札リストから抜く
         int myIndex = handList.IndexOf(my);
         //deckLogリストに入れてから抜く
         //deckLoghList.Add(handList[myIndex]);
-        deckController.deckLogListAdd(handList[myIndex]);
+        deckController.DeckLogListAdd(handList[myIndex]);
         handList.RemoveAt(myIndex);
         //deckLogの更新
         statusController.DeckLog(deckLoghList.Count);

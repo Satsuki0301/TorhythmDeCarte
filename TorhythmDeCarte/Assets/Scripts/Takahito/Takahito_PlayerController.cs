@@ -41,7 +41,7 @@ public class Takahito_PlayerController : MonoBehaviour
     }
 
     //敵からの攻撃を防ぐ防御
-    public void defenseDecrease(int enemyAttack)
+    public void DefenseDecrease(int enemyAttack)
     {
         //防御力が攻撃力より高いときは防御力を減らすだけ
         if (enemyAttack < playerDefense)
@@ -61,39 +61,39 @@ public class Takahito_PlayerController : MonoBehaviour
     }
 
     //カードを使用した時のコスト減少
-    public void costDecrease(int useCost)
+    public void CostDecrease(int useCost)
     {
         cost -= useCost;
     }
 
     /*ターン終了呼び出し*/
     //防御のリセット
-    public void defenseReset()
+    public void DefenseReset()
     {
         playerDefense = 0;
     }
 
     //コストのリセット
-    public void costReset()
+    public void CostReset()
     {
         cost = 8;
     }
 
     /*プレイヤーのステータスを参照するよう*/
     //プレイヤーHPチェック
-    public int hpChack()
+    public int HpChack()
     {
         return playerHp;
     }
 
     //防御チェック
-    public int defenseChack()
+    public int DefenseChack()
     {
         return playerDefense;
     }
 
     //コストチェック
-    public int costChack()
+    public int CostChack()
     {
         return cost;
     }
