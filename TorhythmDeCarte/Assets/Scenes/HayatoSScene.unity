@@ -366,7 +366,6 @@ MonoBehaviour:
   notesData: {fileID: 11400000, guid: 3664a7f3f7d8e06448821f651f01f489, type: 2}
   PGBM: {fileID: 1036686777}
   COMBO: {fileID: 131257549}
-  maxSpawn: 0
 --- !u!58 &158852155
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1076,8 +1075,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f7ee218d11b0efa42b7e365749020695, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: f7ee218d11b0efa42b7e365749020695, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

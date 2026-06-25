@@ -30,7 +30,7 @@ public class HSNotesGenerator : MonoBehaviour
     void Update()
     {
         // cardNum ‚É‰‚¶‚Äˆ—‚Ì‰ñ”‚ğ•ÏX
-        if(roop <= cardNum)
+        if (roop <= cardNum)
         {
             if (spawnCount >= measure)
             {
@@ -53,6 +53,9 @@ public class HSNotesGenerator : MonoBehaviour
                 }
 
                 rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[22]);
+
+                Debug.Log(rhythm);
+
                 rCount--;
 
                 if (rhythm == true)
