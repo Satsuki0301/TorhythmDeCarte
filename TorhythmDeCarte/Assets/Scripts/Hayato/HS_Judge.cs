@@ -33,11 +33,11 @@ public class HSJudge : MonoBehaviour
 
         // rhythmLevel が ○○のもののうち、
         // ランダムでnotesData.dataArray[ここがランダム！].Truenumberをもらう
-        if (notesData.dataArray[22].Noteslevel == rhythmLevel)
-        {
+        //if (notesData.dataArray[22].Noteslevel == rhythmLevel)
+        //{
 
-        }
-        maxSpawn = notesData.dataArray[22].Truenumber;
+        //}
+        //maxSpawn = notesData.dataArray[22].Truenumber;
     }
 
     void Update()

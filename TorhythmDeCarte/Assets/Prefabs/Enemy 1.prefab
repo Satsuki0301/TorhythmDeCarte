@@ -211,7 +211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_EnemyController
   enemyHpUI: {fileID: 7200849358980729889}
   enemyHpText: {fileID: 3146288955730397629}
-  enemyData: {fileID: 11400000, guid: 801735bebd295ea458da50e6337ca80c, type: 2}
+  enemyData: {fileID: 11400000, guid: 291f7ad637d3daa418024769e451152f, type: 2}
   my: {fileID: 6038761947843195459}
   spriteList:
   - {fileID: -1680290480696829314, guid: 331509842c360f94b86a635fe974b87c, type: 3}

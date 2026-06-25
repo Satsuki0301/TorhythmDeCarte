@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389925921fa86a549ab63d6549898bf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::T_test
-  cardData: {fileID: 11400000, guid: 4c8d092c6742e634391f9348a833c336, type: 2}
+  cardData: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
   sprite:
   - {fileID: -713756882371186696, guid: 95ca5a75510723e47853791912ff6799, type: 3}
   - {fileID: -36579255093337537, guid: 85365ea777c88f4439a6c337c1636e7f, type: 3}
