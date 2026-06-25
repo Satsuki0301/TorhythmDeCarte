@@ -100,7 +100,7 @@ public class Takahito_DeckController : MonoBehaviour
     /*呼び出し用ここまで*/
 
     /*自分用(private)*/
-    //カード生成の関数
+    //カード生成
     private GameObject Spawn(int i)
     {
         GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);

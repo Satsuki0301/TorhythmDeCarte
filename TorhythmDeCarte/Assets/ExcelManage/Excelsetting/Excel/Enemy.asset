@@ -20,13 +20,13 @@ MonoBehaviour:
     hp: 15
     attack: 1
     debuff: 10
-    image: slime 1
+    image: Bslime
   - enemyid: E002
     enemyname: BigSlime
     hp: 30
     attack: 1
     debuff: 10
-    image: slime 2
+    image: Gslime
   - enemyid: E003
     enemyname: Slimeboxer
     hp: 40

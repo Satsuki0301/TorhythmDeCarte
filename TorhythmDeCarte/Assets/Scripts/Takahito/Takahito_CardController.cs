@@ -64,7 +64,7 @@ public class Takahito_CardController : MonoBehaviour
         this.enemyController = enemyController;
         this.handController = takahito_HandController;
         this.playerController = playerController;
-        Debug.Log(enemyController);
+        //Debug.Log(enemyController);
     }
 
     //マウスのドラッグ操作
