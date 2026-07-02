@@ -26,3 +26,11 @@ sysinfo.txt
 
 #フォント
 NotoSansJP-Regular SDF.asset
+
+# Unityによるプロジェクト作成時に自動生成されるファイル
+Library/
+Temp/
+Obj/
+Build/
+Logs/
+UserSettings/
