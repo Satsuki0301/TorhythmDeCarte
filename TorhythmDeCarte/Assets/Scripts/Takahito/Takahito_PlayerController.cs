@@ -10,7 +10,10 @@ public class Takahito_PlayerController : MonoBehaviour
     [SerializeField]private int playerHp = 20; //HP
     [SerializeField]private int playerDefense = 0; //防御
     [SerializeField]private int cost = 8; //コスト
+    [SerializeField] private int gold = 0;//ゴールド
 
+    private int costReset = 8; //コストリセット用
+    private int playerDefenseReset = 0; //防御リセット用
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -70,13 +73,13 @@ public class Takahito_PlayerController : MonoBehaviour
     //防御のリセット
     public void DefenseReset()
     {
-        playerDefense = 0;
+        playerDefense = playerDefenseReset;
     }
 
     //コストのリセット
     public void CostReset()
     {
-        cost = 8;
+        cost = costReset;
     }
 
     /*プレイヤーのステータスを参照するよう*/
@@ -96,6 +99,13 @@ public class Takahito_PlayerController : MonoBehaviour
     public int CostChack()
     {
         return cost;
+    }
+
+    //ゴールド取得
+    public void GetGold(int gl)
+    {
+        gold += gl;
+        statusController.GoldUp(gold);
     }
     /*呼び出し用ここまで*/
 }

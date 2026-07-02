@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,9 +8,13 @@ public class Takahito_CardController : MonoBehaviour
     /*[SerializeField]*/private Takahito_HandController handController;
     /*[SerializeField]*/private Takahito_PlayerController playerController;
     /*[SerializeField]*/ private Takahito_EnemyController enemyController;
-    //private Takahito_BattleContolre battleContolre;
+    private Takahito_BattleContollre battleController;
 
     [SerializeField] private Card cardData;
+
+    private List<int> maxPowerCards = new List<int>();
+    private List<int> minPowerCards = new List<int>();
+    private List<int> levelCards = new List<int>(); 
 
     //カード位置の保存変数
     private Vector3 offset;
@@ -22,6 +27,7 @@ public class Takahito_CardController : MonoBehaviour
     private int cost = 0;
     private int maxPower = 0;
     private int minPower = 0;
+    private int level = 0;
     private string Type = "";
     private const string Ptag = "player";
     private const string Etag = "enemy";
@@ -52,19 +58,23 @@ public class Takahito_CardController : MonoBehaviour
         cost = cardData.dataArray[s].Cost;
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
+        level = cardData.dataArray[s].Rhythmlevel;
         Type = cardData.dataArray[s].Cardtype;
-        //リストからランダムにカードイラストを選ぶ
-        //SpriteRenderer image = this.GetComponent<SpriteRenderer>();
-        //image.sprite = sprite[Random.Range(0, sprite.Length)];
         CardType(Type);
     }
 
-    public void StartSet(Takahito_EnemyController enemyController, Takahito_HandController takahito_HandController, Takahito_PlayerController playerController)
+    /*いらないか検討*/
+    //public void StartSet(Takahito_EnemyController enemyController, Takahito_HandController takahito_HandController, Takahito_PlayerController playerController)
+    //{
+    //    this.enemyController = enemyController;
+    //    this.handController = takahito_HandController;
+    //    this.playerController = playerController;
+    //    //Debug.Log(enemyController);
+    //}
+
+    public void StartSet(Takahito_BattleContollre battleController)
     {
-        this.enemyController = enemyController;
-        this.handController = takahito_HandController;
-        this.playerController = playerController;
-        Debug.Log(enemyController);
+        this.battleController = battleController;
     }
 
     //マウスのドラッグ操作
@@ -75,7 +85,7 @@ public class Takahito_CardController : MonoBehaviour
         Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         offset = transform.position - mousePosition;
         isDragging = true;
-        Debug.Log(cost);
+        //Debug.Log(cost);
         Debug.Log(maxPower);
     }
 
@@ -97,17 +107,18 @@ public class Takahito_CardController : MonoBehaviour
             if(Ptag == tagName && Type == "DEF")
             {
                 Debug.Log("バフ");
-                UseCost();
+                AttackCardUse();
                 Buff();
-                handController.MyListPosition(this.gameObject);
+                //handController.MyListPosition(this.gameObject);
                 CardDestroy();
             //敵にカードを使用
             }else if(Etag == tagName && Type == "ATK")
             {
                 Debug.Log("攻撃");
-                UseCost();
-                Attack(this.maxPower);
-                handController.MyListPosition(this.gameObject);
+                //test();
+                AttackCardUse();
+                //Attack();
+                //handController.MyListPosition(this.gameObject);
                 CardDestroy();
             }
             //エラー
@@ -142,18 +153,20 @@ public class Takahito_CardController : MonoBehaviour
     private bool CostCheck()
     {
         //コストが足りているか
-        if (playerController.CostChack() <= 0)
-        {
-            return false;
-        }
-        return true;
+        return battleController.CostChack();
     }
 
-    //コスト使用
-    private void UseCost()
+    //コスト使用 カードの使用
+    private void AttackCardUse()
     {
-        //playerControllerのスクリプト呼び出し
-        playerController.CostDecrease(cost);
+        //battleControllerのスクリプト呼び出し
+        battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
+    }
+
+    private void BuffCardUse()
+    {
+        //battleControllerのスクリプト呼び出し
+        battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
     }
 
     //カード削除
@@ -181,15 +194,31 @@ public class Takahito_CardController : MonoBehaviour
     }
 
     /*テスト用*/
-    private void Attack(int power)
+    private void Attack()
     {
-        Debug.Log(enemyController);
+        //Debug.Log(enemyController);
+
+        //int s = enemyController.test2();
+        //Debug.Log(s);
         //enemyController.HpDecrease(power);
+
+        //このターン使ったカードの攻撃力とリズムレベルをリストにする
+        maxPowerCards.Add(this.maxPower);
+        minPowerCards.Add(this.minPower);
+        levelCards.Add(this.level);
+        Debug.Log(maxPowerCards.Count);
     }
 
     private void Buff()
     {
         playerController.DefenseUp(5);
+    }
+
+    private void ListReset()
+    {
+        maxPowerCards.Clear();
+        minPowerCards.Clear();
+        levelCards.Clear();
     }
     /*テスト用ここまで*/
     /*自分用ここまで*/

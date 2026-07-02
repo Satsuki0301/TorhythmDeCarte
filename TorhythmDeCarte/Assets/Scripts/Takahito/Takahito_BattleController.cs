@@ -1,10 +1,12 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR;
 
-public class Takahito_BattleContolre : MonoBehaviour
+public class Takahito_BattleContollre : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
@@ -26,6 +28,11 @@ public class Takahito_BattleContolre : MonoBehaviour
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
 
+    private List<int> maxPowerCards = new List<int>();
+    private List<int> minPowerCards = new List<int>();
+    private List<int> levelCards = new List<int>();
+    private int useCardCount = 0;
+
 
     //テスト用
     private int drawInt; 
@@ -44,6 +51,8 @@ public class Takahito_BattleContolre : MonoBehaviour
         //敵を生成
         EnemyGenerate();
 
+        //deckController.testStart(enemyController);
+
         //他スクリプトの宣言
         //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
         //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
@@ -58,7 +67,8 @@ public class Takahito_BattleContolre : MonoBehaviour
         //敵がいないなら終了
         if(enemyController == null)
         {
-            SceneManager.LoadScene("TitleScene");
+            EnemyGenerate();
+            //SceneManager.LoadScene("TitleScene");
         }
         //テスト
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -72,16 +82,49 @@ public class Takahito_BattleContolre : MonoBehaviour
         }
     }
 
-    //テスト用
-    public Takahito_EnemyController test()
+    /*呼び出し用(public)*/
+    //このターンに使ったカードの情報をリストに保存
+    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
     {
-        return enemyController;
+        playerController.CostDecrease(cost);
+        maxPowerCards.Add(maxPower);
+        minPowerCards.Add(minPower);
+        levelCards.Add(level);
+        handController.MyListPosition(cardObj);
+        useCardCount++;
     }
 
-    public Takahito_PlayerController test2()
+    //敵の攻撃
+    public void EnemyAttack(int enemyAttack)
     {
-        return playerController;
+        //プレイヤーの防御力が0以下のときはHPを減らす
+        if (playerController.DefenseChack() <= 0)
+        {
+            playerController.HpDecrease(enemyAttack);
+        }
+        else
+        {
+            playerController.DefenseDecrease(enemyAttack);
+        }
     }
+
+    //ゴールドの獲得
+    public void GoldGet(int gold)
+    {
+        playerController.GetGold(gold);
+    }
+
+    //コストが足りているかの確認
+    public bool CostChack()
+    {
+        if (playerController.CostChack() <= 0)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    /*呼び出し用ここまで*/
 
     /*自分用(private)*/
     //ターン終了のボタンが押された時
@@ -89,11 +132,14 @@ public class Takahito_BattleContolre : MonoBehaviour
     {
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
+        //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
+        PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
         //手札破棄
         handController.TurnEnd();
         //コストリセット
         playerController.CostReset();
+        //防御リセット
         playerController.DefenseReset();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
@@ -103,6 +149,8 @@ public class Takahito_BattleContolre : MonoBehaviour
         }
         drawInt = 4;
         deckController.TurnStartHand(drawInt);
+
+        UseCardReset();
         
         
     }
@@ -131,7 +179,31 @@ public class Takahito_BattleContolre : MonoBehaviour
     {
         GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
         enemyController = enemy.GetComponent<Takahito_EnemyController>();
-        enemyController.StartSet(playerController);
+        enemyController.StartSet(this);
+    }
+
+    //このターンに使ったカードの情報をリセット
+    private void UseCardReset()
+    {
+        maxPowerCards.Clear();
+        minPowerCards.Clear();
+        levelCards.Clear();
+        useCardCount = 0;
+        Debug.Log(maxPowerCards.Count);
+    }
+
+    //プレイヤーの攻撃
+    private void PlayerAttack(int useCardCount)
+    {
+        int power = 0;
+        for (int i = 0; i < useCardCount; i++)
+        {
+            power += maxPowerCards[i];
+        }
+        enemyController.HpDecrease(power);
     }
     /*自分用ここまで*/
+
+    //テスト用
+    /*テスト用はここまで*/
 }

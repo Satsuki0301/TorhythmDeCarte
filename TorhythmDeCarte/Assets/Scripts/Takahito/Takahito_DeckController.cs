@@ -13,6 +13,7 @@ public class Takahito_DeckController : MonoBehaviour
     [SerializeField] private Takahito_EnemyController enemyController;
     [SerializeField] private Takahito_HandController handController;
     [SerializeField] private Takahito_PlayerController playerController;
+    [SerializeField] private Takahito_BattleContollre battleController;
 
     //カードコントローラーの宣言
     private Takahito_CardController cardController;
@@ -106,7 +107,8 @@ public class Takahito_DeckController : MonoBehaviour
         GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);
         //カードコントローラーに他スクリプトを渡す
         cardController = card.GetComponent<Takahito_CardController>();
-        cardController.StartSet(enemyController, handController, playerController);
+        //cardController.StartSet(enemyController, handController, playerController);
+        cardController.StartSet(battleController);
         //リストからランダムにカードイラストを選ぶ
         //SpriteRenderer s = card.GetComponent<SpriteRenderer>();
         //s.sprite = sprite[Random.Range(0, 3)];
@@ -126,4 +128,9 @@ public class Takahito_DeckController : MonoBehaviour
         handController.CallArrangeCards();
     }
     /*自分用ここまで*/
+
+    //public void testStart(Takahito_EnemyController controller)
+    //{
+    //    enemyController = controller;
+    //}
 }
