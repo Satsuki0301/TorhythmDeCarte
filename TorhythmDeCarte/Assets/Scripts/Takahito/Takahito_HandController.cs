@@ -18,8 +18,16 @@ public class Takahito_HandController : MonoBehaviour
     //ハンドの親オブジェクト
     [SerializeField]private Transform parentObject;
 
+    /*定数*/
     //手札整理用の初期場所
-    int x = -5;
+    private int x = -5;
+    private float cardWidth = 1.5f;
+    private float cardHeight = -4.0f;
+    private float cardDepth = 0.0f;
+
+    //手札整理の遅延時間
+    private float delay = 0.05f;
+    /*変数ここまで*/
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,7 +69,7 @@ public class Takahito_HandController : MonoBehaviour
         //deckLogの更新
         statusController.DeckLog(deckLoghList.Count);
         //手札整理
-        Invoke("ArrangeCards", 0.05f);
+        Invoke("ArrangeCards", delay);
     }
 
     //ターン終了時の手札破棄
@@ -74,11 +82,10 @@ public class Takahito_HandController : MonoBehaviour
     //手札の整理
     private void ArrangeCards()
     {
-        Debug.Log(handList.Count);
         for (int i = 0; i < handList.Count; i++)
         {
             //初期位置から順番にカードの位置をずらしていく
-            handList[i].transform.localPosition = new Vector3((x + i * 1.5f), -4, 0);
+            handList[i].transform.localPosition = new Vector3((x + i * cardWidth), cardHeight, cardDepth);
         }
     }
 

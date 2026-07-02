@@ -11,34 +11,35 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 public class Takahito_EnemyController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
-    /*[SerializeField]*/ private Takahito_PlayerController playerController;
+    private Takahito_BattleContollre battleContollre;
     //敵のHPバー
     [SerializeField] private Slider enemyHpUI;
     [SerializeField] private TextMeshProUGUI enemyHpText;
 
+    //敵のエクセルデータ
     [SerializeField] private Enemy enemyData;
 
+    //敵の画像
     [SerializeField] private SpriteRenderer my;
     [SerializeField] private Sprite[] spriteList = new Sprite[2];
 
     //敵のステータス
-    private int enemyMaxHp = 70; //HPバーに必要な最大値
-    private int enemyHp = 70; //HP
-    private int enemyAttack = 5; //攻撃力
+    private int enemyMaxHp; //HPバーに必要な最大値
+    private int enemyHp; //HP
+    private int enemyAttack; //攻撃力
     [SerializeField] private string spriteName; //画像
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
-        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
+        //Debug.Log(enemyHp);
     }
 
     // Update is called once per frame
     void Update()
     {
+        //テスト
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
             my.sprite = spriteList[1];
@@ -59,35 +60,29 @@ public class Takahito_EnemyController : MonoBehaviour
 
 
     /*呼び出し用(public)*/
-    //プレイヤーコントローラーの宣言
-    public void StartSet(Takahito_PlayerController playerController)
+    //バトルコントローラーの宣言
+    public void StartSet(Takahito_BattleContollre battleContollre)
     {
-        this.playerController = playerController;
+        this.battleContollre = battleContollre;
     }
 
     //敵の攻撃
     public void Attack()
     {
-        //プレイヤーの防御力が0以下のときはHPを減らす
-        if (playerController.DefenseChack() <= 0)
-        {
-            playerController.HpDecrease(enemyAttack);
-        }
-        else
-        {
-            playerController.DefenseDecrease(enemyAttack);
-        }
-        
+        battleContollre.EnemyAttack(enemyAttack);
     }
 
     //プレイヤーからの攻撃でHpを減少
     public void HpDecrease(int damage)
     {
-        enemyHp -= damage;
+        Debug.Log(enemyHp);
+        this.enemyHp -= damage;
+        Debug.Log(enemyHp);
         EnemyHp(enemyHp);
         //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
         {
+            GoldDrop();
             Destroy(this.gameObject);
         }
     }
@@ -95,15 +90,18 @@ public class Takahito_EnemyController : MonoBehaviour
 
 
     /*自分用*/
-
+    //敵ステータスの初期化
     private void SetStart()
     {
         int s = Random.Range(0, 2);
-        enemyMaxHp = enemyData.dataArray[s].Hp;
-        enemyHp = enemyData.dataArray[s].Hp;
-        enemyAttack = enemyData.dataArray[s].Attack;
-        spriteName = enemyData.dataArray[s].Image;
+        this.enemyMaxHp = enemyData.dataArray[s].Hp;
+        this.enemyHp = enemyData.dataArray[s].Hp;
+        Debug.Log(enemyHp);
+        this.enemyAttack = enemyData.dataArray[s].Attack;
+        this.spriteName = enemyData.dataArray[s].Image;
         Debug.Log(enemyData.dataArray[s].Enemyid);
+
+
     }
 
     //敵のHPの更新
@@ -113,20 +111,30 @@ public class Takahito_EnemyController : MonoBehaviour
         this.enemyHp = enemyHp;
         enemyHpUI.value = enemyHp;
         enemyHpText.text = enemyHp.ToString();
+        
     }
 
+    //敵の画像の設定
     private Sprite SetSprite(string spriteName)
     {
         switch (spriteName)
         {
-            case "Gslime":
+            case "slime 1":
                 return spriteList[0];
-            case "Bslime":
+            case "slime 2":
                 return spriteList[1];
             default:
                 Debug.Log(spriteName);
                 return null;
         }
+    }
+
+    //ゴールドのドロップ
+    private void GoldDrop()
+    {
+        int i = Random.Range(1, 16);
+        //Debug.Log(playerController);
+        battleContollre.GoldGet(i);
     }
     /*自分用ここまで*/
 }
