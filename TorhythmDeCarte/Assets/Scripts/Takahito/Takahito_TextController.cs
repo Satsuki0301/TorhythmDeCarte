@@ -31,33 +31,45 @@ public class Takahito_TextController : MonoBehaviour
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
 
     /*呼び出し用*/
-    //プレイヤーのHPとコストの更新
-    public void PlayerStatus(int HP, int cost, int defense)
+    //スタートのプレイヤーのHP、防御、コスト、ゴールドの更新
+    public void StartSetText(int Hp,  int df, int cs, int gl)
     {
-        this.playerHP = HP;
-        this.cost = cost;
-        this.playerDefense = defense;
+        this.playerHP = Hp;
+        this.cost = cs;
+        this.playerDefense = df;
+        this.gold = gl;
         playerHPText.text = hpTemplateText + playerHP;
         playerDefenseText.text = defenseTemplateText + playerDefense;
-        costText.text = cost.ToString();
+        costText.text = cs.ToString();
+        goldText.text = goldTemplateText + gold;
     }
 
+    //HPの更新
     public void PlayerHp(int HP)
     {
         this.playerHP = HP;
         playerHPText.text = hpTemplateText + playerHP;
     }
 
+    //防御の更新
     public void PlayerDefense(int defense)
     {
         this.playerDefense = defense;
         playerDefenseText.text = defenseTemplateText + playerDefense;
     }
 
+    //コストの更新
     public void PlayerCost(int cost)
     {
         this.cost = cost;
         costText.text = cost.ToString();
+    }
+
+    //ゴールドの更新
+    public void GoldUp(int gl)
+    {
+        this.gold = gl;
+        goldText.text = goldTemplateText + gold;
     }
 
     //使ったカード(捨てた)の枚数の更新
@@ -71,11 +83,6 @@ public class Takahito_TextController : MonoBehaviour
         Invoke("MessageTextReset", useCardtime);
     }
 
-    public void GoldUp(int gl)
-    {
-        gold = gl;
-        goldText.text = goldTemplateText + gold;
-    }
     /*呼び出し用ここまで*/
 
     /*自分用*/

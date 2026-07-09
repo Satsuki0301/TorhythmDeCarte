@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using NUnit.Framework.Internal;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -10,6 +12,18 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class Takahito_EnemyController : MonoBehaviour
 {
+    private class EnemySpriteList
+    {
+        public string spriteName { get; }
+        public Sprite sprite { get; }
+
+        public EnemySpriteList(string spriteName, Sprite sprite)
+        {
+            this.spriteName = spriteName;
+            this.sprite = sprite;
+        }
+    }
+
     //ほかのスクリプト呼び出し
     private Takahito_BattleContollre battleContollre;
     //敵のHPバー
@@ -22,6 +36,7 @@ public class Takahito_EnemyController : MonoBehaviour
     //敵の画像
     [SerializeField] private SpriteRenderer my;
     [SerializeField] private Sprite[] spriteList = new Sprite[2];
+    private List<EnemySpriteList> enemySpriteList = new List<EnemySpriteList>();
 
     //敵のステータス
     private int enemyMaxHp; //HPバーに必要な最大値
@@ -30,10 +45,14 @@ public class Takahito_EnemyController : MonoBehaviour
     [SerializeField] private string spriteName; //画像
 
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //Debug.Log(enemyHp);
+        enemySpriteList.Add(new EnemySpriteList(enemyData.dataArray[0].Enemyname, spriteList[0] ));
+        Debug.Log(enemySpriteList[0].spriteName);
+        Debug.Log(enemySpriteList[0].sprite);
     }
 
     // Update is called once per frame
@@ -80,6 +99,7 @@ public class Takahito_EnemyController : MonoBehaviour
         //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
         {
+            battleContollre.EnemyDie();
             GoldDrop();
             Destroy(this.gameObject);
         }
