@@ -677,7 +677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e709a0a2661e23438e1884f53c69886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
-  statusController: {fileID: 2059143279}
+  textController: {fileID: 2059143279}
   deckController: {fileID: 1349330882}
   parentObject: {fileID: 464773883}
 --- !u!1 &579440809
@@ -1739,7 +1739,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37a739986b1275141a48b657ccdbbee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_PlayerController
-  statusController: {fileID: 2059143279}
+  textController: {fileID: 2059143279}
   playerHp: 20
   playerDefense: 0
   cost: 8
@@ -3123,7 +3123,7 @@ GameObject:
   - component: {fileID: 2059143278}
   - component: {fileID: 2059143279}
   m_Layer: 0
-  m_Name: StatusSystem
+  m_Name: TextSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

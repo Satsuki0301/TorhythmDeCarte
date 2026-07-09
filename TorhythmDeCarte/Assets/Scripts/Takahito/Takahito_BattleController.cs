@@ -58,11 +58,11 @@ public class Takahito_BattleContollre : MonoBehaviour
     void Update()
     {
         //敵がいないなら終了
-        if(enemyController == null)
-        {
-            EnemyGenerate();
-            //SceneManager.LoadScene("TitleScene");
-        }
+        //if (enemyController == null)
+        //{
+        //    //EnemyGenerate();
+        //    //SceneManager.LoadScene("TitleScene");
+        //}
         //テスト
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
@@ -121,6 +121,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     //敵の攻撃
     public void EnemyAttack(int enemyAttack)
     {
+        Debug.Log(playerController.DefenseChack());
         //プレイヤーの防御力が0以下のときはHPを減らす
         if (playerController.DefenseChack() <= 0)
         {
@@ -130,6 +131,11 @@ public class Takahito_BattleContollre : MonoBehaviour
         {
             playerController.DefenseDecrease(enemyAttack);
         }
+    }
+
+    public void EnemyDie()
+    {
+        enemyController = null;
     }
 
     //ゴールドの獲得
@@ -151,16 +157,20 @@ public class Takahito_BattleContollre : MonoBehaviour
         Debug.Log("手札の破棄");
         //手札破棄
         handController.TurnEnd();
-        //コストリセット
-        playerController.CostReset();
-        //防御リセット
-        playerController.DefenseReset();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
-        if(enemyController != null)
+        if (enemyController == null)
+        {
+            EnemyGenerate();
+        }
+        else
         {
             enemyController.Attack();
         }
+            //コストリセット
+            playerController.CostReset();
+        //防御リセット
+        playerController.DefenseReset();
         drawInt = 4;
         deckController.TurnStartHand(drawInt);
 
@@ -194,6 +204,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
         enemyController = enemy.GetComponent<Takahito_EnemyController>();
         enemyController.StartSet(this);
+        Debug.Log("敵が死んだので生成");
     }
 
     //このターンに使ったカードの情報をリセット

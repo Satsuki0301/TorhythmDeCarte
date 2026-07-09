@@ -15,6 +15,11 @@ public class Takahito_PlayerController : MonoBehaviour
     private int costReset = 8; //コストリセット用
     private int playerDefenseReset = 0; //防御リセット用
 
+    private void Awake()
+    {
+     textController.StartSetText(playerHp, playerDefense, cost, gold);   
+    }
+
     /*呼び出し用*/
     /*EnemyControllerが呼び出す関数*/
     //敵からの攻撃でHpを減少
@@ -64,12 +69,14 @@ public class Takahito_PlayerController : MonoBehaviour
     public void DefenseReset()
     {
         playerDefense = playerDefenseReset;
+        textController.PlayerDefense(playerDefense);
     }
 
     //コストのリセット
     public void CostReset()
     {
         cost = costReset;
+        textController.PlayerCost(cost);
     }
     /*ターン終了呼び出しここまで*/
 

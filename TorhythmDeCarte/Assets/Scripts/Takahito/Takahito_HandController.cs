@@ -34,7 +34,6 @@ public class Takahito_HandController : MonoBehaviour
     public void AddCards(GameObject cardObj)
     {
         handList.Add(cardObj);
-        Debug.Log(handList.Count);
     }
 
     //èD®—‚ÌŒÄ‚Ño‚µ—p
