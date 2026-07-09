@@ -8,7 +8,7 @@ public class Takahito_HandController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_StatusController statusController;
+    [SerializeField] private Takahito_TextController textController;
     [SerializeField] private Takahito_DeckController deckController;
 
     //カードがある位置の保管リスト
@@ -28,20 +28,6 @@ public class Takahito_HandController : MonoBehaviour
     //手札整理の遅延時間
     private float delay = 0.05f;
     /*変数ここまで*/
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        //他スクリプトの宣言
-        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
-        //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //ArrangeCards();
-    }
 
     /*呼び出し用(public)*/
     //手札のカードリストに追加
@@ -67,7 +53,7 @@ public class Takahito_HandController : MonoBehaviour
         deckController.DeckLogListAdd(handList[myIndex]);
         handList.RemoveAt(myIndex);
         //deckLogの更新
-        statusController.DeckLog(deckLoghList.Count);
+        textController.DeckLog(deckLoghList.Count);
         //手札整理
         Invoke("ArrangeCards", delay);
     }
@@ -96,7 +82,6 @@ public class Takahito_HandController : MonoBehaviour
         //手札が0なら飛ばす
         if (parentObject == null)
         {
-            Debug.Log(parentObject);
             return;
         }
 
@@ -106,18 +91,16 @@ public class Takahito_HandController : MonoBehaviour
         {
             deckLoghList.Add(handList[i]);
             handList.RemoveAt(i);
-            Debug.Log(handList.Count);
         }
 
         //Handに残っているカードを消す
         for (int i = parentObject.childCount - 1; i >= 0; i--)
         {
-            Debug.Log(parentObject.childCount);
             DestroyImmediate(parentObject.GetChild(i).gameObject);
         }
 
         //deckLogの更新
-        statusController.DeckLog(deckLoghList.Count);
+        //statusController.DeckLog(deckLoghList.Count);
     }
     /*自分用ここまで*/
 }

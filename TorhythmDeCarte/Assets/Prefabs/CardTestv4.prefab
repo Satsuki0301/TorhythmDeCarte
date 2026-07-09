@@ -154,5 +154,5 @@ MonoBehaviour:
   cardData: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
   sprite:
   - {fileID: -713756882371186696, guid: 95ca5a75510723e47853791912ff6799, type: 3}
-  - {fileID: -36579255093337537, guid: 85365ea777c88f4439a6c337c1636e7f, type: 3}
+  - {fileID: 3206439553635477311, guid: b49e08062220589478eaecff4cc5fdeb, type: 3}
   - {fileID: 82102310279370119, guid: b4cb2efff52301443aea726454824ee9, type: 3}

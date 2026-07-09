@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
-public class Takahito_StatusController : MonoBehaviour
+public class Takahito_TextController : MonoBehaviour
 {
     //テキストのオブジェクト
     [SerializeField] private TextMeshProUGUI playerHPText;
@@ -29,17 +29,6 @@ public class Takahito_StatusController : MonoBehaviour
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    //テキストの更新
-    void Update()
-    {
-    }
 
     /*呼び出し用*/
     //プレイヤーのHPとコストの更新
@@ -50,6 +39,24 @@ public class Takahito_StatusController : MonoBehaviour
         this.playerDefense = defense;
         playerHPText.text = hpTemplateText + playerHP;
         playerDefenseText.text = defenseTemplateText + playerDefense;
+        costText.text = cost.ToString();
+    }
+
+    public void PlayerHp(int HP)
+    {
+        this.playerHP = HP;
+        playerHPText.text = hpTemplateText + playerHP;
+    }
+
+    public void PlayerDefense(int defense)
+    {
+        this.playerDefense = defense;
+        playerDefenseText.text = defenseTemplateText + playerDefense;
+    }
+
+    public void PlayerCost(int cost)
+    {
+        this.cost = cost;
         costText.text = cost.ToString();
     }
 

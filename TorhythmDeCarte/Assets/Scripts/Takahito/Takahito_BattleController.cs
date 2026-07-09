@@ -14,6 +14,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     [SerializeField] private Takahito_HandController handController;
     [SerializeField] private Takahito_EnemyController enemyController;
     [SerializeField] private Takahito_PlayerController playerController;
+    [SerializeField] private Takahito_ChangeCard changeCardController;
 
     //カメラ
     [SerializeField] private GameObject mainCamera;
@@ -51,14 +52,6 @@ public class Takahito_BattleContollre : MonoBehaviour
         //敵を生成
         EnemyGenerate();
 
-        //deckController.testStart(enemyController);
-
-        //他スクリプトの宣言
-        //deckController = GameObject.Find("Deck").GetComponent<Takahito_DeckController>();
-        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        //enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
-        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-
     }
 
     // Update is called once per frame
@@ -83,6 +76,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     }
 
     /*呼び出し用(public)*/
+    /*CardControllerが呼び出す関数*/
     //このターンに使ったカードの情報をリストに保存
     public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
     {
@@ -94,6 +88,36 @@ public class Takahito_BattleContollre : MonoBehaviour
         useCardCount++;
     }
 
+    //カードタイプの変換
+    public bool IsChangeCard()
+    {
+        return changeCardController.IsChangeCard();
+    }
+
+    //手札整理の呼び出し
+    public void CollArrangeCards()
+    {
+        handController.CallArrangeCards();
+    }
+
+    //コストが足りているかの確認
+    public bool CostChack()
+    {
+        if (playerController.CostChack() <= 0)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    //プレイヤーの防御力を上げる
+    public void DefenseUp(int defense)
+    {
+        playerController.DefenseUp(defense);
+    }
+    /*CardControllerが呼び出す関数ここまで*/
+
+    /*EnemyControllerが呼び出す関数*/
     //敵の攻撃
     public void EnemyAttack(int enemyAttack)
     {
@@ -113,17 +137,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     {
         playerController.GetGold(gold);
     }
-
-    //コストが足りているかの確認
-    public bool CostChack()
-    {
-        if (playerController.CostChack() <= 0)
-        {
-            return false;
-        }
-        return true;
-    }
-
+    /*EnemyControllerが呼び出す関数ここまで*/
     /*呼び出し用ここまで*/
 
     /*自分用(private)*/
