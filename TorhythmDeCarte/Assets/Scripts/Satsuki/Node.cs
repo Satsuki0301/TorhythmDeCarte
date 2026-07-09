@@ -8,13 +8,13 @@ public class Node : MonoBehaviour
 {
     //アタッチされたオブジェクトが持つ値
     private int id;
-    private MapData.NodeType nodeType;
+    private MapController.NodeType nodeType;
 
     /// <summary>
     /// 別で定義したデータを変数に格納する
     /// </summary>
     /// <param name="nodeData">ノードのデータ(個別で定義)</param>
-    public void Initialize(MapData.NodeData nodeData)
+    public void Initialize(MapController.NodeData nodeData)
     {
         id = nodeData.id;
         nodeType = nodeData.nodeType;
@@ -25,6 +25,10 @@ public class Node : MonoBehaviour
     /// </summary>
     public void OnMouseDown()
     {
-        
+        //遷移先のタイプ名とSceneを接合して、シーンの名前を作成
+        string sceneName = nodeType.ToString() + "Scene";
+
+        //sceneNameで指定されたシーンに遷移
+        SceneManager.LoadScene(sceneName);
     }
 }

@@ -441,6 +441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapController
   nodePrefab: {fileID: 8757606515716021590, guid: 456595abc7d2e2c438de3566ccfa1bec, type: 3}
+  mapParent: {fileID: 675531728}
 --- !u!1 &1492611455
 GameObject:
   m_ObjectHideFlags: 0
