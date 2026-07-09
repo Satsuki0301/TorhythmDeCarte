@@ -124,7 +124,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 598769858325645850}
         m_TargetAssemblyTypeName: Node, Assembly-CSharp
-        m_MethodName: NodeClick
+        m_MethodName: OnNodeClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

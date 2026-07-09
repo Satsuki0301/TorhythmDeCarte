@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ public class MapController : MonoBehaviour
     [SerializeField] private Transform mapParent;
 
     //プレイヤーの現在位置
-    private int currentNode = 0;
+    private int currentNodeId = 0;
 
     private void Start()
     {
@@ -79,8 +80,8 @@ public class MapController : MonoBehaviour
         }
     };
 
-    public void NodeMove(int id)
+    public void OnNodeClicked(Node node)
     {
-        currentNode = id;
+        
     }
 }
