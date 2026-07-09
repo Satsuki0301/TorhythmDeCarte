@@ -24,7 +24,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     //ターン終了ボタン
     [SerializeField] private Button turnButton;
     [SerializeField] private Button deckLogButton;
-    //[SerializeField] private Button backButton;
+    [SerializeField] private Button backButton;
 
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
@@ -47,7 +47,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         turnButton.onClick.AddListener(TurnManagement);
         //今はない
         //deckLogButton.onClick.AddListener(DeckLogList);
-        //backButton.onClick.AddListener(Back);
+        backButton.onClick.AddListener(Back);
 
         //敵を生成
         EnemyGenerate();
@@ -175,6 +175,29 @@ public class Takahito_BattleContollre : MonoBehaviour
         Debug.Log("自分の攻撃");
         //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
         test();
+        
+        
+        
+    }
+
+    //後で実装
+    //デッキログのボタンが押されたとき
+    //private void DeckLogList()
+    //{
+    //    //メインカメラを消す
+    //    mainCamera.SetActive(false);
+    //    //サブカメラを表示
+    //    subCamera.SetActive(true);
+    //}
+
+    //戻るボタンが押されたとき
+    private void Back()
+    {
+        //メインカメラを表示
+        battleCamera.SetActive(true);
+        //サブカメラを消す
+        rhythmCamera.SetActive(false);
+
         PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
         //手札破棄
@@ -197,28 +220,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         deckController.TurnStartHand(drawInt);
 
         UseCardReset();
-        
-        
     }
-
-    //後で実装
-    //デッキログのボタンが押されたとき
-    //private void DeckLogList()
-    //{
-    //    //メインカメラを消す
-    //    mainCamera.SetActive(false);
-    //    //サブカメラを表示
-    //    subCamera.SetActive(true);
-    //}
-
-    ////戻るボタンが押されたとき
-    //private void Back()
-    //{
-    //    //メインカメラを表示
-    //    mainCamera.SetActive(true);
-    //    //サブカメラを消す
-    //    subCamera.SetActive(false);
-    //}
 
     private void test()
     {
