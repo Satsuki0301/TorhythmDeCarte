@@ -6,15 +6,15 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SocialPlatforms.Impl;
 
-public class HSJudge : MonoBehaviour
+public class HSJudge : HSNotesGenerator
 {
 
     Rigidbody2D rigid2D;
     private CircleCollider2D circleCollider2D;
     public GameObject judge;
-    public GameObject notes;
 
-    public notes notesData;
+    //public GameObject notes;
+    //public notes notesData;
 
     [SerializeField] TextMeshProUGUI PGBM;
     [SerializeField] TextMeshProUGUI COMBO;
@@ -26,10 +26,12 @@ public class HSJudge : MonoBehaviour
     // ここは Card の Excelファイルからを参照
     private int rhythmLevel = 1;
 
+
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
+        //notes = GameObject.Find("notes");
 
         // rhythmLevel が ○○のもののうち、
         // ランダムでnotesData.dataArray[ここがランダム！].Truenumberをもらう
@@ -37,11 +39,15 @@ public class HSJudge : MonoBehaviour
         //{
 
         //}
-        //maxSpawn = notesData.dataArray[22].Truenumber;
+
+        //maxSpawn = notesData.dataArray[10].Truenumber;
+        maxSpawn = notesData.dataArray[koko].Truenumber;
     }
 
     void Update()
     {
+
+
         notes = GameObject.Find("notes(Clone)");
 
         // スペースを押すと
@@ -104,6 +110,10 @@ public class HSJudge : MonoBehaviour
             // score ÷ maxSpawn でperfect率を出す。
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
             string ritsu = (score / maxSpawn).ToString();
+
+
+
+
             COMBO.text = ritsu + "%";
 
             // 将来的な話(α版では未実装)
