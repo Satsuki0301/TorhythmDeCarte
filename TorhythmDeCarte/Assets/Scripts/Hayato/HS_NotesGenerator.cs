@@ -8,6 +8,8 @@ public class HSNotesGenerator : MonoBehaviour
     [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
+    [SerializeField] private Takahito_BattleContollre TBC;
+
     protected int num = 10;
 
     private float span = 0.125f;    // 生成速度
@@ -26,19 +28,20 @@ public class HSNotesGenerator : MonoBehaviour
     {
         roop = 1;
         // カードを何枚使ったか
+
         cardNum = 2;
         measure = 16;
 
         int random = Random.Range(1, notesData.dataArray[num].Levelnum);
         Debug.Log(random);
 
-        //ここで最初に　numを配列に入れてしまおう！
-
         //num = 10;
     }
 
     void Update()
     {
+
+        cardNum = TBC.RhythmUseCard();
 
         // cardNum に応じて処理の回数を変更
         if (roop <= cardNum)
