@@ -440,7 +440,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9affdff52701f6d45af4c66cb2b37f11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapController
-  nodePrefab: {fileID: 8757606515716021590, guid: 456595abc7d2e2c438de3566ccfa1bec, type: 3}
+  nodePrefab: {fileID: 598769858325645850, guid: 456595abc7d2e2c438de3566ccfa1bec, type: 3}
   mapParent: {fileID: 675531728}
 --- !u!1 &1492611455
 GameObject:

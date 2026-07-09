@@ -23,7 +23,7 @@ public class Node : MonoBehaviour
     /// <summary>
     /// マウスでノードをクリックすると画面遷移
     /// </summary>
-    public void OnMouseDown()
+    public void NodeClick()
     {
         //遷移先のタイプ名とSceneを接合して、シーンの名前を作成
         string sceneName = nodeType.ToString() + "Scene";
