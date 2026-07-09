@@ -41,6 +41,10 @@ public class HSNotesGenerator : MonoBehaviour
     void Update()
     {
 
+        // ‚QT–ÚˆÈ~‚Å‚«‚Ü‚¹‚ñ
+        // ‚PT‚µ‚©‚Å‚«‚È‚¢‚æ
+
+
         cardNum = TBC.RhythmUseCard();
         Debug.Log("cardNum" + cardNum);
 

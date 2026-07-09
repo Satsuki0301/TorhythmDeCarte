@@ -778,7 +778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!81 &282953760
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2722,7 +2722,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1186892999
 Transform:
   m_ObjectHideFlags: 0
@@ -4448,6 +4448,7 @@ MonoBehaviour:
   rhythmCamera: {fileID: 282953759}
   turnButton: {fileID: 1042662726}
   deckLogButton: {fileID: 1296427764}
+  backButton: {fileID: 872054648}
   enemyObj: {fileID: 2542658486115843384, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   enemyArea: {fileID: 478888293}
   useCardCount: 0
