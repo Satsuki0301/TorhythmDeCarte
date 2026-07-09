@@ -17,7 +17,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     [SerializeField] private Takahito_ChangeCard changeCardController;
 
     //カメラ
-    [SerializeField] private GameObject mainCamera;
+    //[SerializeField] private GameObject mainCamera;
     //[SerializeField] private GameObject subCamera;
 
 
@@ -144,6 +144,27 @@ public class Takahito_BattleContollre : MonoBehaviour
         playerController.GetGold(gold);
     }
     /*EnemyControllerが呼び出す関数ここまで*/
+
+    public List<int> RhythmMaxPower()
+    {
+        return maxPowerCards;
+    }
+
+    public List<int> RhythmMinPower()
+    {
+        return minPowerCards;
+    }
+
+    public List<int> RhythmLevel()
+    {
+        return levelCards;
+    }
+
+    public int RhythmUseCard()
+    {
+        return useCardCount;
+    }
+
     /*呼び出し用ここまで*/
 
     /*自分用(private)*/
@@ -153,6 +174,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
         //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
+        //test();
         PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
         //手札破棄
@@ -167,8 +189,8 @@ public class Takahito_BattleContollre : MonoBehaviour
         {
             enemyController.Attack();
         }
-            //コストリセット
-            playerController.CostReset();
+        //コストリセット
+        playerController.CostReset();
         //防御リセット
         playerController.DefenseReset();
         drawInt = 4;
@@ -196,6 +218,14 @@ public class Takahito_BattleContollre : MonoBehaviour
     //    mainCamera.SetActive(true);
     //    //サブカメラを消す
     //    subCamera.SetActive(false);
+    //}
+
+    //private void test()
+    //{
+    //    //メインカメラを消す
+    //    mainCamera.SetActive(false);
+    //    //サブカメラを表示
+    //    subCamera.SetActive(true);
     //}
 
     //敵の生成
