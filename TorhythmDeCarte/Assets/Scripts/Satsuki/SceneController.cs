@@ -1,8 +1,13 @@
-using System.Xml.Serialization;
+#if UNITY_EDITOR
 using UnityEditor.SceneManagement;
+#endif //UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// 画面遷移を行うスクリプト
+/// ボタンにアタッチして遷移先のシーン名を記述
+/// </summary>
 public class SceneController : MonoBehaviour
 {
     /// <summary>
@@ -23,6 +28,6 @@ public class SceneController : MonoBehaviour
             UnityEditor.EditorApplication.isPlaying = false;
         #else
             Application.Quit();
-        #endif
+        #endif //UNITY_EDITOR
     }
 }

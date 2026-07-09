@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-using System.Xml.Serialization;
 
+/// <summary>
+/// ショップシーンをコントロールする
+/// </summary>
 public class ShopController : MonoBehaviour
 {
     //取得するカードの枚数

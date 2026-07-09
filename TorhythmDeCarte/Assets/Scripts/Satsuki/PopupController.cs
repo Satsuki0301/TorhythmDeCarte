@@ -1,10 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// アタッチしたオブジェクトを別で用意したポップアップに貼り付ける
+/// </summary>
 public class PopupController : MonoBehaviour
 {
-    //クリックしたオブジェクトを表示させるための変数
+    //ポップアップ側のImageコンポーネント
     [SerializeField] private Image targetImage;
+
+    //UIに貼り付ける画像
     [SerializeField] private Sprite newSprite;
 
     //オブジェクトをクリックした時に貼り付けるポップアップの宣言

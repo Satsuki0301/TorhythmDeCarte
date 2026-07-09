@@ -1,7 +1,9 @@
-using System.Xml.Serialization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// アタッチされたオブジェクトがクリックされた時に削除する
+/// </summary>
 public class ClickToDelete : MonoBehaviour
 {
     //シーン名称を受け取るための変数

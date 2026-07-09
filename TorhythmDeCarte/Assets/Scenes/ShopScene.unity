@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -786,7 +786,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 0}
+  m_BackGroundColor: {r: 0.7294118, g: 0.9137255, b: 0.75686276, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1387,15 +1387,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 16951e80d04d44a4ea0f3158acc4869e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
