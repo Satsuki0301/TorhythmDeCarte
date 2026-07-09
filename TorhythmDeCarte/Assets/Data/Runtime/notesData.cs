@@ -80,4 +80,8 @@ public class notesData
   int noteslevel;
   public int Noteslevel { get {return noteslevel; } set { this.noteslevel = value;} }
   
+  [SerializeField]
+  int levelnum;
+  public int Levelnum { get {return levelnum; } set { this.levelnum = value;} }
+  
 }
