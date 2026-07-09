@@ -924,6 +924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
   textController: {fileID: 2059143279}
   deckController: {fileID: 1349330882}
+  battleContollre: {fileID: 0}
   parentObject: {fileID: 464773883}
 --- !u!1 &579440809
 GameObject:
@@ -3030,12 +3031,13 @@ MonoBehaviour:
   enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   playerController: {fileID: 968708917}
   changeCardController: {fileID: 579440814}
-  mainCamera: {fileID: 1271453509}
-  subCamera: {fileID: 806005311}
+  battleCamera: {fileID: 1271453509}
+  rhythmCamera: {fileID: 806005311}
   turnButton: {fileID: 1747445602}
   deckLogButton: {fileID: 830949972}
   enemyObj: {fileID: 2542658486115843384, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   enemyArea: {fileID: 831408533}
+  useCardCount: 0
 --- !u!4 &1245013446
 Transform:
   m_ObjectHideFlags: 0
