@@ -33,7 +33,7 @@ public class HSNotesGenerator : MonoBehaviour
         measure = 16;
 
         int random = Random.Range(1, notesData.dataArray[num].Levelnum);
-        Debug.Log(random);
+        //Debug.Log(random);
 
         //num = 10;
     }
@@ -42,6 +42,7 @@ public class HSNotesGenerator : MonoBehaviour
     {
 
         cardNum = TBC.RhythmUseCard();
+        Debug.Log("cardNum" + cardNum);
 
         // cardNum ‚É‰‚¶‚Äˆ—‚Ì‰ñ”‚ğ•ÏX
         if (roop <= cardNum)
