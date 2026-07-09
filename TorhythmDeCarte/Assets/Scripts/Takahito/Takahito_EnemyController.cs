@@ -75,9 +75,7 @@ public class Takahito_EnemyController : MonoBehaviour
     //プレイヤーからの攻撃でHpを減少
     public void HpDecrease(int damage)
     {
-        Debug.Log(enemyHp);
         this.enemyHp -= damage;
-        Debug.Log(enemyHp);
         EnemyHp(enemyHp);
         //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
@@ -96,10 +94,8 @@ public class Takahito_EnemyController : MonoBehaviour
         int s = Random.Range(0, 2);
         this.enemyMaxHp = enemyData.dataArray[s].Hp;
         this.enemyHp = enemyData.dataArray[s].Hp;
-        Debug.Log(enemyHp);
         this.enemyAttack = enemyData.dataArray[s].Attack;
         this.spriteName = enemyData.dataArray[s].Image;
-        Debug.Log(enemyData.dataArray[s].Enemyid);
 
 
     }
@@ -133,7 +129,6 @@ public class Takahito_EnemyController : MonoBehaviour
     private void GoldDrop()
     {
         int i = Random.Range(1, 16);
-        //Debug.Log(playerController);
         battleContollre.GoldGet(i);
     }
     /*自分用ここまで*/

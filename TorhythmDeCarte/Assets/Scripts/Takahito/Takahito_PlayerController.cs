@@ -4,7 +4,7 @@ public class Takahito_PlayerController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_StatusController statusController;
+    [SerializeField] private Takahito_TextController textController;
 
     //プレイヤーステータス
     [SerializeField]private int playerHp = 20; //HP
@@ -15,61 +15,51 @@ public class Takahito_PlayerController : MonoBehaviour
     private int costReset = 8; //コストリセット用
     private int playerDefenseReset = 0; //防御リセット用
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        //他スクリプトの宣言
-        //statusController = GameObject.Find("StatusSystem").GetComponent<Takahito_StatusController>();
-    }
-
-    // Update is called once per frame
-    //プレイヤーに関するステータスを更新
-    void Update()
-    {
-        //プレイヤーのHP,コスト、防御の更新
-        statusController.PlayerStatus(playerHp, cost, playerDefense);
-    }
-
     /*呼び出し用*/
-    //防御力をあげる
-    public void DefenseUp(int defense)
-    {
-        playerDefense += defense;
-    }
-
+    /*EnemyControllerが呼び出す関数*/
     //敵からの攻撃でHpを減少
-    public void HpDecrease(int enemyAttack)
+    public void HpDecrease(int decreaseInt)
     {
-        playerHp -= enemyAttack;
+        playerHp -= decreaseInt;
+        textController.PlayerHp(playerHp);
     }
 
     //敵からの攻撃を防ぐ防御
-    public void DefenseDecrease(int enemyAttack)
+    public void DefenseDecrease(int decreaseInt)
     {
         //防御力が攻撃力より高いときは防御力を減らすだけ
-        if (enemyAttack < playerDefense)
+        if (decreaseInt < playerDefense)
         {
             Debug.Log("防いだ");
-            playerDefense -= enemyAttack;
+            playerDefense -= decreaseInt;
             return;
         }
         else
         {
             Debug.Log("受けた");
-            enemyAttack -= playerDefense;
+            decreaseInt -= playerDefense;
             playerDefense = 0;
-            playerHp -= enemyAttack;
+            playerHp -= decreaseInt;
             return;
         }
+    }
+    /*EnemyControllerが呼び出す関数ここまで*/
+
+    /*BattleControllerが呼び出す関数*/
+    //防御力をあげる
+    public void DefenseUp(int defense)
+    {
+        playerDefense += defense;
+        textController.PlayerDefense(playerDefense);
     }
 
     //カードを使用した時のコスト減少
     public void CostDecrease(int useCost)
     {
         cost -= useCost;
+        textController.PlayerCost(cost);
     }
-
-    /*ターン終了呼び出し*/
+    /* ターン終了呼び出し*/
     //防御のリセット
     public void DefenseReset()
     {
@@ -81,8 +71,9 @@ public class Takahito_PlayerController : MonoBehaviour
     {
         cost = costReset;
     }
+    /*ターン終了呼び出しここまで*/
 
-    /*プレイヤーのステータスを参照するよう*/
+    /*プレイヤーのステータスを参照する用*/
     //プレイヤーHPチェック
     public int HpChack()
     {
@@ -100,12 +91,19 @@ public class Takahito_PlayerController : MonoBehaviour
     {
         return cost;
     }
+    /*プレイヤーのステータスを参照する用ここまで*/
 
     //ゴールド取得
     public void GetGold(int gl)
     {
         gold += gl;
-        statusController.GoldUp(gold);
+        textController.GoldUp(gold);
     }
-    /*呼び出し用ここまで*/
+    /*BattleControllerが呼び出す関数
+     * 呼び出し用ここまで*/
+
+    private void HpUpdeta()
+    {
+
+    }
 }

@@ -1,13 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class Takahito_CardController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
-    /*[SerializeField]*/private Takahito_HandController handController;
-    /*[SerializeField]*/private Takahito_PlayerController playerController;
-    /*[SerializeField]*/ private Takahito_EnemyController enemyController;
     private Takahito_BattleContollre battleController;
 
     [SerializeField] private Card cardData;
@@ -31,6 +29,7 @@ public class Takahito_CardController : MonoBehaviour
     private string Type = "";
     private const string Ptag = "player";
     private const string Etag = "enemy";
+    
 
     //カードイラストのリスト
     [SerializeField] private Sprite[] sprite = new Sprite[3];
@@ -63,15 +62,6 @@ public class Takahito_CardController : MonoBehaviour
         CardType(Type);
     }
 
-    /*いらないか検討*/
-    //public void StartSet(Takahito_EnemyController enemyController, Takahito_HandController takahito_HandController, Takahito_PlayerController playerController)
-    //{
-    //    this.enemyController = enemyController;
-    //    this.handController = takahito_HandController;
-    //    this.playerController = playerController;
-    //    //Debug.Log(enemyController);
-    //}
-
     public void StartSet(Takahito_BattleContollre battleController)
     {
         this.battleController = battleController;
@@ -80,13 +70,35 @@ public class Takahito_CardController : MonoBehaviour
     //マウスのドラッグ操作
     private void OnMouseDown()
     {
-        //現在地を保存
-        pos = transform.position;
-        Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        offset = transform.position - mousePosition;
-        isDragging = true;
-        //Debug.Log(cost);
-        Debug.Log(maxPower);
+        //左クリックしたとき
+        if (Input.GetMouseButtonDown(0))
+        {
+            //カードの種類がATKで、カードチェンジが可能な場合はカードを変更する
+            if (battleController.IsChangeCard())
+            {
+                if (Type == "ATK")
+                {
+                    ChangeCardImage();
+                    return;
+                }
+            }
+            //カードを持つ
+            else
+            {
+                //現在地を保存
+                pos = transform.position;
+                Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                offset = transform.position - mousePosition;
+                isDragging = true;
+                Debug.Log(cost);
+                Debug.Log(maxPower);
+
+            }
+        }
+        //右クリックしたとき
+        else if (Input.GetMouseButtonDown(1))
+        {
+        }
     }
 
     private void OnMouseDrag()
@@ -108,7 +120,7 @@ public class Takahito_CardController : MonoBehaviour
             {
                 Debug.Log("バフ");
                 AttackCardUse();
-                Buff();
+                DefenseUp();
                 //handController.MyListPosition(this.gameObject);
                 CardDestroy();
             //敵にカードを使用
@@ -172,6 +184,10 @@ public class Takahito_CardController : MonoBehaviour
     //カード削除
     private void CardDestroy()
     {
+        if (Type == "DEF")
+        {
+            Type = "ATK";
+        }
         Destroy(this.gameObject);
     }
 
@@ -192,8 +208,21 @@ public class Takahito_CardController : MonoBehaviour
                 break;
         }
     }
+    private void ChangeCardImage()
+    {
+        this.Type = "DEF";
+        SpriteRenderer image = this.GetComponent<SpriteRenderer>();
+        image.sprite = sprite[1];
+        Invoke("CardArrangeCards", 0.5f);
+
+    }
 
     /*テスト用*/
+    private void CardArrangeCards()
+    {
+        battleController.CollArrangeCards();
+    }
+
     private void Attack()
     {
         //Debug.Log(enemyController);
@@ -209,9 +238,9 @@ public class Takahito_CardController : MonoBehaviour
         Debug.Log(maxPowerCards.Count);
     }
 
-    private void Buff()
+    private void DefenseUp()
     {
-        playerController.DefenseUp(5);
+        battleController.DefenseUp(this.maxPower);
     }
 
     private void ListReset()
