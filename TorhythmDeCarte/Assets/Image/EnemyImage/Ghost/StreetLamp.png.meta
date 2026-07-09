@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: f4b7a3befe7f33e4dba8150b114cc62f
+guid: 833846921fc568449bdc2171a47ef6c8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7566395622963991240
-    second: Ver1.0slime_0
+      213: -7989769126081834795
+    second: StreetLamp_0
+  - first:
+      213: 5048853909716654992
+    second: StreetLamp_1
+  - first:
+      213: 286718599092973861
+    second: StreetLamp_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +52,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -139,13 +145,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ver1.0slime_0
+      name: StreetLamp_0
       rect:
         serializedVersion: 2
-        x: 79
-        y: 59
-        width: 1822
-        height: 1762
+        x: 367
+        y: 1450
+        width: 694
+        height: 376
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +160,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8c2d6d80bbc310960800000000000000
-      internalID: 7566395622963991240
+      spriteID: 5d0528abf43ae1190800000000000000
+      internalID: -7989769126081834795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StreetLamp_1
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 0
+        width: 1076
+        height: 2037
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bd08381e1211640800000000000000
+      internalID: 5048853909716654992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StreetLamp_2
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 751
+        width: 695
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5213f69fb01aaf300800000000000000
+      internalID: 286718599092973861
       vertices: []
       indices: 
       edges: []
@@ -164,7 +214,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -174,7 +224,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ver1.0slime_0: 7566395622963991240
+      StreetLamp_0: -7989769126081834795
+      StreetLamp_1: 5048853909716654992
+      StreetLamp_2: 286718599092973861
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
