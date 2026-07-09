@@ -8,7 +8,7 @@ public class HSNotesGenerator : MonoBehaviour
     [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
-    protected int koko;
+    protected int num = 10;
 
     private float span = 0.125f;    // 生成速度
     private float delta = 0;        // 時間カウントの初期化
@@ -29,7 +29,12 @@ public class HSNotesGenerator : MonoBehaviour
         cardNum = 2;
         measure = 16;
 
-        koko = 10;
+        int random = Random.Range(1, notesData.dataArray[num].Levelnum);
+        Debug.Log(random);
+
+        //ここで最初に　numを配列に入れてしまおう！
+
+        //num = 10;
     }
 
     void Update()
@@ -42,7 +47,11 @@ public class HSNotesGenerator : MonoBehaviour
             {
                 roop++;
                 spawnCount = 0;
-                //koko = 22;
+
+
+                //num = 22;
+
+
             }
 
             // 時間カウント
@@ -61,14 +70,13 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[koko]);
+                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[num]);
 
                 rCount--;
 
                 if (rhythm == true)
                 {
                     // ここでノーツを生成する
-                    Debug.Log(notes);
                     GameObject go = Instantiate(notes);
                     go.transform.position = new Vector3(10, 0, 0);
                 } // if rhythm == true

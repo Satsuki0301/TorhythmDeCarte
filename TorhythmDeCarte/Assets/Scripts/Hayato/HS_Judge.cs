@@ -1,5 +1,6 @@
 using System.Collections;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
@@ -24,7 +25,7 @@ public class HSJudge : HSNotesGenerator
     private int maxSpawn;       // 叩くノーツがいくつあるか
 
     // ここは Card の Excelファイルからを参照
-    private int rhythmLevel = 1;
+    //private int rhythmLevel = 1;
 
 
     void Start()
@@ -40,26 +41,31 @@ public class HSJudge : HSNotesGenerator
 
         //}
 
-        //maxSpawn = notesData.dataArray[10].Truenumber;
-        maxSpawn = notesData.dataArray[koko].Truenumber;
+        score = 0;
+
+        maxSpawn = notesData.dataArray[num].Truenumber;
     }
 
     void Update()
     {
-
 
         notes = GameObject.Find("notes(Clone)");
 
         // スペースを押すと
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
+
             try
             {
+
                 // "ノーツの判定位置とノーツの距離"を測る
                 float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
                 Judgement(offset);
             }
-            catch{}
+            catch (System.Exception e)
+            {
+                Debug.LogError(e);
+            }
         }
 
     }
@@ -110,11 +116,26 @@ public class HSJudge : HSNotesGenerator
             // score ÷ maxSpawn でperfect率を出す。
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
             string ritsu = (score / maxSpawn).ToString();
+            i++;
 
+            if (i <= maxSpawn)
+            {
+                COMBO.text = ritsu + "%";
+                Debug.Log(num);
+            }
+            else 
+            {
 
+                // ここでn回目の成功率を取得
 
+                Debug.Log(num);
 
-            COMBO.text = ritsu + "%";
+                score = 0;
+                maxSpawn = notesData.dataArray[num].Truenumber;
+                COMBO.text = "0%";
+                i = 0;
+            }
+
 
             // 将来的な話(α版では未実装)
             // カードの小節が切り替わるタイミングでカードごとの成功率をだす
