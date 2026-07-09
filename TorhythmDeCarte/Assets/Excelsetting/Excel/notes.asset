@@ -33,6 +33,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 1
     noteslevel: 1
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -51,6 +52,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 2
     noteslevel: 1
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -69,6 +71,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 2
     noteslevel: 1
+    levelnum: 7
   - binary16: 0
     binary15: 0
     binary14: 0
@@ -87,6 +90,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 2
     noteslevel: 1
+    levelnum: 7
   - binary16: 0
     binary15: 0
     binary14: 0
@@ -105,6 +109,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 2
     noteslevel: 1
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -123,6 +128,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 3
     noteslevel: 2
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -141,6 +147,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 3
     noteslevel: 2
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -159,6 +166,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 4
     noteslevel: 2
+    levelnum: 7
   - binary16: 0
     binary15: 0
     binary14: 0
@@ -177,6 +185,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 1
     noteslevel: 1
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -195,6 +204,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 5
     noteslevel: 3
+    levelnum: 4
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -213,6 +223,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 6
     noteslevel: 3
+    levelnum: 4
   - binary16: 0
     binary15: 0
     binary14: 1
@@ -231,6 +242,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 4
     noteslevel: 2
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -249,6 +261,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 2
     noteslevel: 1
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -267,6 +280,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 4
     noteslevel: 2
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 1
@@ -285,6 +299,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 6
     noteslevel: 3
+    levelnum: 4
   - binary16: 1
     binary15: 0
     binary14: 1
@@ -303,6 +318,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 8
     noteslevel: 4
+    levelnum: 1
   - binary16: 1
     binary15: 0
     binary14: 1
@@ -321,6 +337,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 4
     noteslevel: 2
+    levelnum: 7
   - binary16: 0
     binary15: 0
     binary14: 0
@@ -339,6 +356,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 4
     noteslevel: 2
+    levelnum: 7
   - binary16: 1
     binary15: 0
     binary14: 1
@@ -357,6 +375,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 6
     noteslevel: 3
+    levelnum: 4
   - binary16: 1
     binary15: 1
     binary14: 0
@@ -375,6 +394,7 @@ MonoBehaviour:
     binary1: 1
     truenumber: 9
     noteslevel: 5
+    levelnum: 3
   - binary16: 1
     binary15: 1
     binary14: 1
@@ -393,6 +413,7 @@ MonoBehaviour:
     binary1: 1
     truenumber: 11
     noteslevel: 6
+    levelnum: 2
   - binary16: 1
     binary15: 1
     binary14: 0
@@ -411,6 +432,7 @@ MonoBehaviour:
     binary1: 1
     truenumber: 9
     noteslevel: 5
+    levelnum: 3
   - binary16: 1
     binary15: 1
     binary14: 1
@@ -429,6 +451,7 @@ MonoBehaviour:
     binary1: 1
     truenumber: 11
     noteslevel: 6
+    levelnum: 2
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -447,3 +470,4 @@ MonoBehaviour:
     binary1: 1
     truenumber: 9
     noteslevel: 5
+    levelnum: 3
