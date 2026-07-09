@@ -10,6 +10,7 @@ public class Takahito_HandController : MonoBehaviour
     //ほかのスクリプト呼び出し
     [SerializeField] private Takahito_TextController textController;
     [SerializeField] private Takahito_DeckController deckController;
+    [SerializeField] private Takahito_BattleContollre battleContollre;
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
@@ -28,6 +29,11 @@ public class Takahito_HandController : MonoBehaviour
     //手札整理の遅延時間
     private float delay = 0.05f;
     /*変数ここまで*/
+
+    void Start()
+    {
+        
+    }
 
     /*呼び出し用(public)*/
     //手札のカードリストに追加
