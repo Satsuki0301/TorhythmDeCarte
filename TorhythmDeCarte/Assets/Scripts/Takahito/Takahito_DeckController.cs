@@ -45,14 +45,6 @@ public class Takahito_DeckController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // 他スクリプトの宣言
-        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        //Debug.Log(hand.transform);
-        //CardObj = GameObject.Find("CardTest");
-        //起動したらHandにカード生成
-        //test();
-
-
         //Debug.Log(tempmaster.dataArray[1].Hp);
         //deckList.Add();
         for (int i = 0; i < startHands; i++)
@@ -107,11 +99,7 @@ public class Takahito_DeckController : MonoBehaviour
         GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);
         //カードコントローラーに他スクリプトを渡す
         cardController = card.GetComponent<Takahito_CardController>();
-        //cardController.StartSet(enemyController, handController, playerController);
         cardController.StartSet(battleController);
-        //リストからランダムにカードイラストを選ぶ
-        //SpriteRenderer s = card.GetComponent<SpriteRenderer>();
-        //s.sprite = sprite[Random.Range(0, 3)];
         return card;
     }
 

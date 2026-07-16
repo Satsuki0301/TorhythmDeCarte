@@ -126,6 +126,7 @@ public class Takahito_EnemyController : MonoBehaviour
         {
             battleContollre.EnemyDie(this);
             GoldDrop();
+            battleContollre.RelicDrop(RelicDrop());
             Destroy(this.gameObject);
         }
     }
@@ -151,8 +152,6 @@ public class Takahito_EnemyController : MonoBehaviour
             behaviorPatternrateList.Add((int)enemyData.dataArray[0].GetType().
                 GetProperty($"Attackpatternrate{i}").GetValue(enemyData.dataArray[s]));
         }
-        Debug.Log(behaviorPatternrateList[0]);
-        Debug.Log(behaviorPatternrateList[1]);
     }
 
     //ìGÇÃHPÇÃçXêV
@@ -185,6 +184,11 @@ public class Takahito_EnemyController : MonoBehaviour
     {
         int i = Random.Range(1, 16);
         battleContollre.GoldGet(i);
+    }
+
+    private int RelicDrop()
+    {
+        return Random.Range(0, 3);
     }
 
     private void Attack()

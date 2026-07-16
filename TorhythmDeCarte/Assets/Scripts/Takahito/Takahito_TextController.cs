@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
+using UnityEngine.XR;
 
 public class Takahito_TextController : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class Takahito_TextController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI deckLogText;
     [SerializeField] private TextMeshProUGUI useCardText;
     [SerializeField] private TextMeshProUGUI goldText;
+    [SerializeField] private Canvas relicList;
+    [SerializeField] private Image relicImage;
     [SerializeField] private TMP_SpriteAsset test;
 
     //テキストに表示する変数
@@ -74,6 +77,12 @@ public class Takahito_TextController : MonoBehaviour
     {
         this.gold = gl;
         goldText.text = goldTemplateText + gold;
+    }
+
+    public void GetRelic(Sprite relicImage, int relicNum)
+    {
+        Image relic = Instantiate(this.relicImage, new Vector3(110*relicNum, 860, 0), Quaternion.identity, relicList.transform);
+        this.relicImage.sprite = relicImage;
     }
 
     //使ったカード(捨てた)の枚数の更新

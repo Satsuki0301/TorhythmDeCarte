@@ -153,6 +153,11 @@ public class Takahito_BattleContollre : MonoBehaviour
     {
         playerController.GetGold(gold);
     }
+
+    public void RelicDrop(int num)
+    {
+        playerController.GetRelic(num);
+    }
     /*EnemyControllerが呼び出す関数ここまで*/
 
     //rhythmゲームが呼ぶ関数
@@ -249,7 +254,6 @@ public class Takahito_BattleContollre : MonoBehaviour
     {
         GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
         enemyControllers.Add(enemy.GetComponent<Takahito_EnemyController>());
-        Debug.Log(enemyControllers[ enemyControllers.Count-1]);
         enemyControllers[enemyControllers.Count - 1].StartSet(this);
         enemyObjList.Add(enemy);
         Debug.Log("敵が死んだので生成");
@@ -262,7 +266,6 @@ public class Takahito_BattleContollre : MonoBehaviour
         minPowerCards.Clear();
         levelCards.Clear();
         useCardCount = 0;
-        Debug.Log(maxPowerCards.Count);
     }
 
     //プレイヤーの攻撃
