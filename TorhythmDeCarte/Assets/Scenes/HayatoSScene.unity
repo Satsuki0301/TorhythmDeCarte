@@ -468,10 +468,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560c2257711abbd47b7aa8e1793c0911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
+  judge: {fileID: 0}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
-  TBC: {fileID: 1776159331}
-  judge: {fileID: 0}
+  NG: {fileID: 210882073}
+  DB: {fileID: 247052488}
   PGBM: {fileID: 1036686777}
   COMBO: {fileID: 131257549}
 --- !u!58 &158852155
@@ -606,6 +607,7 @@ GameObject:
   - component: {fileID: 247052484}
   - component: {fileID: 247052486}
   - component: {fileID: 247052487}
+  - component: {fileID: 247052488}
   m_Layer: 0
   m_Name: deleteBar
   m_TagString: delete
@@ -760,6 +762,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &247052488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247052483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 724194a622956b349bdd123ee6707631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HSBar
+  JU: {fileID: 158852154}
+  notes: {fileID: 0}
 --- !u!1 &282953759
 GameObject:
   m_ObjectHideFlags: 0
@@ -2704,6 +2720,7 @@ MonoBehaviour:
   deckLogText: {fileID: 630467551}
   useCardText: {fileID: 1410756745}
   goldText: {fileID: 1689610703}
+  test: {fileID: 0}
 --- !u!1 &1186892998
 GameObject:
   m_ObjectHideFlags: 0
@@ -3498,7 +3515,7 @@ MonoBehaviour:
   handController: {fileID: 486239633}
   playerController: {fileID: 1909708163}
   battleController: {fileID: 1776159331}
-  cardObj: {fileID: 5681522210696552664, guid: a421c4c392dca3f40bb5f71a1e929d3b, type: 3}
+  cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
   hand: {fileID: 486239631}
   cardDate: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
   sprite:
@@ -4642,9 +4659,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
     - target: {fileID: 6038761947843195459, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+      propertyPath: m_Size.x
+      value: 9.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 6038761947843195459, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+      propertyPath: m_Size.y
+      value: 9.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6038761947843195459, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -2209862079983438729, guid: f2d51f187d099d341b9f90662a98c776, type: 3}
+    - target: {fileID: 6038761947843195459, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281175666413536177, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 9.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281175666413536177, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 9.02
+      objectReference: {fileID: 0}
     - target: {fileID: 6281175666413536177, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 9.32
@@ -5072,7 +5109,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a46487ffd696a4241aa7a319c8d31bb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSBarGenerator
-  bar: {fileID: 7812983531000738177, guid: d27877d347935c84b95ea245c118b66c, type: 3}
 --- !u!4 &2096961341
 Transform:
   m_ObjectHideFlags: 0

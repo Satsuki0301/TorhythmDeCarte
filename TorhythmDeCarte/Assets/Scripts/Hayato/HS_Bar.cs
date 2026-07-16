@@ -1,29 +1,31 @@
 using UnityEngine;
 
-// 今は使っておりません！！！！
-
 public class HSBar : MonoBehaviour
 {
+    Rigidbody2D rigid2D;
 
-    // バーの移動速度
-    public float barSpeed = 5.0f;
+    [SerializeField] private HSJudge JU;
 
-    void Start()
-    {
-        Application.targetFrameRate = 120;
-    }
+    [SerializeField] protected GameObject notes;
+    private int deleteCnt = 0;
 
-    void Update()
-    {
-        // ノーツを前方（-Z方向）に移動させる
-        transform.position -= transform.right * Time.deltaTime * barSpeed;
-    }
-
+    // deleteBarに触れたら notes を消滅させる
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Destroy(this.gameObject);
+        rigid2D = GetComponent<Rigidbody2D>();
+        notes = GameObject.Find("notes(Clone)");
+        Destroy(notes.gameObject);
+        deleteCnt++;
     }
 
+    public int DeleteCnt()
+    {
+        return deleteCnt;
+    }
 
+    public void DeleteCntReset()
+    {
+        deleteCnt = 0;
+    }
 
 }

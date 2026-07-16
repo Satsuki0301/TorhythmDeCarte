@@ -17,10 +17,4 @@ public class HSNotesScripts : MonoBehaviour
         transform.position -= transform.right * Time.deltaTime * notesSpeed;
     }
 
-    // deleteBarÇ…êGÇÍÇΩÇÁ notes Çè¡ñ≈Ç≥ÇπÇÈ
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        Destroy(this.gameObject);
-    }
-
 }
