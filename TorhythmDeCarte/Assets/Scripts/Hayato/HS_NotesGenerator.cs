@@ -10,7 +10,7 @@ public class HSNotesGenerator : MonoBehaviour
 
     [SerializeField] private Takahito_BattleContollre TBC;
 
-    protected int num = 10;
+    private int num = 7;
 
     private float span = 0.125f;    // 生成速度
     private float delta = 0;        // 時間カウントの初期化
@@ -46,7 +46,7 @@ public class HSNotesGenerator : MonoBehaviour
 
 
         cardNum = TBC.RhythmUseCard();
-        Debug.Log("cardNum" + cardNum);
+        //Debug.Log("cardNum" + cardNum);
 
         // cardNum に応じて処理の回数を変更
         if (roop <= cardNum)
@@ -56,10 +56,7 @@ public class HSNotesGenerator : MonoBehaviour
                 roop++;
                 spawnCount = 0;
 
-
                 //num = 22;
-
-
             }
 
             // 時間カウント
@@ -94,4 +91,15 @@ public class HSNotesGenerator : MonoBehaviour
         } // if roop <= cardNum
 
     } // update
+
+    public int Num()
+    {
+        return num;
+    }
+
+    public int CardNum()
+    {
+        return cardNum;
+    }
+
 }
