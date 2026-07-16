@@ -9,7 +9,7 @@ using UnityQuickSheet;
 ///
 public class EnemyAssetPostprocessor : AssetPostprocessor 
 {
-    private static readonly string filePath = "Assets/Excelsetting/Excel/Enemy.xlsx";
+    private static readonly string filePath = "Assets/Excelsetting/Excel/Enemy2.xlsx";
     private static readonly string assetFilePath = "Assets/Excelsetting/Excel/Enemy.asset";
     private static readonly string sheetName = "Enemy";
     

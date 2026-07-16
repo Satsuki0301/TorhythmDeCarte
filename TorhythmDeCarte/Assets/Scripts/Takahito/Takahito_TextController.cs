@@ -12,6 +12,7 @@ public class Takahito_TextController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI deckLogText;
     [SerializeField] private TextMeshProUGUI useCardText;
     [SerializeField] private TextMeshProUGUI goldText;
+    [SerializeField] private TMP_SpriteAsset test;
 
     //テキストに表示する変数
     private int playerHP = 0;　//プレイヤーのHP
@@ -30,6 +31,8 @@ public class Takahito_TextController : MonoBehaviour
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
 
+    private int spriteIndex = 1;
+
     /*呼び出し用*/
     //スタートのプレイヤーのHP、防御、コスト、ゴールドの更新
     public void StartSetText(int Hp,  int df, int cs, int gl)
@@ -38,7 +41,8 @@ public class Takahito_TextController : MonoBehaviour
         this.cost = cs;
         this.playerDefense = df;
         this.gold = gl;
-        playerHPText.text = hpTemplateText + playerHP;
+        playerHPText.spriteAsset = test;
+        playerHPText.text = hpTemplateText + playerHP /*+ $"<sprite index={spriteIndex}>"*/;
         playerDefenseText.text = defenseTemplateText + playerDefense;
         costText.text = cs.ToString();
         goldText.text = goldTemplateText + gold;

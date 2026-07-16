@@ -7,6 +7,11 @@ namespace Assets.Scripts
         Hp,
         Attack,
         Debuff,
+        AttackPatterns,
+        AttackPattern1,
+        AttackPatternRate1,
+        AttackPattern2,
+        AttackPatternRate2,
 
     }
 }

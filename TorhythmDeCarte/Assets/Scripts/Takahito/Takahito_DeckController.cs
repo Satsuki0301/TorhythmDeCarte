@@ -30,7 +30,7 @@ public class Takahito_DeckController : MonoBehaviour
 
     //スタートに必要な変数
     private int startHands = 4;
-    private const float cardSize = 2f;
+    private const float cardSize = 0.2f;
     private const int x = -5;
     private const int y = -4;
     //カードイラストのリスト

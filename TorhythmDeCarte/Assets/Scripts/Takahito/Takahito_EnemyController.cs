@@ -1,14 +1,15 @@
 using NUnit.Framework;
 using NUnit.Framework.Internal;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.TextCore.Text;
 using UnityEngine.UI;
-using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
+using Random = UnityEngine.Random;
 
 public class Takahito_EnemyController : MonoBehaviour
 {
@@ -42,7 +43,11 @@ public class Takahito_EnemyController : MonoBehaviour
     private int enemyMaxHp; //HPバーに必要な最大値
     private int enemyHp; //HP
     private int enemyAttack; //攻撃力
+    private int enemyDefense;
     [SerializeField] private string spriteName; //画像
+    private int attackPatterns = 0;
+    private List<String> attackPatternList = new List<string>();
+    private List<int> behaviorPatternrateList = new List<int>();
 
 
 
@@ -83,12 +88,32 @@ public class Takahito_EnemyController : MonoBehaviour
     public void StartSet(Takahito_BattleContollre battleContollre)
     {
         this.battleContollre = battleContollre;
+        Debug.Log(battleContollre);
     }
 
     //敵の攻撃
-    public void Attack()
+    public void BehaviorPattern()
     {
-        battleContollre.EnemyAttack(enemyAttack);
+        int s = Random.Range(1, 101);
+        for (int i = 0; i < attackPatterns; i++)
+        {
+            if (s < behaviorPatternrateList[i])
+            {
+                switch (attackPatternList[i])
+                {
+                    case "ATK":
+                        Attack();
+                        return;
+                    case "DEF":
+                        Defense();
+                        return;
+                    default:
+                        Debug.Log("エラー");
+                        return;
+                }
+            }
+        }
+        
     }
 
     //プレイヤーからの攻撃でHpを減少
@@ -99,7 +124,7 @@ public class Takahito_EnemyController : MonoBehaviour
         //HPが0以下のときは敵を削除
         if (enemyHp <= 0)
         {
-            battleContollre.EnemyDie();
+            battleContollre.EnemyDie(this);
             GoldDrop();
             Destroy(this.gameObject);
         }
@@ -115,9 +140,19 @@ public class Takahito_EnemyController : MonoBehaviour
         this.enemyMaxHp = enemyData.dataArray[s].Hp;
         this.enemyHp = enemyData.dataArray[s].Hp;
         this.enemyAttack = enemyData.dataArray[s].Attack;
+        this.enemyDefense = enemyData.dataArray[s].Debuff;
         this.spriteName = enemyData.dataArray[s].Image;
+        this.attackPatterns = enemyData.dataArray[s].Attackpatterns;
 
-
+        for (int i = 1; i <= attackPatterns; i++)
+        {
+            attackPatternList.Add((string)enemyData.dataArray[0].GetType().
+                GetProperty($"Attackpattern{i}").GetValue(enemyData.dataArray[s]));
+            behaviorPatternrateList.Add((int)enemyData.dataArray[0].GetType().
+                GetProperty($"Attackpatternrate{i}").GetValue(enemyData.dataArray[s]));
+        }
+        Debug.Log(behaviorPatternrateList[0]);
+        Debug.Log(behaviorPatternrateList[1]);
     }
 
     //敵のHPの更新
@@ -150,6 +185,16 @@ public class Takahito_EnemyController : MonoBehaviour
     {
         int i = Random.Range(1, 16);
         battleContollre.GoldGet(i);
+    }
+
+    private void Attack()
+    {
+        battleContollre.EnemyAttack(enemyAttack);
+    }
+
+    private void Defense()
+    {
+        Debug.Log("防ぐ");
     }
     /*自分用ここまで*/
 }

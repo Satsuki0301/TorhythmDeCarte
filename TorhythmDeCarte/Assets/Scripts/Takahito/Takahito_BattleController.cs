@@ -20,19 +20,23 @@ public class Takahito_BattleContollre : MonoBehaviour
     [SerializeField] private GameObject battleCamera;
     [SerializeField] private GameObject rhythmCamera;
 
-
     //ターン終了ボタン
     [SerializeField] private Button turnButton;
     [SerializeField] private Button deckLogButton;
     [SerializeField] private Button backButton;
 
+    //敵の生成に必要な変数
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
 
+    //rhythmゲームに渡す変数
     private List<int> maxPowerCards = new List<int>();
     private List<int> minPowerCards = new List<int>();
     private List<int> levelCards = new List<int>();
     [SerializeField]private int useCardCount = 0;
+
+    private List<GameObject> enemyObjList = new List<GameObject>();
+    private List<Takahito_EnemyController> enemyControllers = new List<Takahito_EnemyController>();
 
 
     //テスト用
@@ -64,12 +68,16 @@ public class Takahito_BattleContollre : MonoBehaviour
         //    //SceneManager.LoadScene("TitleScene");
         //}
         //テスト
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        //if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        //{
+        //    //deckController.TurnStartHand(1);
+        //    //handController.CallArrangeCards();
+        //}
+        if (Keyboard.current.wKey.wasPressedThisFrame)
         {
-            deckController.TurnStartHand(1);
-            //handController.CallArrangeCards();
+            Back();
         }
-        if(playerController.HpChack() <= 0)
+        if (playerController.HpChack() <= 0)
         {
             SceneManager.LoadScene("TitleScene");
         }
@@ -133,9 +141,11 @@ public class Takahito_BattleContollre : MonoBehaviour
         }
     }
 
-    public void EnemyDie()
+    public void EnemyDie(Takahito_EnemyController enemy)
     {
-        enemyController = null;
+        enemyObjList.Remove(enemy.gameObject);
+        //enemyController = null;
+        enemyControllers.Remove(enemy);
     }
 
     //ゴールドの獲得
@@ -145,6 +155,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     }
     /*EnemyControllerが呼び出す関数ここまで*/
 
+    //rhythmゲームが呼ぶ関数
     public List<int> RhythmMaxPower()
     {
         return maxPowerCards;
@@ -204,13 +215,16 @@ public class Takahito_BattleContollre : MonoBehaviour
         handController.TurnEnd();
         Debug.Log("相手の攻撃");
         //相手の攻撃テスト
-        if (enemyController == null)
+        if (enemyControllers.Count <= 0)
         {
             EnemyGenerate();
         }
         else
         {
-            enemyController.Attack();
+            for (int i = 0; i < enemyControllers.Count; i++)
+            {
+                enemyControllers[i].BehaviorPattern();
+            }
         }
         //コストリセット
         playerController.CostReset();
@@ -234,8 +248,10 @@ public class Takahito_BattleContollre : MonoBehaviour
     private void EnemyGenerate()
     {
         GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-        enemyController = enemy.GetComponent<Takahito_EnemyController>();
-        enemyController.StartSet(this);
+        enemyControllers.Add(enemy.GetComponent<Takahito_EnemyController>());
+        Debug.Log(enemyControllers[ enemyControllers.Count-1]);
+        enemyControllers[enemyControllers.Count - 1].StartSet(this);
+        enemyObjList.Add(enemy);
         Debug.Log("敵が死んだので生成");
     }
 
@@ -257,7 +273,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         {
             power += maxPowerCards[i];
         }
-        enemyController.HpDecrease(power);
+        enemyControllers[enemyControllers.Count-1].HpDecrease(power);
     }
     /*自分用ここまで*/
 

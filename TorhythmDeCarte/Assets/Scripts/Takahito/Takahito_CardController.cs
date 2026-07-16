@@ -33,27 +33,23 @@ public class Takahito_CardController : MonoBehaviour
 
     //カードイラストのリスト
     [SerializeField] private Sprite[] sprite = new Sprite[3];
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        //他スクリプトを宣言
-        //battleContolre = GameObject.Find("BattleSystem").GetComponent<Takahito_BattleContolre>();
-        //enemyController = battleContolre.test();
-        //playerController = battleContolre.test2();
-        //handController = GameObject.Find("Hand").GetComponent<Takahito_HandController>();
-        //playerController = GameObject.Find("Player").GetComponent<Takahito_PlayerController>();
-        //enemyController = GameObject.Find("Enemy").GetComponent<Takahito_EnemyController>();
-    }
+    [SerializeField] private Sprite[] costSprite = new Sprite[9];
+    [SerializeField] private Sprite[] damageMaxOneSprite = new Sprite[10];
+    [SerializeField] private Sprite[] damageMaxTenSprite = new Sprite[10];
+    [SerializeField] private Sprite[] damageMinOneSprite = new Sprite[10];
+    [SerializeField] private Sprite[] damageMinTenSprite = new Sprite[10];
+    [SerializeField] private Sprite[] substrateSprite = new Sprite[2];
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private SpriteRenderer costSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer damageMaxOneSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer damageMaxTenSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer damageMinOneSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer damageMinTenSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer substrateSR = new SpriteRenderer();
 
     private void Awake()
     {
-        int s = Random.Range(0, 32);
+        int s = Random.Range(0, 31);
         cost = cardData.dataArray[s].Cost;
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
@@ -92,6 +88,7 @@ public class Takahito_CardController : MonoBehaviour
                 isDragging = true;
                 Debug.Log(cost);
                 Debug.Log(maxPower);
+                Debug.Log(minPower);
 
             }
         }
@@ -193,20 +190,27 @@ public class Takahito_CardController : MonoBehaviour
 
     private void CardType(string type)
     {
-        SpriteRenderer image = this.GetComponent<SpriteRenderer>();
-        switch (type) {
+        switch (type)
+        {
             case "ATK":
-                image.sprite = sprite[0];
+                substrateSR.sprite = substrateSprite[0];
                 break;
 
             case "DEF":
-                image.sprite = sprite[1];
+                substrateSR.sprite = substrateSprite[1];
                 break;
 
             default:
-                image.sprite = sprite[2];
+                Debug.Log("エラー");
                 break;
         }
+        //Debug.Log(maxPower);
+
+        MaxOneSprite();
+        MaxTenSprite();
+        MinOneSprite();
+        MinTenSprite();
+        CostSprite();
     }
     private void ChangeCardImage()
     {
@@ -215,6 +219,80 @@ public class Takahito_CardController : MonoBehaviour
         image.sprite = sprite[1];
         Invoke("CardArrangeCards", 0.5f);
 
+    }
+
+    //マックスパワーの１の位のイラスト
+    private void MaxOneSprite()
+    {
+        int surplus = maxPower % 10;
+
+        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+
+        //switch (surplus)
+        //{
+        //    case 0:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 1:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 2:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 3:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 4:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 5:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 6:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 7:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 8:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    case 9:
+        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+        //        break;
+        //    default:
+        //        Debug.Log("エラー");
+        //        break;
+        //}
+    }
+
+    //マックスパワーの10の位のイラスト
+    private void MaxTenSprite()
+    {
+        int maxDivide = maxPower / 10;
+
+        damageMaxTenSR.sprite = damageMaxTenSprite[maxDivide];
+    }
+
+    //最小パワーの１の位のイラスト
+    private void MinOneSprite()
+    {
+        int minSurplus = minPower % 10;
+
+        damageMinOneSR.sprite = damageMinOneSprite[minSurplus];
+    }
+
+    //最小パワーの１０の位のイラスト
+    private void MinTenSprite()
+    {
+        int minDivide = minPower / 10;
+
+        damageMinTenSR.sprite = damageMinTenSprite[minDivide];
+    }
+
+    private void CostSprite()
+    {
+        costSR.sprite = costSprite[cost];
     }
 
     /*テスト用*/

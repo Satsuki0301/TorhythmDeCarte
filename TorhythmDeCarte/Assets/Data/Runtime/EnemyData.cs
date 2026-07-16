@@ -33,6 +33,26 @@ public class EnemyData
   public string Image { get {return image; } set { this.image = value;} }
   
   [SerializeField]
+  int attackpatterns;
+  public int Attackpatterns { get {return attackpatterns; } set { this.attackpatterns = value;} }
+  
+  [SerializeField]
+  string attackpattern1;
+  public string Attackpattern1 { get {return attackpattern1; } set { this.attackpattern1 = value;} }
+  
+  [SerializeField]
+  int attackpatternrate1;
+  public int Attackpatternrate1 { get {return attackpatternrate1; } set { this.attackpatternrate1 = value;} }
+  
+  [SerializeField]
+  string attackpattern2;
+  public string Attackpattern2 { get {return attackpattern2; } set { this.attackpattern2 = value;} }
+  
+  [SerializeField]
+  int attackpatternrate2;
+  public int Attackpatternrate2 { get {return attackpatternrate2; } set { this.attackpatternrate2 = value;} }
+  
+  [SerializeField]
   int test;
   public int Test { get {return test; } set { this.test = value;} }
   

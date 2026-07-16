@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
   textController: {fileID: 2059143279}
   deckController: {fileID: 1349330882}
-  battleContollre: {fileID: 0}
+  battleContollre: {fileID: 1245013445}
   parentObject: {fileID: 464773883}
 --- !u!1 &579440809
 GameObject:
@@ -3547,7 +3547,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -8994590848305498341, guid: 00f4766cdfb548f4887d264733fc314b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3577,11 +3577,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c75de777f91664e9046232e3a26de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_DeckController
-  enemyController: {fileID: 0}
+  enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   handController: {fileID: 464773884}
   playerController: {fileID: 968708917}
   battleController: {fileID: 1245013445}
-  cardObj: {fileID: 5681522210696552664, guid: a421c4c392dca3f40bb5f71a1e929d3b, type: 3}
+  cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
   hand: {fileID: 464773882}
   cardDate: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
   sprite:
@@ -5003,6 +5003,7 @@ MonoBehaviour:
   deckLogText: {fileID: 1799538699}
   useCardText: {fileID: 670417636}
   goldText: {fileID: 1996021094}
+  test: {fileID: 11400000, guid: 2e878adb140c58a4a8b9dd34ca78f907, type: 2}
 --- !u!1 &2135204129
 GameObject:
   m_ObjectHideFlags: 0
