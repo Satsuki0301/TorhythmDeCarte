@@ -30,11 +30,6 @@ public class Takahito_HandController : MonoBehaviour
     private float delay = 0.05f;
     /*変数ここまで*/
 
-    void Start()
-    {
-        
-    }
-
     /*呼び出し用(public)*/
     //手札のカードリストに追加
     public void AddCards(GameObject cardObj)

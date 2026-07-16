@@ -1,7 +1,22 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Takahito_PlayerController : MonoBehaviour
 {
+    private class RelicList
+    {
+        public string relicName { get; }
+        public Sprite sprite { get; }
+        public string relicEffect {  get; }
+
+        public RelicList(string relicName, Sprite sprite, string relicEffect)
+        {
+            this.relicName = relicName;
+            this.sprite = sprite;
+            this.relicEffect = relicEffect;
+        }
+    }
 
     //ほかのスクリプト呼び出し
     [SerializeField] private Takahito_TextController textController;
@@ -14,6 +29,10 @@ public class Takahito_PlayerController : MonoBehaviour
 
     private int costReset = 8; //コストリセット用
     private int playerDefenseReset = 0; //防御リセット用
+
+    [SerializeField] private Relic relicData;
+    [SerializeField] private Sprite[] relicSpriteList = new Sprite[0];
+    private List<RelicList> relicList = new List<RelicList>();
 
     private void Awake()
     {
@@ -47,6 +66,18 @@ public class Takahito_PlayerController : MonoBehaviour
             playerHp -= decreaseInt;
             return;
         }
+    }
+
+    public void GetRelic(int relicNum)
+    {
+        relicList.Add(new RelicList( relicData.dataArray[relicNum].Relicname, 
+            relicSpriteList[relicNum], 
+            relicData.dataArray[relicNum].Reliceffect));
+
+        //Debug.Log(relicList[0].sprite);
+
+        textController.GetRelic(relicList[relicList.Count-1].sprite,relicList.Count);
+        SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);
     }
     /*EnemyControllerが呼び出す関数ここまで*/
 
@@ -109,8 +140,21 @@ public class Takahito_PlayerController : MonoBehaviour
     /*BattleControllerが呼び出す関数
      * 呼び出し用ここまで*/
 
+    /*自分用(private)*/
     private void HpUpdeta()
     {
 
     }
+
+    private void HpUp()
+    {
+        playerHp += 10;
+        textController.PlayerHp(playerHp);
+    }
+
+    private void AttackUp()
+    {
+        Debug.Log("攻撃力があがった気がする");
+    }
+    /*自分用ここまで(private)*/
 }

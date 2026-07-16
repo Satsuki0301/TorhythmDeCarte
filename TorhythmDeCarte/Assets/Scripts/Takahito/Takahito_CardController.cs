@@ -10,10 +10,6 @@ public class Takahito_CardController : MonoBehaviour
 
     [SerializeField] private Card cardData;
 
-    private List<int> maxPowerCards = new List<int>();
-    private List<int> minPowerCards = new List<int>();
-    private List<int> levelCards = new List<int>(); 
-
     //カード位置の保存変数
     private Vector3 offset;
     private bool isDragging = false;
@@ -296,36 +292,9 @@ public class Takahito_CardController : MonoBehaviour
     }
 
     /*テスト用*/
-    private void CardArrangeCards()
-    {
-        battleController.CollArrangeCards();
-    }
-
-    private void Attack()
-    {
-        //Debug.Log(enemyController);
-
-        //int s = enemyController.test2();
-        //Debug.Log(s);
-        //enemyController.HpDecrease(power);
-
-        //このターン使ったカードの攻撃力とリズムレベルをリストにする
-        maxPowerCards.Add(this.maxPower);
-        minPowerCards.Add(this.minPower);
-        levelCards.Add(this.level);
-        Debug.Log(maxPowerCards.Count);
-    }
-
     private void DefenseUp()
     {
         battleController.DefenseUp(this.maxPower);
-    }
-
-    private void ListReset()
-    {
-        maxPowerCards.Clear();
-        minPowerCards.Clear();
-        levelCards.Clear();
     }
     /*テスト用ここまで*/
     /*自分用ここまで*/
