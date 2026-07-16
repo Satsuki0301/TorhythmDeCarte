@@ -23,6 +23,9 @@ public class ClickToDelete : MonoBehaviour
         //現在シーンがショップなら
         if (sceneName == "ShopScene")
         {
+            //デッキにカードを追加する処理
+            Debug.Log("カードを購入したような気がする");
+
             //このスクリプトがアタッチされたオブジェクトを削除
             Destroy(gameObject);
         }

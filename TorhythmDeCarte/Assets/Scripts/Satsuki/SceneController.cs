@@ -13,9 +13,14 @@ public class SceneController : MonoBehaviour
     /// <summary>
     /// シーンを遷移するボタン
     /// </summary>
-    /// <param name="sceneName">シーンの名前</param>
+    /// <param name="sceneName">シーンの名称</param>
     public void ChangeSceneButton(string sceneName)
     {
+        //タイトルボタンが押されたときは
+        //新規ゲームの開始になるため、RunManager内のデータを初期化する
+        //RunManager.Instance.InitializeRun();
+
+        //シーンの名称を利用してシーン遷移
         SceneManager.LoadScene(sceneName);
     }
 
