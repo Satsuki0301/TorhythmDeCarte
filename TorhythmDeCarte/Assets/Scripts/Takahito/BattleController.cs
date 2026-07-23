@@ -69,7 +69,6 @@ public class BattleContollre : MonoBehaviour
         //if (enemyController == null)
         //{
         //    //EnemyGenerate();
-        //    //SceneManager.LoadScene("TitleScene");
         //}
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
@@ -98,6 +97,11 @@ public class BattleContollre : MonoBehaviour
     public bool IsChangeCard()
     {
         return changeCardController.IsChangeCard();
+    }
+
+    public void BackChangeCard()
+    {
+        changeCardController.BackChangeCard();
     }
 
     //手札整理の呼び出し
@@ -223,10 +227,6 @@ public class BattleContollre : MonoBehaviour
     //デッキログのボタンが押されたとき
     //private void DeckLogList()
     //{
-    //    //メインカメラを消す
-    //    mainCamera.SetActive(false);
-    //    //サブカメラを表示
-    //    subCamera.SetActive(true);
     //}
 
     //戻るボタンが押されたとき
@@ -241,7 +241,8 @@ public class BattleContollre : MonoBehaviour
         //相手の攻撃テスト
         if (enemyControllers.Count <= 0)
         {
-            EnemyGenerate();
+            //EnemyGenerate();
+            GameEnd();
         }
         else
         {
@@ -269,6 +270,11 @@ public class BattleContollre : MonoBehaviour
     }
 
 
+    private void GameEnd()
+    {
+        SceneManager.LoadScene("MapScene");
+    }
+
     //敵の生成
     private void EnemyGenerate()
     {
@@ -291,12 +297,14 @@ public class BattleContollre : MonoBehaviour
     //プレイヤーの攻撃
     private void PlayerAttack(int useCardCount)
     {
-        int power = 0;
+        float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
-            power += maxPowerCards[i];
+            power = MathF.Round((maxPowerCards[i] - minPowerCards[i]) * (attckList[i]/100) + minPowerCards[i]);
+            Debug.Log(power);
+            enemyControllers[enemyControllers.Count - 1].HpDecrease((int)power);
         }
-        enemyControllers[enemyControllers.Count-1].HpDecrease(power);
+        
     }
     /*自分用ここまで*/
 
