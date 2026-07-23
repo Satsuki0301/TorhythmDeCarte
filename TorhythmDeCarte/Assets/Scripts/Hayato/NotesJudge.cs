@@ -91,10 +91,8 @@ public class NotesJudge : MonoBehaviour
         if (percentList.Count == NG.CardNum())
         {
             // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
-            
-
-            rhythmCamera.SetActive(false);
-            battleCamera.SetActive(true);
+            BC.GetList(percentList);
+            BC.BattleCameraActive();
             percentList.Clear();
         }
 
