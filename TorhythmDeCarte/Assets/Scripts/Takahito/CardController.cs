@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 public class CardController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
-    private Takahito_BattleContollre battleController;
+    private BattleContollre battleController;
 
     [SerializeField] private Card cardData;
 
@@ -60,7 +60,7 @@ public class CardController : MonoBehaviour
         CardType(Type);
     }
 
-    public void StartSet(Takahito_BattleContollre battleController)
+    public void StartSet(BattleContollre battleController)
     {
         this.battleController = battleController;
     }

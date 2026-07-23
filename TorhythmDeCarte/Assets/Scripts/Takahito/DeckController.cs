@@ -5,9 +5,9 @@ public class DeckController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
     [SerializeField] private EnemyController enemyController;
-    [SerializeField] private Takahito_HandController handController;
+    [SerializeField] private HandController handController;
     [SerializeField] private PlayerController playerController;
-    [SerializeField] private Takahito_BattleContollre battleController;
+    [SerializeField] private BattleContollre battleController;
 
     //カードコントローラーの宣言
     private CardController cardController;

@@ -6,12 +6,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR;
 
-public class Takahito_BattleContollre : MonoBehaviour
+public class BattleContollre : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
     [SerializeField] private DeckController deckController;
-    [SerializeField] private Takahito_HandController handController;
+    [SerializeField] private HandController handController;
     [SerializeField] private EnemyController enemyController;
     [SerializeField] private PlayerController playerController;
     [SerializeField] private ChangeCard changeCardController;

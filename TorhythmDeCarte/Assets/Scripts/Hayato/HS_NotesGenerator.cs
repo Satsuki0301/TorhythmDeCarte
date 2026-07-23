@@ -8,7 +8,7 @@ public class HSNotesGenerator : MonoBehaviour
     [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
-    [SerializeField] private Takahito_BattleContollre TBC;
+    [SerializeField] private BattleContollre TBC;
 
     private int num = 7;
 

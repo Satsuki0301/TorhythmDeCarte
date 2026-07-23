@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
 
-public class Takahito_HandController : MonoBehaviour
+public class HandController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
     [SerializeField] private TextController textController;
     [SerializeField] private DeckController deckController;
-    [SerializeField] private Takahito_BattleContollre battleContollre;
+    [SerializeField] private BattleContollre battleContollre;
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
