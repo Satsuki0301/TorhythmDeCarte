@@ -376,7 +376,6 @@ GameObject:
   - component: {fileID: 144033425}
   - component: {fileID: 144033424}
   - component: {fileID: 144033423}
-  - component: {fileID: 144033422}
   - component: {fileID: 144033421}
   m_Layer: 3
   m_Name: Player
@@ -397,8 +396,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8378f63f15a8796468c3f2faf2bcae33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  textController: {fileID: 0}
-  battleController: {fileID: 0}
+  textController: {fileID: 1012422658}
+  battleController: {fileID: 949847065}
   playerHp: 20
   playerDefense: 0
   cost: 8
@@ -409,18 +408,6 @@ MonoBehaviour:
   - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
   - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
---- !u!114 &144033422
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144033420}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37a739986b1275141a48b657ccdbbee4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_PlayerController
 --- !u!50 &144033423
 Rigidbody2D:
   serializedVersion: 5
@@ -676,6 +663,8 @@ MonoBehaviour:
   judge: {fileID: 0}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
+  battleCamera: {fileID: 1186892998}
+  rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882073}
   DB: {fileID: 247052488}
   PGBM: {fileID: 1036686777}
@@ -748,7 +737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
-  TBC: {fileID: 0}
+  BC: {fileID: 949847065}
 --- !u!4 &210882074
 Transform:
   m_ObjectHideFlags: 0
@@ -1512,7 +1501,6 @@ GameObject:
   - component: {fileID: 590686950}
   - component: {fileID: 590686949}
   - component: {fileID: 590686948}
-  - component: {fileID: 590686947}
   - component: {fileID: 590686946}
   m_Layer: 5
   m_Name: Deck
@@ -1536,22 +1524,10 @@ MonoBehaviour:
   enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   handController: {fileID: 2081920593}
   playerController: {fileID: 144033421}
-  battleController: {fileID: 0}
+  battleController: {fileID: 949847065}
   cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
   hand: {fileID: 2081920591}
   cardDate: {fileID: 11400000, guid: 528bf9610c5d6ee4ab41d290d0d1605f, type: 2}
---- !u!114 &590686947
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 590686945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88c75de777f91664e9046232e3a26de2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_DeckController
 --- !u!114 &590686948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2821,12 +2797,12 @@ MonoBehaviour:
   changeCardController: {fileID: 766732278}
   relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
   battleCamera: {fileID: 1186892998}
-  rhythmCamera: {fileID: 0}
-  turnButton: {fileID: 0}
-  deckLogButton: {fileID: 0}
-  backButton: {fileID: 0}
+  rhythmCamera: {fileID: 282953759}
+  turnButton: {fileID: 438447689}
+  deckLogButton: {fileID: 848029557}
+  backButton: {fileID: 1830410796}
   enemyObj: {fileID: 2542658486115843384, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
-  enemyArea: {fileID: 0}
+  enemyArea: {fileID: 517182164}
   useCardCount: 0
 --- !u!4 &949847066
 Transform:
@@ -2964,13 +2940,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05372cb1b3584814983607d356f73294, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextController
-  playerHPText: {fileID: 0}
-  playerDefenseText: {fileID: 0}
-  costText: {fileID: 0}
-  deckLogText: {fileID: 0}
-  useCardText: {fileID: 0}
-  goldText: {fileID: 0}
-  relicList: {fileID: 0}
+  playerHPText: {fileID: 927524741}
+  playerDefenseText: {fileID: 1480112941}
+  costText: {fileID: 1954679824}
+  deckLogText: {fileID: 1452106706}
+  useCardText: {fileID: 2055145210}
+  goldText: {fileID: 2052635493}
+  relicList: {fileID: 887570743}
   relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
   relicController: {fileID: 0}
 --- !u!114 &1012422659
@@ -5239,12 +5215,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2081920591}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e709a0a2661e23438e1884f53c69886, type: 3}
+  m_Script: {fileID: 11500000, guid: 34f7e872b31188c459f8bcfd24f6df8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
-  textController: {fileID: 0}
+  textController: {fileID: 1012422658}
   deckController: {fileID: 590686946}
-  battleContollre: {fileID: 0}
+  battleContollre: {fileID: 949847065}
   parentObject: {fileID: 2081920592}
 --- !u!1 &2096961339
 GameObject:
