@@ -77,6 +77,7 @@ public class CardController : MonoBehaviour
                 if (Type == cardTypeATK)
                 {
                     ChangeCardImage();
+                    battleController.BackChangeCard();
                     return;
                 }
             }

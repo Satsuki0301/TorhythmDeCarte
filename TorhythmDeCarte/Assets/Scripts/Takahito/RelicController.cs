@@ -11,6 +11,7 @@ public class RelicController : MonoBehaviour
     {
         this.Name = getName;
         this.Effect = getEffect;
+        Debug.Log(Effect);
 
         EffectSwitch(Effect);
 

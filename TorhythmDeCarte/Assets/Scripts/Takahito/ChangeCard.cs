@@ -37,4 +37,9 @@ public class ChangeCard : MonoBehaviour
     {
         return isChange;
     }
+
+    public void BackChangeCard()
+    {
+        isChange = false;
+    }
 }
