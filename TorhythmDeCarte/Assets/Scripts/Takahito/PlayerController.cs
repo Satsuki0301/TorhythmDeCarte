@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
 
     //ほかのスクリプト呼び出し
     [SerializeField] private TextController textController;
-    [SerializeField] private Takahito_BattleContollre battleController;
+    [SerializeField] private BattleContollre battleController;
 
     //プレイヤーステータス
     [SerializeField]private int playerHp = 20; //HP
@@ -77,12 +77,12 @@ public class PlayerController : MonoBehaviour
             relicSpriteList[relicNum],
             relicData.dataArray[relicNum].Reliceffect));
 
-        //textController.GetRelic(relicList[relicList.Count-1].sprite, 
-        //                        relicList[relicList.Count-1].relicName,
-        //                        relicList[relicList.Count-1].relicEffect,
+        //textController.GetRelic(relicList[relicList.Count - 1].sprite,
+        //                        relicList[relicList.Count - 1].relicName,
+        //                        relicList[relicList.Count - 1].relicEffect,
         //                        relicList.Count);
-        
-        
+
+
         //SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);
     }
     /*EnemyControllerが呼び出す関数ここまで*/

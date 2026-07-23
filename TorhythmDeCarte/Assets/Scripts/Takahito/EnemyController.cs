@@ -26,7 +26,7 @@ public class EnemyController : MonoBehaviour
     }
 
     //ほかのスクリプト呼び出し
-    private Takahito_BattleContollre battleContollre;
+    private BattleContollre battleContollre;
     //敵のHPバー
     [SerializeField] private Slider enemyHpUI;
     [SerializeField] private TextMeshProUGUI enemyHpText;
@@ -85,7 +85,7 @@ public class EnemyController : MonoBehaviour
 
     /*呼び出し用(public)*/
     //バトルコントローラーの宣言
-    public void StartSet(Takahito_BattleContollre battleContollre)
+    public void StartSet(BattleContollre battleContollre)
     {
         this.battleContollre = battleContollre;
         Debug.Log(battleContollre);

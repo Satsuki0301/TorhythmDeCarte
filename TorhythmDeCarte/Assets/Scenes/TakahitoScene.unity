@@ -1182,8 +1182,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb4258ea84f8c04e8c672adf32a492d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_ChangeCard
-  changeCardButton: {fileID: 579440811}
-  isChange: 0
 --- !u!114 &579440815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2802,19 +2800,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37a739986b1275141a48b657ccdbbee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_PlayerController
-  textController: {fileID: 2059143279}
-  playerHp: 20
-  playerDefense: 0
-  cost: 8
-  gold: 0
-  costReset: 8
-  playerDefenseReset: 0
-  relicData: {fileID: 11400000, guid: a2811212d18276c4bba34cab70c3a071, type: 2}
-  relicSpriteList:
-  - {fileID: -455235319690905860, guid: ee359e338a350fe4cae49ee7ce6ca6eb, type: 3}
-  - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
-  - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
-  - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
 --- !u!114 &968708918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3729,19 +3714,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c75de777f91664e9046232e3a26de2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_DeckController
-  enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
-  handController: {fileID: 464773884}
-  playerController: {fileID: 968708917}
-  battleController: {fileID: 1245013445}
-  cardController: {fileID: 0}
-  drawCard: {fileID: 0}
-  cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
-  hand: {fileID: 464773882}
-  cardDate: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
-  startHands: 4
-  deckList: []
-  deckLogList: []
-  invokeDelay: 0.05
 --- !u!114 &1349330883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5136,7 +5108,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2059143278}
-  - component: {fileID: 2059143279}
   - component: {fileID: 2059143280}
   m_Layer: 0
   m_Name: TextSystem
@@ -5160,39 +5131,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2059143279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2059143277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2f3195958a592b4487a3bec3759a8c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_StatusController
-  playerHPText: {fileID: 920780650}
-  playerDefenseText: {fileID: 369917883}
-  costText: {fileID: 937415867}
-  deckLogText: {fileID: 1799538699}
-  useCardText: {fileID: 670417636}
-  goldText: {fileID: 1996021094}
-  relicList: {fileID: 0}
-  relicImage: {fileID: 6617124963322906851, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
-  test: {fileID: 11400000, guid: 2e878adb140c58a4a8b9dd34ca78f907, type: 2}
-  playerHP: 0
-  playerDefense: 0
-  cost: 0
-  deckLogNumber: 0
-  gold: 0
-  hpTemplateText: 'HP:'
-  defenseTemplateText: "\u9632\u5FA1\u529B:"
-  goldTemplateText: "\u6240\u6301\u91D1:"
-  useCardtime: 2
-  cardMessage: 
-  useCardMessage: "\u30AB\u30FC\u30C9\u3092\u4F7F\u7528\u3057\u305F"
-  spriteIndex: 1
 --- !u!114 &2059143280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5213,6 +5151,7 @@ MonoBehaviour:
   goldText: {fileID: 1996021094}
   relicList: {fileID: 1348979299}
   relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
+  relicController: {fileID: 0}
 --- !u!1 &2135204129
 GameObject:
   m_ObjectHideFlags: 0
