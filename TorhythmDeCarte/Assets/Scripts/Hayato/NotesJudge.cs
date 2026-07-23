@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SocialPlatforms.Impl;
 
-public class HSJudge : MonoBehaviour
+public class NotesJudge : MonoBehaviour
 //public class HSJudge : HSNotesGenerator
 {
 
@@ -20,7 +20,7 @@ public class HSJudge : MonoBehaviour
     [SerializeField] protected notes notesData;
 
     [SerializeField] private HSNotesGenerator NG;
-    [SerializeField] private HSBar DB;
+    [SerializeField] private BarSetting DB;
 
     [SerializeField] TextMeshProUGUI PGBM;
     [SerializeField] TextMeshProUGUI COMBO;

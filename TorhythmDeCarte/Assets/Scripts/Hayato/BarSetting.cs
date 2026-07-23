@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class HSBar : MonoBehaviour
+public class BarSetting : MonoBehaviour
 {
     Rigidbody2D rigid2D;
 
-    [SerializeField] private HSJudge JU;
+    [SerializeField] private NotesJudge JU;
 
     [SerializeField] protected GameObject notes;
     private int deleteCnt = 0;

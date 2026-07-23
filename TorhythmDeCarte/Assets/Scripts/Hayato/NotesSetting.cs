@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HSNotesScripts : MonoBehaviour
+public class NotesSetting : MonoBehaviour
 {
     // ƒm[ƒc‚ÌˆÚ“®‘¬“x
     public float notesSpeed = 5.0f;
