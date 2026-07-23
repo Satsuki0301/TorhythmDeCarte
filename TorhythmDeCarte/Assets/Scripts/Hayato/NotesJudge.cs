@@ -28,7 +28,7 @@ public class NotesJudge : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI PGBM;
     [SerializeField] TextMeshProUGUI COMBO;
-    int i = 1;
+    int i = 0;
 
     private float percent = 0;
     private int score = 0;      // ノーツを叩けた精度 を初期化
@@ -38,7 +38,6 @@ public class NotesJudge : MonoBehaviour
     int click = 0;
 
     private List<int> percentList = new List<int>();
-    private int perentListYouso = 0;
 
 
     void Start()
@@ -55,13 +54,14 @@ public class NotesJudge : MonoBehaviour
 
         score = 0;
 
-        maxSpawn = notesData.dataArray[NG.Num()].Truenumber;
+        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
     }
 
     void Update()
     {
 
         notes = GameObject.Find("notes(Clone)");
+        
 
         // スペースキー / マウス左クリック / マウス右クリックを押すと
         if (Keyboard.current.spaceKey.wasPressedThisFrame || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
@@ -86,6 +86,8 @@ public class NotesJudge : MonoBehaviour
             score = 0;
             ritsu = "0";
 
+            i++;
+            maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
         }
 
         if (percentList.Count == NG.CardNum())

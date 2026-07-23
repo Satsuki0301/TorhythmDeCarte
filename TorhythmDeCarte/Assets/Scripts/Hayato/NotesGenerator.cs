@@ -1,4 +1,5 @@
 using Assets.Scripts;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor.Tilemaps;
 using UnityEngine;
@@ -10,7 +11,8 @@ public class HSNotesGenerator : MonoBehaviour
 
     [SerializeField] private BattleContollre BC;
 
-    private int num = 7;
+    //private int num = 0;
+    private int random = 0;
 
     private float span = 0.125f;    // 生成速度
     private float delta = 0;        // 時間カウントの初期化
@@ -20,32 +22,33 @@ public class HSNotesGenerator : MonoBehaviour
 
     private int loop;       // 何回処理を行うか
     private int cardNum;    // カードを何枚使ったかを入れるやつ
+    private List<int> levelList = new List<int>();
 
     private bool rhythm;
     private int rCount = 16;
 
+
     void Start()
     {
-        loop = 1;
+        loop = 0;
         // カードを何枚使ったか
 
-        cardNum = 0;
         measure = 16;
 
-        int random = Random.Range(1, notesData.dataArray[num].Levelnum);
-        //Debug.Log(random);
+        cardNum = BC.RhythmUseCard();
+        CardRandom();
+
     }
 
     void Update()
     {
-
-        cardNum = BC.RhythmUseCard();
-
+        
         // cardNum に応じて処理の回数を変更
-        if (loop <= cardNum)
+        if (loop < cardNum)
         {
             if (spawnCount >= measure)
             {
+                
                 loop++;
                 spawnCount = 0;
 
@@ -68,7 +71,7 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[num]);
+                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[levelList[loop]]);
 
                 rCount--;
 
@@ -85,9 +88,18 @@ public class HSNotesGenerator : MonoBehaviour
 
     } // update
 
-    public int Num()
+    void CardRandom()
     {
-        return num;
+        for (int i = 0; i < BC.RhythmUseCard(); i++)
+        {
+            random = Random.Range(0, 23);
+            levelList.Add(random);
+        }
+    }
+
+    public List<int> Num()
+    {
+        return levelList;
     }
 
     public int LoopNum()
