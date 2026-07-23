@@ -162,6 +162,7 @@ MonoBehaviour:
   nodePosition: {x: 0, y: 0}
   nodeImage: {fileID: 7762938719677097786}
   titleSprite: {fileID: 7089529859388883310, guid: e7d0d3fd8c3e509478210b68a356f1fd, type: 3}
-  HayatoSSprite: {fileID: -8081837051040696390, guid: 948a49f119c0af94687a2e6faba432b9, type: 3}
+  battleSprite: {fileID: -8081837051040696390, guid: 948a49f119c0af94687a2e6faba432b9, type: 3}
   shopSprite: {fileID: -1573905264946735491, guid: 355b748b253e476439d4d62ae35766fa, type: 3}
+  eliteSprite: {fileID: -5903934811775826946, guid: 3da3eb7fc90e82445915edfb4f740900, type: 3}
   clearSprite: {fileID: -2893083903727072938, guid: 5f1849e4c18d56041bf87034e53d4fbc, type: 3}

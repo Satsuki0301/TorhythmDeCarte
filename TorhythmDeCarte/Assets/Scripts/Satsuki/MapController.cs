@@ -11,7 +11,7 @@ public class MapController : MonoBehaviour
     [SerializeField] private Node nodePrefab;
 
     //親オブジェクトの登録
-    [SerializeField] private Transform mapParent;
+    [SerializeField] private Transform nodeParent;
 
     //プレイヤーのアイコン画像
     [SerializeField] private RectTransform playerIcon;
@@ -19,12 +19,19 @@ public class MapController : MonoBehaviour
     //プレイヤーの現在位置
     private int currentNodeId;
 
+    //ノードをつなぐ線のプレハブ
+    [SerializeField] private GameObject linePrefab;
+
+    //線のプレハブをまとめる親オブジェクト
+    [SerializeField] private RectTransform lineParent;
+
     //ノードの分類
     public enum NodeType
     {
         Title,
         Battle,
         Shop,
+        Elite,
         Clear
     }
 
@@ -34,7 +41,7 @@ public class MapController : MonoBehaviour
         public int id;
         public NodeType nodeType;
         public Vector2 nodePosition;
-        public int nextNodeId;
+        public List<int> nextNodeIds = new();
     }
 
     //マップは一旦固定で行うため、3つ分のデータを作成
@@ -44,32 +51,48 @@ public class MapController : MonoBehaviour
         {
             id = 0,
             nodeType = NodeType.Title,
-            nodePosition = new Vector2(0,-160),
-            nextNodeId = 1
+            nodePosition = new Vector2(0,-150),
+            nextNodeIds = new List<int> {1}
         },
 
         new NodeData()
         {
             id = 1,
             nodeType = NodeType.Battle,
-            nodePosition = new Vector2(0,-80),
-            nextNodeId = 2
+            nodePosition = new Vector2(0,-50),
+            nextNodeIds = new List<int> {2, 3, 4}
         },
 
         new NodeData()
         {
             id = 2,
-            nodeType = NodeType.Shop,
-            nodePosition = new Vector2(0,0),
-            nextNodeId = 3
+            nodeType = NodeType.Battle,
+            nodePosition = new Vector2(-100, 50),
+            nextNodeIds = new List<int> {5}
         },
 
         new NodeData()
         {
             id = 3,
+            nodeType = NodeType.Shop,
+            nodePosition = new Vector2(0, 50),
+            nextNodeIds = new List<int> {5}
+        },
+
+        new NodeData()
+        {
+            id = 4,
+            nodeType = NodeType.Elite,
+            nodePosition = new Vector2(100, 50),
+            nextNodeIds = new List<int> {5}
+        },
+
+        new NodeData()
+        {
+            id = 5,
             nodeType = NodeType.Clear,
-            nodePosition = new Vector2(0,80),
-            nextNodeId = 0
+            nodePosition = new Vector2(0,150),
+            nextNodeIds = new List<int>()
         }
     };
 
@@ -79,22 +102,11 @@ public class MapController : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        //RunManagerから現在のノードと座標を取得する
-        currentNodeId = RunManager.Instance.CurrentNodeId;
-        playerIcon.anchoredPosition = RunManager.Instance.PlayerIconPosition;
+        //ノードの生成
+        CreateNodes();
 
-        //定義したマップのノードを生成する
-        foreach (NodeData data in mapData)
-        {
-            //ノードの生成
-            Node nodeObject = Instantiate(nodePrefab, mapParent);
-
-            //生成したノードの場所変更
-            nodeObject.GetComponent<RectTransform>().anchoredPosition = data.nodePosition;
-
-            //Initializeを発火させ、データの登録
-            nodeObject.Initialize(data, this);
-        }
+        //ノード間のつながりを表す線の生成
+        CreateAllLines();
 
         //RunManagerのMapDataに何もない(マップ未作成)なら
         if (RunManager.Instance.MapData.Count == 0)
@@ -119,9 +131,16 @@ public class MapController : MonoBehaviour
         //現在のノードのデータを取得
         NodeData currentNode = mapData[currentNodeId];
 
+        //sceneNameがEliteSceneならBattleSceneに変更する
+        //この処理は後で変更する
+        if (sceneName == "EliteScene")
+        {
+            sceneName = "BattleScene";
+        }
+
         //現在のノードのデータから、次のノードのIDを取得
         //Nodeスクリプトが持つIDと等しいなら移動可能
-        if (currentNode.nextNodeId == node.id)
+        if (currentNode.nextNodeIds.Contains(node.id))
         {
             //playerIconの場所を次のノードの上に変更する
             playerIcon.anchoredPosition = node.nodePosition;
@@ -141,6 +160,65 @@ public class MapController : MonoBehaviour
         else
         {
             Debug.Log("移動できなかったよ");
+        }
+    }
+
+    private void CreateNodes()
+    {
+        //RunManagerから現在のノードと座標を取得する
+        currentNodeId = RunManager.Instance.CurrentNodeId;
+        playerIcon.anchoredPosition = RunManager.Instance.PlayerIconPosition;
+
+        //定義したマップのノードを生成する
+        foreach (NodeData data in mapData)
+        {
+            //ノードの生成
+            Node nodeObject = Instantiate(nodePrefab, nodeParent);
+
+            //生成したノードの場所変更
+            nodeObject.GetComponent<RectTransform>().anchoredPosition = data.nodePosition;
+
+            //Initializeを発火させ、データの登録
+            nodeObject.Initialize(data, this);
+        }
+    }
+
+    private void CreateLine(Vector2 start, Vector2 end)
+    {
+        //線の生成
+        GameObject line = Instantiate(linePrefab, lineParent);
+
+        //線から形のコンポーネントを取得
+        RectTransform lineRect = line.GetComponent<RectTransform>();
+
+        //線の終端から始端までの座標差を計算
+        Vector2 direction = end - start;
+
+        //ベクトルの長さや距離計算
+        float distance = direction.magnitude;
+
+        //複雑な座標計算を経て線の長さや角度などを指定する
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+        lineRect.anchoredPosition = start;
+
+        lineRect.sizeDelta = new Vector2(lineRect.sizeDelta.x,　distance );
+              
+        lineRect.localRotation =　Quaternion.Euler(0, 0, angle - 90f);
+    }
+
+    private void CreateAllLines()
+    {
+        //ノードのつながりの個数分foreachを回す
+        foreach (NodeData nodeData in mapData)
+        {
+            foreach (int nextNodeId in nodeData.nextNodeIds)
+            {
+                NodeData nextNodeData = mapData[nextNodeId];
+
+                //始端と終端を指定して作成
+                CreateLine(nodeData.nodePosition, nextNodeData.nodePosition);
+            }
         }
     }
 }

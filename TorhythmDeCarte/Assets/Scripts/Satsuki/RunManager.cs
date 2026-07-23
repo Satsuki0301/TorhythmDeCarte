@@ -12,7 +12,7 @@ public class RunManager : MonoBehaviour
 
     public List<MapController.NodeData> MapData = new();
 
-    public Vector2 PlayerIconPosition = new Vector2(0, -160);
+    public Vector2 PlayerIconPosition = new Vector2(0, -150);
 
     /// <summary>
     /// ゲーム起動時に発火
@@ -33,11 +33,12 @@ public class RunManager : MonoBehaviour
     /// <summary>
     /// 新しくゲームを再開した時に発火する
     /// RunManagerに登録している変数等を初期化する
+    /// タイトルシーンを読み込んだ時に発火させたい(今後実装)
     /// </summary>
     public void InitializeRun()
     {
         CurrentNodeId = 0;
         MapData.Clear();
-        PlayerIconPosition = new Vector2(0, -160);
+        PlayerIconPosition = new Vector2(0, -150);
     }
 }

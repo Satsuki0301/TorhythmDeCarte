@@ -2262,6 +2262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
   CurrentNodeId: 0
+  PlayerIconPosition: {x: 0, y: -150}
 --- !u!222 &2739874559908005878
 CanvasRenderer:
   m_ObjectHideFlags: 0
