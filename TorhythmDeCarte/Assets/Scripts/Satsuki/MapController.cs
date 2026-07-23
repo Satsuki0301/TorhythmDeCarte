@@ -23,7 +23,7 @@ public class MapController : MonoBehaviour
     public enum NodeType
     {
         Title,
-        HayatoS,
+        Battle,
         Shop,
         Clear
     }
@@ -51,7 +51,7 @@ public class MapController : MonoBehaviour
         new NodeData()
         {
             id = 1,
-            nodeType = NodeType.HayatoS,
+            nodeType = NodeType.Battle,
             nodePosition = new Vector2(0,-80),
             nextNodeId = 2
         },

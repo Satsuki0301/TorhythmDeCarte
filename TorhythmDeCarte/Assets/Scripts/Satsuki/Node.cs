@@ -19,7 +19,7 @@ public class Node : MonoBehaviour
 
     //ノードが持つ画像
     [SerializeField] private Sprite titleSprite;
-    [SerializeField] private Sprite HayatoSSprite;
+    [SerializeField] private Sprite battleSprite;
     [SerializeField] private Sprite shopSprite;
     [SerializeField] private Sprite clearSprite;
 
@@ -72,8 +72,8 @@ public class Node : MonoBehaviour
                 break;
 
             //戦闘
-            case MapController.NodeType.HayatoS:
-                nodeImage.sprite = HayatoSSprite;
+            case MapController.NodeType.Battle:
+                nodeImage.sprite = battleSprite;
                 break;
 
             //ショップ
