@@ -667,6 +667,7 @@ MonoBehaviour:
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882073}
   DB: {fileID: 247052488}
+  BC: {fileID: 949847065}
   PGBM: {fileID: 1036686777}
   COMBO: {fileID: 131257549}
 --- !u!58 &158852155
@@ -2948,7 +2949,7 @@ MonoBehaviour:
   goldText: {fileID: 2052635493}
   relicList: {fileID: 887570743}
   relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
-  relicController: {fileID: 0}
+  relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
 --- !u!114 &1012422659
 MonoBehaviour:
   m_ObjectHideFlags: 0
