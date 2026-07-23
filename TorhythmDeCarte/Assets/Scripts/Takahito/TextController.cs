@@ -1,11 +1,27 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 using UnityEngine.XR;
 
-public class Takahito_TextController : MonoBehaviour
+public class TextController : MonoBehaviour
 {
+    public class RelicList
+    {
+        public int relicId { get; }
+        public string relicName { get; }
+        public Sprite sprite { get; }
+        public string relicEffect { get; }
+
+        public RelicList(int relicId, string relicName, Sprite sprite, string relicEffect)
+        {
+            this.relicName = relicName;
+            this.sprite = sprite;
+            this.relicEffect = relicEffect;
+        }
+    }
+
     //テキストのオブジェクト
     [SerializeField] private TextMeshProUGUI playerHPText;
     [SerializeField] private TextMeshProUGUI playerDefenseText;
@@ -15,7 +31,9 @@ public class Takahito_TextController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Canvas relicList;
     [SerializeField] private Image relicImage;
-    [SerializeField] private TMP_SpriteAsset test;
+    //[SerializeField] private TMP_SpriteAsset test;
+
+    [SerializeField] private RelicController relicController;
 
     //テキストに表示する変数
     private int playerHP = 0;　//プレイヤーのHP
@@ -44,7 +62,7 @@ public class Takahito_TextController : MonoBehaviour
         this.cost = cs;
         this.playerDefense = df;
         this.gold = gl;
-        playerHPText.spriteAsset = test;
+        //playerHPText.spriteAsset = test;
         playerHPText.text = hpTemplateText + playerHP /*+ $"<sprite index={spriteIndex}>"*/;
         playerDefenseText.text = defenseTemplateText + playerDefense;
         costText.text = cs.ToString();
@@ -79,10 +97,11 @@ public class Takahito_TextController : MonoBehaviour
         goldText.text = goldTemplateText + gold;
     }
 
-    public void GetRelic(Sprite relicImage, int relicNum)
+    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount)
     {
-        Image relic = Instantiate(this.relicImage, new Vector3(110*relicNum, 860, 0), Quaternion.identity, relicList.transform);
+        Image relic = Instantiate(this.relicImage, new Vector3(110*relicCount, 860, 0), Quaternion.identity, relicList.transform);
         this.relicImage.sprite = relicImage;
+        relicController.SetRelic(relicName, relicEffect);
     }
 
     //使ったカード(捨てた)の枚数の更新

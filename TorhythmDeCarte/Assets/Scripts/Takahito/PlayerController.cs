@@ -2,15 +2,16 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Takahito_PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
     private class RelicList
     {
+        public int relicId {  get; } 
         public string relicName { get; }
         public Sprite sprite { get; }
         public string relicEffect {  get; }
 
-        public RelicList(string relicName, Sprite sprite, string relicEffect)
+        public RelicList(int relicId, string relicName, Sprite sprite, string relicEffect)
         {
             this.relicName = relicName;
             this.sprite = sprite;
@@ -19,7 +20,8 @@ public class Takahito_PlayerController : MonoBehaviour
     }
 
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_TextController textController;
+    [SerializeField] private TextController textController;
+    [SerializeField] private Takahito_BattleContollre battleController;
 
     //プレイヤーステータス
     [SerializeField]private int playerHp = 20; //HP
@@ -70,14 +72,18 @@ public class Takahito_PlayerController : MonoBehaviour
 
     public void GetRelic(int relicNum)
     {
-        relicList.Add(new RelicList( relicData.dataArray[relicNum].Relicname, 
-            relicSpriteList[relicNum], 
+        relicList.Add(new RelicList(relicData.dataArray[relicNum].Relicid,
+            relicData.dataArray[relicNum].Relicname,
+            relicSpriteList[relicNum],
             relicData.dataArray[relicNum].Reliceffect));
 
-        //Debug.Log(relicList[0].sprite);
-
-        textController.GetRelic(relicList[relicList.Count-1].sprite,relicList.Count);
-        SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);
+        //textController.GetRelic(relicList[relicList.Count-1].sprite, 
+        //                        relicList[relicList.Count-1].relicName,
+        //                        relicList[relicList.Count-1].relicEffect,
+        //                        relicList.Count);
+        
+        
+        //SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);
     }
     /*EnemyControllerが呼び出す関数ここまで*/
 

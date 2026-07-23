@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
-public class Takahito_EnemyController : MonoBehaviour
+public class EnemyController : MonoBehaviour
 {
     private class EnemySpriteList
     {

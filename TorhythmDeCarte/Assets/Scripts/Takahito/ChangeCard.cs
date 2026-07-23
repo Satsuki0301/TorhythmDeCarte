@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Takahito_ChangeCard : MonoBehaviour
+public class ChangeCard : MonoBehaviour
 {
 
     [SerializeField] private Button changeCardButton;
@@ -12,14 +12,14 @@ public class Takahito_ChangeCard : MonoBehaviour
     void Start()
     {
         
-        changeCardButton.onClick.AddListener(ChangeCard);
+        changeCardButton.onClick.AddListener(OnChangeCard);
     }
 
     // Update is called once per frame
     void Update()
     {
     }
-    private void ChangeCard()
+    private void OnChangeCard()
     {
         if (isChange)
         {

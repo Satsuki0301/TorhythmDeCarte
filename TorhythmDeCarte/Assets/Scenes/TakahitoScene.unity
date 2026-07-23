@@ -1043,8 +1043,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e709a0a2661e23438e1884f53c69886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
-  textController: {fileID: 2059143279}
-  deckController: {fileID: 1349330882}
+  textController: {fileID: 2059143280}
+  deckController: {fileID: 1349330883}
   battleContollre: {fileID: 1245013445}
   parentObject: {fileID: 464773883}
 --- !u!1 &579440809
@@ -1060,6 +1060,7 @@ GameObject:
   - component: {fileID: 579440812}
   - component: {fileID: 579440811}
   - component: {fileID: 579440814}
+  - component: {fileID: 579440815}
   m_Layer: 5
   m_Name: Change
   m_TagString: Untagged
@@ -1181,6 +1182,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb4258ea84f8c04e8c672adf32a492d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_ChangeCard
+  changeCardButton: {fileID: 579440811}
+  isChange: 0
+--- !u!114 &579440815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579440809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5e11693dcafe4d4e9dda7973b1f344d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeCard
   changeCardButton: {fileID: 579440811}
 --- !u!1 &584450783
 GameObject:
@@ -2620,6 +2635,7 @@ GameObject:
   - component: {fileID: 968708913}
   - component: {fileID: 968708916}
   - component: {fileID: 968708917}
+  - component: {fileID: 968708918}
   m_Layer: 3
   m_Name: Player
   m_TagString: player
@@ -2787,6 +2803,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_PlayerController
   textController: {fileID: 2059143279}
+  playerHp: 20
+  playerDefense: 0
+  cost: 8
+  gold: 0
+  costReset: 8
+  playerDefenseReset: 0
+  relicData: {fileID: 11400000, guid: a2811212d18276c4bba34cab70c3a071, type: 2}
+  relicSpriteList:
+  - {fileID: -455235319690905860, guid: ee359e338a350fe4cae49ee7ce6ca6eb, type: 3}
+  - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
+  - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
+  - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
+--- !u!114 &968708918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 968708912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8378f63f15a8796468c3f2faf2bcae33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  textController: {fileID: 2059143280}
+  battleController: {fileID: 1245013445}
   playerHp: 20
   playerDefense: 0
   cost: 8
@@ -3118,7 +3160,7 @@ RectTransform:
   - {fileID: 584450787}
   - {fileID: 1669215319}
   - {fileID: 373544987}
-  - {fileID: 2132984680}
+  - {fileID: 1348979296}
   m_Father: {fileID: 1271453512}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3155,11 +3197,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3be80adbd48f71043849cd8ebf235721, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_BattleContolre
-  deckController: {fileID: 1349330882}
+  deckController: {fileID: 1349330883}
   handController: {fileID: 464773884}
   enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
-  playerController: {fileID: 968708917}
-  changeCardController: {fileID: 579440814}
+  playerController: {fileID: 968708918}
+  changeCardController: {fileID: 579440815}
+  relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
   battleCamera: {fileID: 1271453509}
   rhythmCamera: {fileID: 806005311}
   turnButton: {fileID: 1747445602}
@@ -3496,6 +3539,107 @@ Transform:
   - {fileID: 1870446346}
   m_Father: {fileID: 806005315}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1348979295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1348979296}
+  - component: {fileID: 1348979299}
+  - component: {fileID: 1348979298}
+  - component: {fileID: 1348979297}
+  m_Layer: 5
+  m_Name: RelicList
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1348979296
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348979295}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1198659387}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 750, y: -200}
+  m_SizeDelta: {x: 1500, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1348979297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348979295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1348979298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348979295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1348979299
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348979295}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1349330878
 GameObject:
   m_ObjectHideFlags: 0
@@ -3508,6 +3652,7 @@ GameObject:
   - component: {fileID: 1349330881}
   - component: {fileID: 1349330880}
   - component: {fileID: 1349330882}
+  - component: {fileID: 1349330883}
   m_Layer: 5
   m_Name: Deck
   m_TagString: Untagged
@@ -3588,13 +3733,34 @@ MonoBehaviour:
   handController: {fileID: 464773884}
   playerController: {fileID: 968708917}
   battleController: {fileID: 1245013445}
+  cardController: {fileID: 0}
+  drawCard: {fileID: 0}
   cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
   hand: {fileID: 464773882}
   cardDate: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
-  sprite:
-  - {fileID: -713756882371186696, guid: 95ca5a75510723e47853791912ff6799, type: 3}
-  - {fileID: -36579255093337537, guid: 85365ea777c88f4439a6c337c1636e7f, type: 3}
-  - {fileID: 82102310279370119, guid: b4cb2efff52301443aea726454824ee9, type: 3}
+  startHands: 4
+  deckList: []
+  deckLogList: []
+  invokeDelay: 0.05
+--- !u!114 &1349330883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349330878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 689663b1130b0b34b82014fbabd3d021, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeckController
+  enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+  handController: {fileID: 464773884}
+  playerController: {fileID: 968708918}
+  battleController: {fileID: 1245013445}
+  cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
+  hand: {fileID: 464773882}
+  cardDate: {fileID: 11400000, guid: 528bf9610c5d6ee4ab41d290d0d1605f, type: 2}
 --- !u!1 &1364098317
 GameObject:
   m_ObjectHideFlags: 0
@@ -4016,10 +4182,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 560c2257711abbd47b7aa8e1793c0911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
+  judge: {fileID: 0}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
-  TBC: {fileID: 1245013445}
-  judge: {fileID: 0}
+  NG: {fileID: 0}
+  DB: {fileID: 0}
   PGBM: {fileID: 1273529612}
   COMBO: {fileID: 1738151830}
 --- !u!212 &1614001981
@@ -4970,6 +5137,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2059143278}
   - component: {fileID: 2059143279}
+  - component: {fileID: 2059143280}
   m_Layer: 0
   m_Name: TextSystem
   m_TagString: Untagged
@@ -5010,110 +5178,41 @@ MonoBehaviour:
   deckLogText: {fileID: 1799538699}
   useCardText: {fileID: 670417636}
   goldText: {fileID: 1996021094}
-  relicList: {fileID: 2132984683}
+  relicList: {fileID: 0}
   relicImage: {fileID: 6617124963322906851, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
   test: {fileID: 11400000, guid: 2e878adb140c58a4a8b9dd34ca78f907, type: 2}
---- !u!1 &2132984679
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2132984680}
-  - component: {fileID: 2132984683}
-  - component: {fileID: 2132984682}
-  - component: {fileID: 2132984681}
-  m_Layer: 5
-  m_Name: Relics
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2132984680
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132984679}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1198659387}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2132984681
+  playerHP: 0
+  playerDefense: 0
+  cost: 0
+  deckLogNumber: 0
+  gold: 0
+  hpTemplateText: 'HP:'
+  defenseTemplateText: "\u9632\u5FA1\u529B:"
+  goldTemplateText: "\u6240\u6301\u91D1:"
+  useCardtime: 2
+  cardMessage: 
+  useCardMessage: "\u30AB\u30FC\u30C9\u3092\u4F7F\u7528\u3057\u305F"
+  spriteIndex: 1
+--- !u!114 &2059143280
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132984679}
+  m_GameObject: {fileID: 2059143277}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: 05372cb1b3584814983607d356f73294, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
---- !u!114 &2132984682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132984679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
-  m_ReferencePixelsPerUnit: 100
-  m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
-  m_PhysicalUnit: 3
-  m_FallbackScreenDPI: 96
-  m_DefaultSpriteDPI: 96
-  m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
---- !u!223 &2132984683
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132984679}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 0
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
+  m_EditorClassIdentifier: Assembly-CSharp::TextController
+  playerHPText: {fileID: 920780650}
+  playerDefenseText: {fileID: 369917883}
+  costText: {fileID: 937415867}
+  deckLogText: {fileID: 1799538699}
+  useCardText: {fileID: 670417636}
+  goldText: {fileID: 1996021094}
+  relicList: {fileID: 1348979299}
+  relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
 --- !u!1 &2135204129
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,8 +8,8 @@ public class Takahito_HandController : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_TextController textController;
-    [SerializeField] private Takahito_DeckController deckController;
+    [SerializeField] private TextController textController;
+    [SerializeField] private DeckController deckController;
     [SerializeField] private Takahito_BattleContollre battleContollre;
 
     //カードがある位置の保管リスト

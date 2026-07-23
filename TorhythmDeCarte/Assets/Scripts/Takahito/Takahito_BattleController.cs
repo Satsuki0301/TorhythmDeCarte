@@ -10,11 +10,12 @@ public class Takahito_BattleContollre : MonoBehaviour
 {
 
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_DeckController deckController;
+    [SerializeField] private DeckController deckController;
     [SerializeField] private Takahito_HandController handController;
-    [SerializeField] private Takahito_EnemyController enemyController;
-    [SerializeField] private Takahito_PlayerController playerController;
-    [SerializeField] private Takahito_ChangeCard changeCardController;
+    [SerializeField] private EnemyController enemyController;
+    [SerializeField] private PlayerController playerController;
+    [SerializeField] private ChangeCard changeCardController;
+    [SerializeField] private RelicController relicController;
 
     //カメラ
     [SerializeField] private GameObject battleCamera;
@@ -36,7 +37,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     [SerializeField]private int useCardCount = 0;
 
     private List<GameObject> enemyObjList = new List<GameObject>();
-    private List<Takahito_EnemyController> enemyControllers = new List<Takahito_EnemyController>();
+    private List<EnemyController> enemyControllers = new List<EnemyController>();
 
 
     //テスト用
@@ -66,12 +67,6 @@ public class Takahito_BattleContollre : MonoBehaviour
         //{
         //    //EnemyGenerate();
         //    //SceneManager.LoadScene("TitleScene");
-        //}
-        //テスト
-        //if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        //{
-        //    //deckController.TurnStartHand(1);
-        //    //handController.CallArrangeCards();
         //}
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
@@ -141,7 +136,7 @@ public class Takahito_BattleContollre : MonoBehaviour
         }
     }
 
-    public void EnemyDie(Takahito_EnemyController enemy)
+    public void EnemyDie(EnemyController enemy)
     {
         enemyObjList.Remove(enemy.gameObject);
         //enemyController = null;
@@ -179,6 +174,12 @@ public class Takahito_BattleContollre : MonoBehaviour
     public int RhythmUseCard()
     {
         return useCardCount;
+    }
+
+    /*playerControllerが呼び出す関数*/
+    public void SetRelic(string relicName, string relicEffect)
+    {
+        
     }
 
     /*呼び出し用ここまで*/
@@ -253,7 +254,7 @@ public class Takahito_BattleContollre : MonoBehaviour
     private void EnemyGenerate()
     {
         GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-        enemyControllers.Add(enemy.GetComponent<Takahito_EnemyController>());
+        enemyControllers.Add(enemy.GetComponent<EnemyController>());
         enemyControllers[enemyControllers.Count - 1].StartSet(this);
         enemyObjList.Add(enemy);
         Debug.Log("敵が死んだので生成");

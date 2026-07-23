@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
-public class Takahito_CardController : MonoBehaviour
+public class CardController : MonoBehaviour
 {
     //ほかのスクリプト呼び出し
     private Takahito_BattleContollre battleController;
@@ -28,7 +28,6 @@ public class Takahito_CardController : MonoBehaviour
     
 
     //カードイラストのリスト
-    [SerializeField] private Sprite[] sprite = new Sprite[3];
     [SerializeField] private Sprite[] costSprite = new Sprite[9];
     [SerializeField] private Sprite[] damageMaxOneSprite = new Sprite[10];
     [SerializeField] private Sprite[] damageMaxTenSprite = new Sprite[10];
@@ -36,12 +35,19 @@ public class Takahito_CardController : MonoBehaviour
     [SerializeField] private Sprite[] damageMinTenSprite = new Sprite[10];
     [SerializeField] private Sprite[] substrateSprite = new Sprite[2];
 
+    //各イラストのSpriteRenderer
     [SerializeField] private SpriteRenderer costSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMaxOneSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMaxTenSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMinOneSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMinTenSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer substrateSR = new SpriteRenderer();
+
+    //固定数値,固定TypeName
+    private const float invokeDelay = 0.5f;
+    private const string cardTypeATK = "ATK";
+    private const string cardTypeDEF = "DEF";
+    private const string scriptName = "CardArrangeCards";
 
     private void Awake()
     {
@@ -68,7 +74,7 @@ public class Takahito_CardController : MonoBehaviour
             //カードの種類がATKで、カードチェンジが可能な場合はカードを変更する
             if (battleController.IsChangeCard())
             {
-                if (Type == "ATK")
+                if (Type == cardTypeATK)
                 {
                     ChangeCardImage();
                     return;
@@ -109,21 +115,17 @@ public class Takahito_CardController : MonoBehaviour
         if (isEnter && CostCheck())
         {
             //プレイヤーにカードを使用
-            if(Ptag == tagName && Type == "DEF")
+            if(Ptag == tagName && Type == cardTypeDEF)
             {
                 Debug.Log("バフ");
                 AttackCardUse();
                 DefenseUp();
-                //handController.MyListPosition(this.gameObject);
                 CardDestroy();
             //敵にカードを使用
-            }else if(Etag == tagName && Type == "ATK")
+            }else if(Etag == tagName && Type == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                //test();
                 AttackCardUse();
-                //Attack();
-                //handController.MyListPosition(this.gameObject);
                 CardDestroy();
             }
             //エラー
@@ -165,21 +167,28 @@ public class Takahito_CardController : MonoBehaviour
     private void AttackCardUse()
     {
         //battleControllerのスクリプト呼び出し
+        //アタックカードの値を渡す
         battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
     }
 
     private void BuffCardUse()
     {
         //battleControllerのスクリプト呼び出し
+        //バフカードの値を渡す
         battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
+    }
+
+    private void CardArrangeCards()
+    {
+        battleController.CollArrangeCards();
     }
 
     //カード削除
     private void CardDestroy()
     {
-        if (Type == "DEF")
+        if (Type == cardTypeDEF)
         {
-            Type = "ATK";
+            Type = cardTypeATK;
         }
         Destroy(this.gameObject);
     }
@@ -188,11 +197,11 @@ public class Takahito_CardController : MonoBehaviour
     {
         switch (type)
         {
-            case "ATK":
+            case cardTypeATK:
                 substrateSR.sprite = substrateSprite[0];
                 break;
 
-            case "DEF":
+            case cardTypeDEF:
                 substrateSR.sprite = substrateSprite[1];
                 break;
 
@@ -200,8 +209,8 @@ public class Takahito_CardController : MonoBehaviour
                 Debug.Log("エラー");
                 break;
         }
-        //Debug.Log(maxPower);
 
+        //最大のアタックの数値と最小のアタックの数値、コストのイラストをスクリプトで管理
         MaxOneSprite();
         MaxTenSprite();
         MinOneSprite();
@@ -210,14 +219,25 @@ public class Takahito_CardController : MonoBehaviour
     }
     private void ChangeCardImage()
     {
-        this.Type = "DEF";
-        SpriteRenderer image = this.GetComponent<SpriteRenderer>();
-        image.sprite = sprite[1];
-        Invoke("CardArrangeCards", 0.5f);
+        if(this.Type == cardTypeATK)
+        {
+            this.Type = cardTypeDEF;
+            substrateSR.sprite = substrateSprite[1];
+            Invoke(scriptName, invokeDelay);
+            return;
+        }
+        else if(this.Type == cardTypeDEF)
+        {
+            this.Type = cardTypeATK;
+            substrateSR.sprite = substrateSprite[0];
+            Invoke(scriptName, invokeDelay);
+            return;
+        }
+        
 
     }
 
-    //マックスパワーの１の位のイラスト
+    //最大アタックの１の位のイラスト
     private void MaxOneSprite()
     {
         int surplus = maxPower % 10;
@@ -262,7 +282,7 @@ public class Takahito_CardController : MonoBehaviour
         //}
     }
 
-    //マックスパワーの10の位のイラスト
+    //最大アタックの10の位のイラスト
     private void MaxTenSprite()
     {
         int maxDivide = maxPower / 10;
@@ -270,7 +290,7 @@ public class Takahito_CardController : MonoBehaviour
         damageMaxTenSR.sprite = damageMaxTenSprite[maxDivide];
     }
 
-    //最小パワーの１の位のイラスト
+    //最小アタックの１の位のイラスト
     private void MinOneSprite()
     {
         int minSurplus = minPower % 10;
@@ -278,7 +298,7 @@ public class Takahito_CardController : MonoBehaviour
         damageMinOneSR.sprite = damageMinOneSprite[minSurplus];
     }
 
-    //最小パワーの１０の位のイラスト
+    //最小アタックの１０の位のイラスト
     private void MinTenSprite()
     {
         int minDivide = minPower / 10;
@@ -286,6 +306,7 @@ public class Takahito_CardController : MonoBehaviour
         damageMinTenSR.sprite = damageMinTenSprite[minDivide];
     }
 
+    //コストのイラスト
     private void CostSprite()
     {
         costSR.sprite = costSprite[cost];

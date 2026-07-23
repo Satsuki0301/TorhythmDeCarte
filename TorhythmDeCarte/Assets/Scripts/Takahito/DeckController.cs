@@ -1,22 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Takahito_DeckController : MonoBehaviour
+public class DeckController : MonoBehaviour
 {
-    /*
-     * 決めたい
-     * デッキの内容どこでもつ？
-     * デッキの動作と宣言分けたい
-    */
-
     //ほかのスクリプト呼び出し
-    [SerializeField] private Takahito_EnemyController enemyController;
+    [SerializeField] private EnemyController enemyController;
     [SerializeField] private Takahito_HandController handController;
-    [SerializeField] private Takahito_PlayerController playerController;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private Takahito_BattleContollre battleController;
 
     //カードコントローラーの宣言
-    private Takahito_CardController cardController;
+    private CardController cardController;
 
     //保存用変数
     private GameObject drawCard;
@@ -25,6 +19,7 @@ public class Takahito_DeckController : MonoBehaviour
     [SerializeField] private GameObject cardObj;
     [SerializeField] private GameObject hand;
 
+    //Excelデータ
     //[SerializeField] private ExcelExample excelExample;
     [SerializeField] private Card cardDate;
 
@@ -33,14 +28,15 @@ public class Takahito_DeckController : MonoBehaviour
     private const float cardSize = 0.2f;
     private const int x = -5;
     private const int y = -4;
-    //カードイラストのリスト
-    [SerializeField] private Sprite[] sprite = new Sprite[3];
 
     //デッキログのリスト
     private List<CardData> deckList = new List<CardData>();
     private List<GameObject> deckLogList = new List<GameObject>();
     //private GameObject CardObj;
     //private GameObject prameter;
+
+    //固定数値
+    private float invokeDelay = 0.05f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -57,7 +53,7 @@ public class Takahito_DeckController : MonoBehaviour
         }
         //手札整理
         Debug.Log("手札整理");
-        Invoke("ArrangeCards", 0.05f);
+        Invoke("ArrangeCards", invokeDelay);
     }
 
     // Update is called once per frame
@@ -80,9 +76,8 @@ public class Takahito_DeckController : MonoBehaviour
             AddCard(drawCard);
         }
 
-        //Debug.Log("手札整理");
         //手札整理
-        Invoke("ArrangeCards", 0.05f);
+        Invoke("ArrangeCards", invokeDelay);
     }
 
     //使ったカードのリスト追加
@@ -98,7 +93,7 @@ public class Takahito_DeckController : MonoBehaviour
     {
         GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);
         //カードコントローラーに他スクリプトを渡す
-        cardController = card.GetComponent<Takahito_CardController>();
+        cardController = card.GetComponent<CardController>();
         cardController.StartSet(battleController);
         return card;
     }
@@ -107,7 +102,6 @@ public class Takahito_DeckController : MonoBehaviour
     private void AddCard( GameObject cardObj)
     {
         handController.AddCards(cardObj);
-        //cardObj.transform.SetAsLastSibling();
     }
 
     //手札整理の関数
@@ -116,9 +110,4 @@ public class Takahito_DeckController : MonoBehaviour
         handController.CallArrangeCards();
     }
     /*自分用ここまで*/
-
-    //public void testStart(Takahito_EnemyController controller)
-    //{
-    //    enemyController = controller;
-    //}
 }
