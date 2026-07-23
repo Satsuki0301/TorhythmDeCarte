@@ -36,6 +36,9 @@ public class BattleContollre : MonoBehaviour
     private List<int> levelCards = new List<int>();
     [SerializeField]private int useCardCount = 0;
 
+    //rhythmゲームからもらう変数
+    private List<int> attckList = new List<int>();
+
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
 
@@ -176,6 +179,21 @@ public class BattleContollre : MonoBehaviour
         return useCardCount;
     }
 
+    public void GetList(List<int> getAttackList)
+    {
+        attckList = getAttackList;
+    }
+
+    public void BattleCameraActive()
+    {
+        //サブカメラを消す
+        rhythmCamera.SetActive(false);
+        //メインカメラを表示
+        battleCamera.SetActive(true);
+
+        Back();
+    }
+
     /*playerControllerが呼び出す関数*/
     public void SetRelic(string relicName, string relicEffect)
     {
@@ -210,10 +228,10 @@ public class BattleContollre : MonoBehaviour
     //戻るボタンが押されたとき
     private void Back()
     {
-        //メインカメラを表示
-        battleCamera.SetActive(true);
-        //サブカメラを消す
-        rhythmCamera.SetActive(false);
+        ////メインカメラを表示
+        //battleCamera.SetActive(true);
+        ////サブカメラを消す
+        //rhythmCamera.SetActive(false);
 
         PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
@@ -249,6 +267,7 @@ public class BattleContollre : MonoBehaviour
         //サブカメラを表示
         rhythmCamera.SetActive(true);
     }
+
 
     //敵の生成
     private void EnemyGenerate()

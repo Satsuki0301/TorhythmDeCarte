@@ -97,11 +97,11 @@ public class TextController : MonoBehaviour
         goldText.text = goldTemplateText + gold;
     }
 
-    public void GetRelic(Sprite relicImage/*, string relicName ,string relicEffect, int relicCount*/)
+    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount)
     {
-        //Image relic = Instantiate(this.relicImage, new Vector3(110*relicCount, 860, 0), Quaternion.identity, relicList.transform);
-        //this.relicImage.sprite = relicImage;
-        //relicController.SetRelic(relicName, relicEffect);
+        Image relic = Instantiate(this.relicImage, new Vector3(110*relicCount, 860, 0), Quaternion.identity, relicList.transform);
+        this.relicImage.sprite = relicImage;
+        relicController.SetRelic(relicName, relicEffect);
     }
 
     //使ったカード(捨てた)の枚数の更新

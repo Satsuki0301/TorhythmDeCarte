@@ -77,10 +77,11 @@ public class PlayerController : MonoBehaviour
             relicSpriteList[relicNum],
             relicData.dataArray[relicNum].Reliceffect));
 
-        //textController.GetRelic(relicList[relicList.Count - 1].sprite,
-        //                        relicList[relicList.Count - 1].relicName,
-        //                        relicList[relicList.Count - 1].relicEffect,
-        //                        relicList.Count);
+        textController.GetRelic(relicList[relicList.Count - 1].sprite
+                                ,relicList[relicList.Count - 1].relicName
+                                ,relicList[relicList.Count - 1].relicEffect
+                                ,relicList.Count
+                                );
 
 
         //SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);

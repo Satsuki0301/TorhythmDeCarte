@@ -1040,9 +1040,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 464773882}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e709a0a2661e23438e1884f53c69886, type: 3}
+  m_Script: {fileID: 11500000, guid: 34f7e872b31188c459f8bcfd24f6df8f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_HandController
+  m_EditorClassIdentifier: Assembly-CSharp::HandController
   textController: {fileID: 2059143280}
   deckController: {fileID: 1349330883}
   battleContollre: {fileID: 1245013445}
@@ -2632,7 +2632,6 @@ GameObject:
   - component: {fileID: 968708914}
   - component: {fileID: 968708913}
   - component: {fileID: 968708916}
-  - component: {fileID: 968708917}
   - component: {fileID: 968708918}
   m_Layer: 3
   m_Name: Player
@@ -2788,18 +2787,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &968708917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 968708912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37a739986b1275141a48b657ccdbbee4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_PlayerController
 --- !u!114 &968708918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3636,7 +3623,6 @@ GameObject:
   - component: {fileID: 1349330879}
   - component: {fileID: 1349330881}
   - component: {fileID: 1349330880}
-  - component: {fileID: 1349330882}
   - component: {fileID: 1349330883}
   m_Layer: 5
   m_Name: Deck
@@ -3702,18 +3688,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1349330878}
   m_CullTransparentMesh: 1
---- !u!114 &1349330882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1349330878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88c75de777f91664e9046232e3a26de2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Takahito_DeckController
 --- !u!114 &1349330883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5150,8 +5124,8 @@ MonoBehaviour:
   useCardText: {fileID: 670417636}
   goldText: {fileID: 1996021094}
   relicList: {fileID: 1348979299}
-  relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
-  relicController: {fileID: 0}
+  relicImage: {fileID: 6617124963322906851, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
+  relicController: {fileID: -3244797141136608950, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
 --- !u!1 &2135204129
 GameObject:
   m_ObjectHideFlags: 0
