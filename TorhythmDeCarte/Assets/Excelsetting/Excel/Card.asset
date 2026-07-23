@@ -221,7 +221,7 @@ MonoBehaviour:
   - cardid: A030
     cardtype: ATK
     rhythmlevel: 8
-    maxattack: 100
+    maxattack: 99
     minattack: 1
     cost: 1
     rarity: common

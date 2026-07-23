@@ -7,24 +7,32 @@ public class RelicController : MonoBehaviour
     private string Name;
     private string Effect;
 
-    private Button relicButton;
-    private void Awake()
-    {
-        relicButton = GetComponent<Button>();
-        //Debug.Log(relicButton);
-        relicButton.onClick.AddListener(HpUp);
-    }
-
     public void SetRelic(string getName, string getEffect)
     {
         this.Name = getName;
         this.Effect = getEffect;
 
+        EffectSwitch(Effect);
+
         //relicButton.onClick.RemoveAllListeners();
         
 
-        //relicButton.onClick.AddListener(() => { SendMessage(Effect, null, SendMessageOptions.DontRequireReceiver); });
+         //SendMessage(getEffect, null, SendMessageOptions.DontRequireReceiver);
         //Debug.Log(relicButton.onClick.GetType());
+    }
+
+    private void EffectSwitch(string effect)
+    {
+        switch (effect)
+        {
+            case "HpUp":
+                HpUp();
+                break;
+            case "AttackUp":
+                AttackUp();
+                break;
+
+        }
     }
 
     private void HpUp()
