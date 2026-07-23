@@ -14,8 +14,14 @@ public class Node : MonoBehaviour
     //スクリプト
     private MapController mapController;
 
-    //ノードの画像
-    private Image nodeImage;
+    //ノードのImageコンポーネント
+    [SerializeField] private Image nodeImage;
+
+    //ノードが持つ画像
+    [SerializeField] private Sprite titleSprite;
+    [SerializeField] private Sprite HayatoSSprite;
+    [SerializeField] private Sprite shopSprite;
+    [SerializeField] private Sprite clearSprite;
 
     /// <summary>
     /// 別で定義したデータを変数に格納する
@@ -37,7 +43,7 @@ public class Node : MonoBehaviour
         mapController = controller;
 
         //ノードの画像を変更する
-        //ChangeNodeImage();
+        ChangeNodeImage();
     }
 
     /// <summary>
@@ -57,9 +63,28 @@ public class Node : MonoBehaviour
     /// </summary>
     private void ChangeNodeImage()
     {
-        //switch (nodeType)
-        //{
-        //    case MapController.NodeType.Title:
-        //}
+        //ノードのタイプに応じて画像変更
+        switch (nodeType)
+        {
+            //スタート地点
+            case MapController.NodeType.Title:
+                nodeImage.sprite = titleSprite;
+                break;
+
+            //戦闘
+            case MapController.NodeType.HayatoS:
+                nodeImage.sprite = HayatoSSprite;
+                break;
+
+            //ショップ
+            case MapController.NodeType.Shop:
+                nodeImage.sprite = shopSprite;
+                break;
+
+            //クリア
+            case MapController.NodeType.Clear:
+                nodeImage.sprite = clearSprite;
+                break;
+        }
     }
 }

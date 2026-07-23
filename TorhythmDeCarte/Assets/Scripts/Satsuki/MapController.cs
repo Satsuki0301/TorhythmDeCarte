@@ -19,12 +19,6 @@ public class MapController : MonoBehaviour
     //プレイヤーの現在位置
     private int currentNodeId;
 
-    //ノードが持つ画像
-    [SerializeField] private Sprite titleSprite;
-    [SerializeField] private Sprite HayatoSSprite;
-    [SerializeField] private Sprite shopSprite;
-    [SerializeField] private Sprite clearSprite;
-
     //ノードの分類
     public enum NodeType
     {
