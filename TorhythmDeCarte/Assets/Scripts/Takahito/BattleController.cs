@@ -182,6 +182,10 @@ public class BattleContollre : MonoBehaviour
     public void GetList(List<int> getAttackList)
     {
         attckList = getAttackList;
+        for(int i = 0; i < attckList.Count; i++)
+        {
+            Debug.Log(attckList[i]);
+        }
     }
 
     public void BattleCameraActive()
@@ -209,7 +213,7 @@ public class BattleContollre : MonoBehaviour
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
         //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
-        test();
+        RhythmCameraActive();
         
         
         
@@ -228,10 +232,6 @@ public class BattleContollre : MonoBehaviour
     //戻るボタンが押されたとき
     private void Back()
     {
-        ////メインカメラを表示
-        //battleCamera.SetActive(true);
-        ////サブカメラを消す
-        //rhythmCamera.SetActive(false);
 
         PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
@@ -260,7 +260,7 @@ public class BattleContollre : MonoBehaviour
         UseCardReset();
     }
 
-    private void test()
+    private void RhythmCameraActive()
     {
         //メインカメラを消す
         battleCamera.SetActive(false);
