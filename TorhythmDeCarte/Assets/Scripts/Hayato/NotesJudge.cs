@@ -19,8 +19,12 @@ public class NotesJudge : MonoBehaviour
     [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
+    [SerializeField] private GameObject battleCamera;
+    [SerializeField] private GameObject rhythmCamera;
+
     [SerializeField] private HSNotesGenerator NG;
     [SerializeField] private BarSetting DB;
+    [SerializeField] private BattleContollre BC;
 
     [SerializeField] TextMeshProUGUI PGBM;
     [SerializeField] TextMeshProUGUI COMBO;
@@ -33,10 +37,8 @@ public class NotesJudge : MonoBehaviour
 
     int click = 0;
 
-    private List<string> percentList = new List<string>();
-
-    // ここは Card の Excelファイルからを参照
-    //private int rhythmLevel = 1;
+    private List<int> percentList = new List<int>();
+    private int perentListYouso = 0;
 
 
     void Start()
@@ -76,18 +78,25 @@ public class NotesJudge : MonoBehaviour
             }
         }
 
-        // 配列が２回入っちゃうんだよねぇ
-        // 最初の１毎分は完璧
-
         if (click + DB.DeleteCnt() == maxSpawn)
         {
-            percentList.Add(ritsu);
-            click = 0;
+            percentList.Add((int)Mathf.Round(percent / 10));
             DB.DeleteCntReset();
+            click = 0;
+            score = 0;
             ritsu = "0";
+
         }
 
-        //Debug.Log("click : " + click + "    deleteCnt : " + DB.DeleteCnt() + "    maxSpawn : " + maxSpawn);
+        if (percentList.Count == NG.CardNum())
+        {
+            // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
+            
+
+            rhythmCamera.SetActive(false);
+            battleCamera.SetActive(true);
+            percentList.Clear();
+        }
 
         Debug.Log(string.Join(",", percentList));
 
@@ -152,25 +161,10 @@ public class NotesJudge : MonoBehaviour
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
             percent = score / maxSpawn;
             ritsu = Mathf.Round(percent / 10).ToString();
-            i++;
 
-            if (i <= maxSpawn)
+            if ((click + DB.DeleteCnt()) <= maxSpawn)
             {
                 COMBO.text = ritsu + "%";
-            }
-            else 
-            {
-
-                // ここでn回目の成功率を取得
-                Debug.Log("率" + ritsu);
-
-                percentList.Add(ritsu);
-
-                score = 0;
-                maxSpawn = notesData.dataArray[NG.Num()].Truenumber;
-                COMBO.text = "0%";
-                ritsu = "0";
-                i = 1;
             }
 
         }

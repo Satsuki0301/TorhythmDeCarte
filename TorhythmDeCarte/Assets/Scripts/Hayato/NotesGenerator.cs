@@ -8,7 +8,7 @@ public class HSNotesGenerator : MonoBehaviour
     [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
-    [SerializeField] private BattleContollre TBC;
+    [SerializeField] private BattleContollre BC;
 
     private int num = 7;
 
@@ -18,7 +18,7 @@ public class HSNotesGenerator : MonoBehaviour
 
     private int measure;       // 最大生成個数16個の定数
 
-    private int roop;       // 何回処理を行うか
+    private int loop;       // 何回処理を行うか
     private int cardNum;    // カードを何枚使ったかを入れるやつ
 
     private bool rhythm;
@@ -26,34 +26,27 @@ public class HSNotesGenerator : MonoBehaviour
 
     void Start()
     {
-        roop = 1;
+        loop = 1;
         // カードを何枚使ったか
 
-        cardNum = 2;
+        cardNum = 0;
         measure = 16;
 
         int random = Random.Range(1, notesData.dataArray[num].Levelnum);
         //Debug.Log(random);
-
-        //num = 10;
     }
 
     void Update()
     {
 
-        // ２週目以降できません
-        // １週しかできないよ
-
-
-        cardNum = TBC.RhythmUseCard();
-        //Debug.Log("cardNum" + cardNum);
+        cardNum = BC.RhythmUseCard();
 
         // cardNum に応じて処理の回数を変更
-        if (roop <= cardNum)
+        if (loop <= cardNum)
         {
             if (spawnCount >= measure)
             {
-                roop++;
+                loop++;
                 spawnCount = 0;
 
                 //num = 22;
@@ -97,9 +90,16 @@ public class HSNotesGenerator : MonoBehaviour
         return num;
     }
 
+    public int LoopNum()
+    {
+        return loop;
+    }
+
     public int CardNum()
     {
         return cardNum;
     }
+
+
 
 }
