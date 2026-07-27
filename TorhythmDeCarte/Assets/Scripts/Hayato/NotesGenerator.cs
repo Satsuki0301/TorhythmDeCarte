@@ -27,13 +27,10 @@ public class HSNotesGenerator : MonoBehaviour
     private bool rhythm;
     private int rCount = 16;
 
-    private bool flagdayo;
+    private bool flg;
 
     void Start()
     {
-
-        flagdayo = false;
-
         delta = 0;
         spawnCount = 0;
         measure = 16;
@@ -42,14 +39,15 @@ public class HSNotesGenerator : MonoBehaviour
         levelList.Clear();
         rCount = 16;
         CardRandom();
+        flg = false;
     }
 
     void Update()
     {
-        if (flagdayo == true)
+        if (flg == true)
         {
             CardRandom();
-            flagdayo = false;
+            flg = false;
         }
 
         // cardNum ‚É‰‚¶‚Äˆ—‚Ì‰ñ”‚ğ•ÏX
@@ -140,8 +138,8 @@ public class HSNotesGenerator : MonoBehaviour
 
     public bool Flag()
     {
-        flagdayo = true;
-        return flagdayo;
+        flg = true;
+        return flg;
     }
 
 }

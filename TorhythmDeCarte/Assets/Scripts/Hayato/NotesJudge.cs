@@ -66,6 +66,8 @@ public class NotesJudge : MonoBehaviour
             DB.DeleteCntReset();
             click = 0;
             score = 0;
+            percent = 0;
+            COMBO.text = "0%";
             ritsu = "0";
             i++;
         }
@@ -84,7 +86,8 @@ public class NotesJudge : MonoBehaviour
             DB.DeleteCntReset();
             click = 0;
             score = 0;
-            ritsu = "0";
+            percent = 0;
+            COMBO.text = "0%";
             PGBM.text = "";
 
             NG.Flag();
@@ -101,9 +104,9 @@ public class NotesJudge : MonoBehaviour
                 float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
                 Judgement(offset);
             }
-            catch (System.Exception e)
+            catch
             {
-                Debug.LogError(e);
+                Debug.Log("Ç«Ç±Ç©ÇµÇÁÉGÉâÅ[");
             }
         }
     }
