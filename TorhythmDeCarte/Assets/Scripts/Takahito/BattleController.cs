@@ -125,6 +125,11 @@ public class BattleContollre : MonoBehaviour
     {
         playerController.DefenseUp(defense);
     }
+
+    //public Vector3 PositionSet()
+    //{
+    //    //return handController
+    //}
     /*CardController‚ªŒÄ‚Ño‚·ŠÖ”‚±‚±‚Ü‚Å*/
 
     /*EnemyController‚ªŒÄ‚Ño‚·ŠÖ”*/
@@ -300,7 +305,9 @@ public class BattleContollre : MonoBehaviour
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
-            power = MathF.Round((maxPowerCards[i] - minPowerCards[i]) * (attckList[i]/100) + minPowerCards[i]);
+            power = (maxPowerCards[i] - minPowerCards[i]) * attckList[i];
+            power = MathF.Round(power / 100);
+            power += minPowerCards[i];
             Debug.Log(power);
             enemyControllers[enemyControllers.Count - 1].HpDecrease((int)power);
         }
