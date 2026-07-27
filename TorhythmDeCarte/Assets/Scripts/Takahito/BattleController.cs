@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.XR;
+using Random = UnityEngine.Random;
 
 public class BattleContollre : MonoBehaviour
 {
@@ -25,7 +26,7 @@ public class BattleContollre : MonoBehaviour
     //ターン終了ボタン
     [SerializeField] private Button turnButton;
     [SerializeField] private Button deckLogButton;
-    [SerializeField] private Button backButton;
+    //[SerializeField] private Button backButton;
 
     //敵の生成に必要な変数
     [SerializeField] private GameObject enemyObj;
@@ -42,6 +43,7 @@ public class BattleContollre : MonoBehaviour
 
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
+    private float baseSpacing = 3.0f;
 
 
     //テスト用
@@ -56,7 +58,7 @@ public class BattleContollre : MonoBehaviour
         turnButton.onClick.AddListener(TurnManagement);
         //今はない
         //deckLogButton.onClick.AddListener(DeckLogList);
-        backButton.onClick.AddListener(Back);
+        //backButton.onClick.AddListener(Back);
 
         //敵を生成
         EnemyGenerate();
@@ -298,12 +300,53 @@ public class BattleContollre : MonoBehaviour
     //敵の生成
     private void EnemyGenerate()
     {
-        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-        enemyControllers.Add(enemy.GetComponent<EnemyController>());
-        enemyControllers[enemyControllers.Count - 1].StartSet(this);
-        enemyObjList.Add(enemy);
-        Debug.Log("敵が死んだので生成");
-    }
+        //int s = Random.Range(1,4);
+        int s = 1;
+
+        float spacing = Mathf.Max(0.5f, baseSpacing - (s * 0.1f));
+
+        for (int i = 0; i < s; i++)
+        {
+            Vector3 pos = new Vector3(i * spacing, enemyArea.transform.position.y, 0);
+            Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
+        }
+            //if(s == 1)
+            //{
+            //    GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
+            //    enemyControllers.Add(enemy.GetComponent<EnemyController>());
+            //    enemyControllers[enemyControllers.Count - 1].StartSet(this);
+            //    enemyObjList.Add(enemy);
+            //    Debug.Log("敵が死んだので生成");
+            //}else if(s == 2)
+            //{
+            //    for (int i = 0; i < s; i++)
+            //    {
+            //        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
+            //        enemyControllers.Add(enemy.GetComponent<EnemyController>());
+            //        enemyControllers[enemyControllers.Count - 1].StartSet(this);
+            //        enemyObjList.Add(enemy);
+            //        enemyObjList[i].transform.localPosition = new Vector3(-3f + 3 * i, 0f, 0.0f);
+            //        Debug.Log("敵が死んだので生成");
+            //    }
+
+            //}else if(s == 3)
+            //{
+            //    for (int i = 0; i < s; i++)
+            //    {
+            //        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
+            //        enemyControllers.Add(enemy.GetComponent<EnemyController>());
+            //        enemyControllers[enemyControllers.Count - 1].StartSet(this);
+            //        enemyObjList.Add(enemy);
+            //        enemyObjList[i].transform.localPosition = new Vector3(-6f + 3 * i, 0f, 0.0f);
+            //        Debug.Log("敵が死んだので生成");
+            //    }
+            //}
+            //else
+            //{
+            //    Debug.Log("エラー");
+            //}
+
+        }
 
     //このターンに使ったカードの情報をリセット
     private void UseCardReset()
@@ -320,11 +363,18 @@ public class BattleContollre : MonoBehaviour
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
-            power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-            power = MathF.Round(power / 100);
-            power += minPowerCards[i];
-            Debug.Log(power);
-            enemyControllers[enemyControllers.Count - 1].HpDecrease((int)power);
+            if (enemyControllers.Count > 0)
+            {
+                power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                power = MathF.Round(power / 100);
+                power += minPowerCards[i];
+                Debug.Log(power);
+                enemyControllers[enemyControllers.Count - 1].HpDecrease((int)power);
+            }
+            else
+            {
+                EnemyGenerate();
+            }
         }
         
     }

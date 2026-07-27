@@ -47,7 +47,8 @@ public class TextController : MonoBehaviour
     //テキストに表示する文字
     private string hpTemplateText = "HP:"; //HPのテキスト 
     private string defenseTemplateText = "防御力:"; //防御力のテキスト
-    private string goldTemplateText = "所持金:"; //所持金のテキスト
+    private string goldTemplateText = "<sprite=0>"; //所持金のテキスト
+    private string templateText = "<sprite=0>";
 
     private float useCardtime = 2.0f; //カードを使ったことをテキストに表示する時間
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
@@ -65,10 +66,10 @@ public class TextController : MonoBehaviour
         this.playerDefense = df;
         this.gold = gl;
         //playerHPText.spriteAsset = test;
-        playerHPText.text = hpTemplateText + playerHP /*+ $"<sprite index={spriteIndex}>"*/;
-        playerDefenseText.text = defenseTemplateText + playerDefense;
+        playerHPText.text = templateText + playerHP;
+        playerDefenseText.text = templateText + playerDefense;
         costText.text = cs.ToString();
-        goldText.text = goldTemplateText + gold;
+        goldText.text = templateText + gold;
     }
 
     //HPの更新
