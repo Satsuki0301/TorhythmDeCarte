@@ -22,6 +22,11 @@ public class RelicController : MonoBehaviour
         //Debug.Log(relicButton.onClick.GetType());
     }
 
+    private void OnMouseEnter()
+    {
+        
+    }
+
     private void EffectSwitch(string effect)
     {
         switch (effect)
