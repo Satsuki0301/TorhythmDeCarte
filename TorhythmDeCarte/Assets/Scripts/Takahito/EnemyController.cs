@@ -138,8 +138,10 @@ public class EnemyController : MonoBehaviour
     private void SetStart()
     {
         int s = Random.Range(0, 2);
-        this.enemyMaxHp = enemyData.dataArray[s].Hp;
-        this.enemyHp = enemyData.dataArray[s].Hp;
+        //this.enemyMaxHp = enemyData.dataArray[s].Hp;
+        this.enemyMaxHp = enemyData.dataArray[s].Hp * 10;
+        //this.enemyHp = enemyData.dataArray[s].Hp;
+        this.enemyHp = enemyData.dataArray[s].Hp * 10;
         this.enemyAttack = enemyData.dataArray[s].Attack;
         this.enemyDefense = enemyData.dataArray[s].Debuff;
         this.spriteName = enemyData.dataArray[s].Image;

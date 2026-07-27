@@ -89,6 +89,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f67bf3e54eac4a4d88c8835f6d1c7b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelicController
+  menu: {fileID: 0}
+  menuText: {fileID: 0}
 --- !u!61 &2500619501915149603
 BoxCollider2D:
   m_ObjectHideFlags: 0

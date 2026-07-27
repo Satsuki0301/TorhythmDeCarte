@@ -16,6 +16,7 @@ public class BattleContollre : MonoBehaviour
     [SerializeField] private PlayerController playerController;
     [SerializeField] private ChangeCard changeCardController;
     [SerializeField] private RelicController relicController;
+    [SerializeField] private TextController textController;
 
     //カメラ
     [SerializeField] private GameObject battleCamera;
@@ -37,7 +38,7 @@ public class BattleContollre : MonoBehaviour
     [SerializeField]private int useCardCount = 0;
 
     //rhythmゲームからもらう変数
-    private List<int> attckList = new List<int>();
+    private List<int> attackList = new List<int>();
 
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
@@ -72,6 +73,10 @@ public class BattleContollre : MonoBehaviour
         //}
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
+            for(int i = 0; i < useCardCount; i++)
+            {
+                attackList.Add(50);
+            }
             Back();
         }
         if (playerController.HpChack() <= 0)
@@ -126,10 +131,20 @@ public class BattleContollre : MonoBehaviour
         playerController.DefenseUp(defense);
     }
 
-    //public Vector3 PositionSet()
-    //{
-    //    //return handController
-    //}
+    public void MenuActive(int maxpower, int minpower)
+    {
+        textController.MenuSet(maxpower, minpower);
+    }
+
+    public void MenuActive(string effect)
+    {
+        textController.MenuSet(effect);
+    }
+
+    public void MenuActive()
+    {
+        textController.MenuSet();
+    }
     /*CardControllerが呼び出す関数ここまで*/
 
     /*EnemyControllerが呼び出す関数*/
@@ -190,10 +205,10 @@ public class BattleContollre : MonoBehaviour
 
     public void GetList(List<int> getAttackList)
     {
-        attckList = getAttackList;
-        for(int i = 0; i < attckList.Count; i++)
+        attackList = getAttackList;
+        for(int i = 0; i < attackList.Count; i++)
         {
-            Debug.Log(attckList[i]);
+            Debug.Log(attackList[i]);
         }
     }
 
@@ -246,8 +261,8 @@ public class BattleContollre : MonoBehaviour
         //相手の攻撃テスト
         if (enemyControllers.Count <= 0)
         {
-            //EnemyGenerate();
-            GameEnd();
+            EnemyGenerate();
+            //GameEnd();
         }
         else
         {
@@ -305,7 +320,7 @@ public class BattleContollre : MonoBehaviour
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
-            power = (maxPowerCards[i] - minPowerCards[i]) * attckList[i];
+            power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
             power = MathF.Round(power / 100);
             power += minPowerCards[i];
             Debug.Log(power);
