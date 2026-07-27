@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private BattleContollre battleController;
 
     //プレイヤーステータス
-    [SerializeField]private int playerHp = 20; //HP
+    [SerializeField]private int playerHp = 200; //HP
     [SerializeField]private int playerDefense = 0; //防御
     [SerializeField]private int cost = 8; //コスト
     [SerializeField] private int gold = 0;//ゴールド

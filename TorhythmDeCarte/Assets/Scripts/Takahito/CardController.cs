@@ -109,7 +109,7 @@ public class CardController : MonoBehaviour
             else
             {
                 //åªç›ínÇï€ë∂
-                pos = transform.position;
+                //pos = transform.position;
                 Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                 offset = transform.position - mousePosition;
                 isDragging = true;
