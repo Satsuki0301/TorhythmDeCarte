@@ -12,7 +12,7 @@ public class RunManager : MonoBehaviour
 
     public List<MapController.NodeData> MapData = new();
 
-    public Vector2 PlayerIconPosition = new Vector2(0, -150);
+    public Vector2 PlayerIconPosition = new Vector2(-300, 0);
 
     /// <summary>
     /// ƒQ[ƒ€‹N“®‚É”­‰Î
@@ -39,6 +39,6 @@ public class RunManager : MonoBehaviour
     {
         CurrentNodeId = 0;
         MapData.Clear();
-        PlayerIconPosition = new Vector2(0, -150);
+        PlayerIconPosition = new Vector2(-300, 0);
     }
 }

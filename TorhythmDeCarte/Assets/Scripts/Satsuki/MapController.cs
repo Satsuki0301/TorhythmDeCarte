@@ -25,6 +25,13 @@ public class MapController : MonoBehaviour
     //線のプレハブをまとめる親オブジェクト
     [SerializeField] private RectTransform lineParent;
 
+    //階層の数
+    //private int floorCount = 6;
+
+    //分岐の最少個数と最多個数
+    //private int minNodesPerFloor = 2;
+    //private int maxNodesPerFloor = 4;
+
     //ノードの分類
     public enum NodeType
     {
@@ -39,6 +46,7 @@ public class MapController : MonoBehaviour
     public class NodeData
     {
         public int id;
+        //public int floor;
         public NodeType nodeType;
         public Vector2 nodePosition;
         public List<int> nextNodeIds = new();
@@ -51,7 +59,7 @@ public class MapController : MonoBehaviour
         {
             id = 0,
             nodeType = NodeType.Title,
-            nodePosition = new Vector2(0,-150),
+            nodePosition = new Vector2(-300,0),
             nextNodeIds = new List<int> {1}
         },
 
@@ -59,7 +67,7 @@ public class MapController : MonoBehaviour
         {
             id = 1,
             nodeType = NodeType.Battle,
-            nodePosition = new Vector2(0,-50),
+            nodePosition = new Vector2(-100,0),
             nextNodeIds = new List<int> {2, 3, 4}
         },
 
@@ -67,7 +75,7 @@ public class MapController : MonoBehaviour
         {
             id = 2,
             nodeType = NodeType.Battle,
-            nodePosition = new Vector2(-100, 50),
+            nodePosition = new Vector2(100, 100),
             nextNodeIds = new List<int> {5}
         },
 
@@ -75,7 +83,7 @@ public class MapController : MonoBehaviour
         {
             id = 3,
             nodeType = NodeType.Shop,
-            nodePosition = new Vector2(0, 50),
+            nodePosition = new Vector2(100, 0),
             nextNodeIds = new List<int> {5}
         },
 
@@ -83,7 +91,7 @@ public class MapController : MonoBehaviour
         {
             id = 4,
             nodeType = NodeType.Elite,
-            nodePosition = new Vector2(100, 50),
+            nodePosition = new Vector2(100, -100),
             nextNodeIds = new List<int> {5}
         },
 
@@ -91,7 +99,7 @@ public class MapController : MonoBehaviour
         {
             id = 5,
             nodeType = NodeType.Clear,
-            nodePosition = new Vector2(0,150),
+            nodePosition = new Vector2(300, 0),
             nextNodeIds = new List<int>()
         }
     };
@@ -221,4 +229,59 @@ public class MapController : MonoBehaviour
             }
         }
     }
+
+    //private void GenerateRandomMap()
+    //{
+    //    //マップデータを初期化
+    //    mapData.Clear();
+
+    //    //IDの割り振り用変数
+    //    int nodeId = 0;
+
+    //    //
+    //    for (int floor = 0; floor < floorCount; floor++)
+    //    {
+    //        int nodeCount;
+
+    //        //スタート地点
+    //        if (floor == 0)
+    //        {
+    //            nodeCount = 1;
+    //        }
+    //        //ゴール地点
+    //        else if (floor == floorCount - 1)
+    //        {
+    //            nodeCount = 1;
+    //        }
+    //        //それ以外
+    //        else
+    //        {
+    //            //nodeCountを最少と最多の間の分岐数からランダムに指定する
+    //            nodeCount = Random.Range(minNodesPerFloor, maxNodesPerFloor + 1);
+    //        }
+
+    //        //nodeCountの数値分ループ
+    //        for(int i = 0; i < nodeCount; i++)
+    //        {
+    //            //ノードを定義
+    //            NodeData node = new NodeData();
+
+    //            //IDと階層を付与
+    //            node.id = nodeId;
+    //            node.floor = floor;
+
+    //            //階層をマップ表示する際の幅を計算して変数に格納
+    //            //(-300～300, -200～200)で計算
+    //            float startNodePos = -300f;
+    //            float goalNodePos = 300f;
+
+    //            float nodeWidth = 600 / (floorCount - 1);
+    //            float nodeHeight = 400;
+
+    //            //座標を指定
+    //            node.nodePosition = new Vector2((floor * nodeWidth) - 300f, i * 100f);
+    //        }
+    //    }
+
+    //}
 }
