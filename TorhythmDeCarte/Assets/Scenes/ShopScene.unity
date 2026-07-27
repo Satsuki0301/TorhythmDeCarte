@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 317994524}
   - component: {fileID: 317994525}
   m_Layer: 0
-  m_Name: CardObject3
+  m_Name: Object3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -344,7 +344,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -405,7 +405,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 1}
+  m_Size: {x: 4, y: 4}
   m_EdgeRadius: 0
 --- !u!1 &375054552
 GameObject:
@@ -420,7 +420,7 @@ GameObject:
   - component: {fileID: 375054555}
   - component: {fileID: 375054556}
   m_Layer: 0
-  m_Name: CardObject2
+  m_Name: Object2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -495,7 +495,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -556,7 +556,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 1}
+  m_Size: {x: 4, y: 4}
   m_EdgeRadius: 0
 --- !u!1 &486650648
 GameObject:
@@ -991,10 +991,11 @@ MonoBehaviour:
   - {fileID: 375054553}
   - {fileID: 317994522}
   allCardSprites:
-  - {fileID: -713756882371186696, guid: 95ca5a75510723e47853791912ff6799, type: 3}
-  - {fileID: -36579255093337537, guid: 85365ea777c88f4439a6c337c1636e7f, type: 3}
-  - {fileID: 82102310279370119, guid: b4cb2efff52301443aea726454824ee9, type: 3}
-  - {fileID: 3206439553635477311, guid: b49e08062220589478eaecff4cc5fdeb, type: 3}
+  - {fileID: -455235319690905860, guid: ee359e338a350fe4cae49ee7ce6ca6eb, type: 3}
+  - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
+  - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
+  - {fileID: -8926274809034289949, guid: 3dc8875a9789a8144b4b920cec791433, type: 3}
+  - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
 --- !u!1 &828843818
 GameObject:
   m_ObjectHideFlags: 0
@@ -1087,7 +1088,7 @@ GameObject:
   - component: {fileID: 892242315}
   - component: {fileID: 892242316}
   m_Layer: 0
-  m_Name: CardObject1
+  m_Name: Object1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1162,7 +1163,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -5, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1223,7 +1224,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 1}
+  m_Size: {x: 4, y: 4}
   m_EdgeRadius: 0
 --- !u!1 &1148372228
 GameObject:
@@ -1388,8 +1389,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1488,8 +1489,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u30B7\u30FC\u30F3\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: d0a8839d54311f84f9855ce14a633423, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

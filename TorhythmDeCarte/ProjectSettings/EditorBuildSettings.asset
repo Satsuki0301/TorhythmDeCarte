@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MapScene.unity
     guid: 00b00facbe2787a47b754c7c3173f8ad
+  - enabled: 1
+    path: Assets/Scenes/EnemyGaraly.unity
+    guid: 1369b2f14ad811745a49a5534289639b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

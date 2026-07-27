@@ -7,15 +7,15 @@ using System.Linq;
 /// </summary>
 public class ShopController : MonoBehaviour
 {
-    //取得するカードの枚数
-    private const int cardsQuantity = 3;
+    //取得するアイテムの枚数
+    private const int itemsQuantity = 3;
 
     //変更したいオブジェクトの画像の配列
     [SerializeField] private SpriteRenderer[] targetSprites;
 
-    //変更したい画像の配列(全種類のカードを格納する)
-    //開発するカード量の想定が軽量なためインスペクター指定のほうがよさそう
-    [SerializeField] private Sprite[] allCardSprites;
+    //変更したい画像の配列(全種類のアイテムを格納する予定)
+    //開発するアイテム量の想定が軽量なためインスペクター指定のほうがよさそう
+    [SerializeField] private Sprite[] allItemsSprites;
 
     //ショップシーンが読み込まれたときに動作する
     private void Start()
@@ -24,15 +24,15 @@ public class ShopController : MonoBehaviour
     }
 
     /// <summary>
-    /// Assets/Resourceフォルダからランダムで3つ取得し画面に表示する
+    /// インスペクターで指定したアイテムをランダムで３種類指定する
     /// </summary>
     private void RandomItemSpawn()
     {
         //重複を排除、ランダムにシャッフルして、指定枚数だけ取り出してリスト化
-        List<Sprite> selectedSprites = allCardSprites.Distinct().OrderBy(x => System.Guid.NewGuid()).Take(cardsQuantity).ToList();
+        List<Sprite> selectedSprites = allItemsSprites.Distinct().OrderBy(x => System.Guid.NewGuid()).Take(itemsQuantity).ToList();
 
         //変更されるカードの画像枚数分
-        for (int i = 0; i < cardsQuantity; i++)
+        for (int i = 0; i < itemsQuantity; i++)
         {
             // 画像を変更する
             targetSprites[i].sprite = selectedSprites[i];
