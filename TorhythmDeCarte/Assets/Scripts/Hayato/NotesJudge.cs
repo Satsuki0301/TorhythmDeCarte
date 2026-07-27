@@ -33,7 +33,7 @@ public class NotesJudge : MonoBehaviour
     private float percent = 0;
     private int score = 0;      // ノーツを叩けた精度 を初期化
     private int maxSpawn;       // 叩くノーツがいくつあるか
-    string ritsu = "0";
+    string ritsu = "";
 
     int click = 0;
 
@@ -45,21 +45,18 @@ public class NotesJudge : MonoBehaviour
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
 
-        // rhythmLevel が ○○のもののうち、
-        // ランダムでnotesData.dataArray[ここがランダム！].Truenumberをもらう
-        //if (notesData.dataArray[22].Noteslevel == rhythmLevel)
-        //{
-
-        //}
-
         score = 0;
     }
 
     void Update()
     {
         notes = GameObject.Find("notes(Clone)");
-        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
-
+        try
+        {
+            maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
+        }
+        catch{}
+        
         if (click + DB.DeleteCnt() == maxSpawn)
         {
             percentList.Add((int)Mathf.Round(percent / 10));
@@ -67,8 +64,6 @@ public class NotesJudge : MonoBehaviour
             click = 0;
             score = 0;
             percent = 0;
-            COMBO.text = "0%";
-            ritsu = "0";
             i++;
         }
 
@@ -87,7 +82,7 @@ public class NotesJudge : MonoBehaviour
             click = 0;
             score = 0;
             percent = 0;
-            COMBO.text = "0%";
+            COMBO.text = "";
             PGBM.text = "";
 
             NG.Flag();
@@ -104,10 +99,7 @@ public class NotesJudge : MonoBehaviour
                 float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
                 Judgement(offset);
             }
-            catch
-            {
-                Debug.Log("どこかしらエラー");
-            }
+            catch{}
         }
     }
 
@@ -170,12 +162,6 @@ public class NotesJudge : MonoBehaviour
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
             percent = score / maxSpawn;
             ritsu = Mathf.Round(percent / 10).ToString();
-
-            if ((click + DB.DeleteCnt()) <= maxSpawn)
-            {
-                COMBO.text = ritsu + "%";
-            }
-
         }
     }
 }
