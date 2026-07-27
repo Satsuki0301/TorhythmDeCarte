@@ -31,6 +31,8 @@ public class TextController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Canvas relicList;
     [SerializeField] private Image relicImage;
+    [SerializeField] private GameObject menu;
+    [SerializeField] private TextMeshProUGUI menuText;
     //[SerializeField] private TMP_SpriteAsset test;
 
     [SerializeField] private RelicController relicController;
@@ -97,11 +99,11 @@ public class TextController : MonoBehaviour
         goldText.text = goldTemplateText + gold;
     }
 
-    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount)
+    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount, BattleContollre battleContollre)
     {
         Image relic = Instantiate(this.relicImage, new Vector3(110*relicCount, 860, 0), Quaternion.identity, relicList.transform);
         this.relicImage.sprite = relicImage;
-        relicController.SetRelic(relicName, relicEffect);
+        relicController.SetRelic(relicName, relicEffect, battleContollre);
     }
 
     //使ったカード(捨てた)の枚数の更新
@@ -113,6 +115,23 @@ public class TextController : MonoBehaviour
         cardMessage = useCardMessage;
         useCardText.text = cardMessage;
         Invoke("MessageTextReset", useCardtime);
+    }
+
+    public void MenuSet(int maxpower, int minpower)
+    {
+        menu.SetActive(true);
+        menuText.text = "max" + maxpower +"min" +minpower;
+    }
+
+    public void MenuSet(string Effect)
+    {
+        menu.SetActive(true);
+        menuText.text = Effect;
+    }
+
+    public void MenuSet()
+    {
+        menu.SetActive(false);
     }
 
     /*呼び出し用ここまで*/

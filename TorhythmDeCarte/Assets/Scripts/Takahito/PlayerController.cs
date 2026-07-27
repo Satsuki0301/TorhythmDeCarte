@@ -81,6 +81,7 @@ public class PlayerController : MonoBehaviour
                                 ,relicList[relicList.Count - 1].relicName
                                 ,relicList[relicList.Count - 1].relicEffect
                                 ,relicList.Count
+                                ,battleController
                                 );
 
 

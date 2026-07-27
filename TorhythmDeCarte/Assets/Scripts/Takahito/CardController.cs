@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 public class CardController : MonoBehaviour
 {
@@ -14,6 +17,7 @@ public class CardController : MonoBehaviour
     private Vector3 offset;
     private bool isDragging = false;
     private Vector3 pos;
+
 
     //テスト用
     private bool isEnter = false;
@@ -48,6 +52,7 @@ public class CardController : MonoBehaviour
     private const string cardTypeATK = "ATK";
     private const string cardTypeDEF = "DEF";
     private const string scriptName = "CardArrangeCards";
+    private const float test = 0.5f;
 
     private void Awake()
     {
@@ -63,6 +68,25 @@ public class CardController : MonoBehaviour
     public void StartSet(BattleContollre battleController)
     {
         this.battleController = battleController;
+    }
+
+    public void PositionSet(Vector3 vector3)
+    {
+        pos = vector3;
+    }
+
+    //マウスを重ねたらカードを上げる
+    private void OnMouseEnter()
+    {
+        this.transform.localPosition = new Vector3(pos.x, pos.y+test,pos.z);
+        battleController.MenuActive(maxPower, minPower);
+    }
+
+    //マウスが離れたらもとに戻す
+    private void OnMouseExit()
+    {
+        this.transform.localPosition = new Vector3(pos.x, pos.y, pos.z);
+        battleController.MenuActive();
     }
 
     //マウスのドラッグ操作

@@ -52,7 +52,6 @@ public class DeckController : MonoBehaviour
             AddCard(drawCard);
         }
         //èD®—
-        Debug.Log("èD®—");
         Invoke("ArrangeCards", invokeDelay);
     }
 
@@ -72,7 +71,6 @@ public class DeckController : MonoBehaviour
             drawCard = Spawn(i);
             drawCard.transform.localScale = new Vector2(cardSize, cardSize);
             //HandController‚ÌList‚É’Ç‰Á
-            Debug.Log("èD®—");
             AddCard(drawCard);
         }
 

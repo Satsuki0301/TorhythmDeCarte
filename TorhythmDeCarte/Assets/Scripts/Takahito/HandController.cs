@@ -11,6 +11,7 @@ public class HandController : MonoBehaviour
     [SerializeField] private TextController textController;
     [SerializeField] private DeckController deckController;
     [SerializeField] private BattleContollre battleContollre;
+    private CardController cardController;
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
@@ -72,6 +73,8 @@ public class HandController : MonoBehaviour
         {
             //初期位置から順番にカードの位置をずらしていく
             handList[i].transform.localPosition = new Vector3((x + i * cardWidth), cardHeight, cardDepth);
+            cardController = handList[i].GetComponent<CardController>();
+            cardController.PositionSet(new Vector3((x + i * cardWidth), cardHeight, cardDepth));
         }
     }
 
