@@ -53,31 +53,12 @@ public class NotesJudge : MonoBehaviour
         //}
 
         score = 0;
-
-        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
-        i++;
     }
 
     void Update()
     {
-
         notes = GameObject.Find("notes(Clone)");
-        
-
-        // スペースキー / マウス左クリック / マウス右クリックを押すと
-        if (Keyboard.current.spaceKey.wasPressedThisFrame || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
-        {
-            try
-            {
-                // "ノーツの判定位置とノーツの距離"を測る
-                float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
-                Judgement(offset);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogError(e);
-            }
-        }
+        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
 
         if (click + DB.DeleteCnt() == maxSpawn)
         {
@@ -85,9 +66,9 @@ public class NotesJudge : MonoBehaviour
             DB.DeleteCntReset();
             click = 0;
             score = 0;
+            percent = 0;
+            COMBO.text = "0%";
             ritsu = "0";
-
-            maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
             i++;
         }
 
@@ -101,8 +82,33 @@ public class NotesJudge : MonoBehaviour
             BC.BattleCameraActive();
             percentList.Clear();
             NG.Reset();
+
+            DB.DeleteCntReset();
+            click = 0;
+            score = 0;
+            percent = 0;
+            COMBO.text = "0%";
+            PGBM.text = "";
+
+            NG.Flag();
+
+            i = 0;
         }
 
+        // スペースキー / マウス左クリック / マウス右クリックを押すと
+        if (Keyboard.current.spaceKey.wasPressedThisFrame || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+        {
+            try
+            {
+                // "ノーツの判定位置とノーツの距離"を測る
+                float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
+                Judgement(offset);
+            }
+            catch
+            {
+                Debug.Log("どこかしらエラー");
+            }
+        }
     }
 
     public int MaxSpawn()
