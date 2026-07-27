@@ -33,8 +33,65 @@ MonoBehaviour:
     binary1: 0
     truenumber: 1
     noteslevel: 1
-    levelnum: 7
-  - binary16: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 1
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 1
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 1
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
     binary15: 0
     binary14: 0
     binary13: 0
@@ -50,10 +107,10 @@ MonoBehaviour:
     binary3: 0
     binary2: 0
     binary1: 0
-    truenumber: 2
+    truenumber: 1
     noteslevel: 1
-    levelnum: 7
-  - binary16: 1
+    levelnum: 0
+  - binary16: 0
     binary15: 0
     binary14: 0
     binary13: 0
@@ -63,110 +120,15 @@ MonoBehaviour:
     binary9: 0
     binary8: 0
     binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 0
-    binary1: 0
-    truenumber: 2
-    noteslevel: 1
-    levelnum: 7
-  - binary16: 0
-    binary15: 0
-    binary14: 0
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 0
-    binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 0
-    binary1: 0
-    truenumber: 2
-    noteslevel: 1
-    levelnum: 7
-  - binary16: 0
-    binary15: 0
-    binary14: 0
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 1
-    binary7: 0
-    binary6: 0
+    binary6: 1
     binary5: 0
     binary4: 0
     binary3: 0
     binary2: 0
     binary1: 0
-    truenumber: 2
+    truenumber: 1
     noteslevel: 1
-    levelnum: 7
-  - binary16: 1
-    binary15: 0
-    binary14: 0
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 1
-    binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 0
-    binary3: 0
-    binary2: 0
-    binary1: 0
-    truenumber: 3
-    noteslevel: 2
-    levelnum: 7
-  - binary16: 1
-    binary15: 0
-    binary14: 0
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 0
-    binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 0
-    binary1: 0
-    truenumber: 3
-    noteslevel: 2
-    levelnum: 7
-  - binary16: 1
-    binary15: 0
-    binary14: 0
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 1
-    binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 0
-    binary1: 0
-    truenumber: 4
-    noteslevel: 2
-    levelnum: 7
+    levelnum: 0
   - binary16: 0
     binary15: 0
     binary14: 0
@@ -185,7 +147,482 @@ MonoBehaviour:
     binary1: 0
     truenumber: 1
     noteslevel: 1
-    levelnum: 7
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 1
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 2
+    noteslevel: 1
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 3
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 4
+    noteslevel: 2
+    levelnum: 0
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -204,7 +641,235 @@ MonoBehaviour:
     binary1: 0
     truenumber: 5
     noteslevel: 3
-    levelnum: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 5
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
   - binary16: 1
     binary15: 0
     binary14: 0
@@ -223,7 +888,7 @@ MonoBehaviour:
     binary1: 0
     truenumber: 6
     noteslevel: 3
-    levelnum: 4
+    levelnum: 0
   - binary16: 0
     binary15: 0
     binary14: 1
@@ -232,60 +897,136 @@ MonoBehaviour:
     binary11: 0
     binary10: 1
     binary9: 0
-    binary8: 0
+    binary8: 1
     binary7: 0
     binary6: 1
     binary5: 0
-    binary4: 0
+    binary4: 1
     binary3: 0
     binary2: 1
     binary1: 0
-    truenumber: 4
-    noteslevel: 2
-    levelnum: 7
-  - binary16: 1
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 0
     binary15: 0
     binary14: 0
     binary13: 0
-    binary12: 0
+    binary12: 1
     binary11: 0
-    binary10: 0
+    binary10: 1
     binary9: 0
-    binary8: 0
+    binary8: 1
     binary7: 0
-    binary6: 0
+    binary6: 1
     binary5: 0
-    binary4: 0
+    binary4: 1
     binary3: 0
     binary2: 1
     binary1: 0
-    truenumber: 2
-    noteslevel: 1
-    levelnum: 7
+    truenumber: 6
+    noteslevel: 3
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
   - binary16: 1
     binary15: 0
     binary14: 0
     binary13: 0
     binary12: 1
     binary11: 0
-    binary10: 0
+    binary10: 1
     binary9: 0
-    binary8: 0
+    binary8: 1
     binary7: 0
-    binary6: 0
+    binary6: 1
     binary5: 0
     binary4: 1
     binary3: 0
     binary2: 1
     binary1: 0
-    truenumber: 4
-    noteslevel: 2
-    levelnum: 7
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
   - binary16: 1
     binary15: 0
     binary14: 1
     binary13: 0
     binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
     binary11: 0
     binary10: 1
     binary9: 0
@@ -297,9 +1038,47 @@ MonoBehaviour:
     binary3: 0
     binary2: 1
     binary1: 0
-    truenumber: 6
-    noteslevel: 3
-    levelnum: 4
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 7
+    noteslevel: 4
+    levelnum: 0
   - binary16: 1
     binary15: 0
     binary14: 1
@@ -318,156 +1097,1353 @@ MonoBehaviour:
     binary1: 0
     truenumber: 8
     noteslevel: 4
-    levelnum: 1
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 0
+    binary13: 1
+    binary12: 0
+    binary11: 1
+    binary10: 0
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 0
+    binary5: 1
+    binary4: 0
+    binary3: 1
+    binary2: 0
+    binary1: 1
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
   - binary16: 1
-    binary15: 0
+    binary15: 1
     binary14: 1
-    binary13: 0
+    binary13: 1
     binary12: 0
     binary11: 0
     binary10: 0
     binary9: 0
     binary8: 1
-    binary7: 0
+    binary7: 1
     binary6: 1
-    binary5: 0
+    binary5: 1
     binary4: 0
     binary3: 0
     binary2: 0
     binary1: 0
-    truenumber: 4
-    noteslevel: 2
-    levelnum: 7
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
   - binary16: 0
     binary15: 0
     binary14: 0
     binary13: 0
     binary12: 1
-    binary11: 0
-    binary10: 1
-    binary9: 0
-    binary8: 0
-    binary7: 0
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 1
-    binary1: 0
-    truenumber: 4
-    noteslevel: 2
-    levelnum: 7
-  - binary16: 1
-    binary15: 0
-    binary14: 1
-    binary13: 0
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 0
-    binary8: 0
-    binary7: 0
-    binary6: 1
-    binary5: 0
-    binary4: 1
-    binary3: 0
-    binary2: 1
-    binary1: 0
-    truenumber: 6
-    noteslevel: 3
-    levelnum: 4
-  - binary16: 1
-    binary15: 1
-    binary14: 0
-    binary13: 1
-    binary12: 0
-    binary11: 0
-    binary10: 1
-    binary9: 1
-    binary8: 0
-    binary7: 1
-    binary6: 0
-    binary5: 0
-    binary4: 1
-    binary3: 1
-    binary2: 0
-    binary1: 1
-    truenumber: 9
-    noteslevel: 5
-    levelnum: 3
-  - binary16: 1
-    binary15: 1
-    binary14: 1
-    binary13: 0
-    binary12: 1
     binary11: 1
-    binary10: 0
-    binary9: 1
-    binary8: 0
-    binary7: 0
-    binary6: 1
-    binary5: 1
-    binary4: 1
-    binary3: 0
-    binary2: 1
-    binary1: 1
-    truenumber: 11
-    noteslevel: 6
-    levelnum: 2
-  - binary16: 1
-    binary15: 1
-    binary14: 0
-    binary13: 1
-    binary12: 1
-    binary11: 0
-    binary10: 0
-    binary9: 1
-    binary8: 0
-    binary7: 1
-    binary6: 0
-    binary5: 1
-    binary4: 0
-    binary3: 1
-    binary2: 0
-    binary1: 1
-    truenumber: 9
-    noteslevel: 5
-    levelnum: 3
-  - binary16: 1
-    binary15: 1
-    binary14: 1
-    binary13: 0
-    binary12: 1
-    binary11: 0
     binary10: 1
     binary9: 1
     binary8: 0
-    binary7: 1
-    binary6: 1
+    binary7: 0
+    binary6: 0
     binary5: 0
     binary4: 1
-    binary3: 0
+    binary3: 1
     binary2: 1
     binary1: 1
-    truenumber: 11
-    noteslevel: 6
-    levelnum: 2
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
   - binary16: 1
     binary15: 0
-    binary14: 0
-    binary13: 1
+    binary14: 1
+    binary13: 0
     binary12: 1
     binary11: 1
     binary10: 0
     binary9: 0
     binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 0
+    binary1: 0
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
     binary7: 1
     binary6: 0
-    binary5: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 1
+    binary6: 1
+    binary5: 0
     binary4: 0
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 1
+    truenumber: 8
+    noteslevel: 4
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
     binary3: 0
     binary2: 1
     binary1: 1
     truenumber: 9
     noteslevel: 5
-    levelnum: 3
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 0
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 0
+    binary13: 1
+    binary12: 0
+    binary11: 1
+    binary10: 0
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 0
+    binary5: 1
+    binary4: 0
+    binary3: 1
+    binary2: 0
+    binary1: 1
+    truenumber: 9
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 0
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 0
+    binary6: 0
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 10
+    noteslevel: 5
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 0
+    binary9: 1
+    binary8: 0
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 0
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 11
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 0
+    binary3: 0
+    binary2: 0
+    binary1: 0
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 0
+    binary1: 0
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 0
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 0
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 0
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 0
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 0
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 12
+    noteslevel: 6
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 0
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 0
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 0
+    binary9: 1
+    binary8: 0
+    binary7: 1
+    binary6: 0
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 0
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 0
+    binary1: 1
+    truenumber: 13
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 0
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 0
+    binary5: 1
+    binary4: 0
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 0
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 0
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 14
+    noteslevel: 7
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 0
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 0
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 0
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 0
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 0
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 0
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 0
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 0
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 15
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0
+  - binary16: 1
+    binary15: 1
+    binary14: 1
+    binary13: 1
+    binary12: 1
+    binary11: 1
+    binary10: 1
+    binary9: 1
+    binary8: 1
+    binary7: 1
+    binary6: 1
+    binary5: 1
+    binary4: 1
+    binary3: 1
+    binary2: 1
+    binary1: 1
+    truenumber: 16
+    noteslevel: 8
+    levelnum: 0

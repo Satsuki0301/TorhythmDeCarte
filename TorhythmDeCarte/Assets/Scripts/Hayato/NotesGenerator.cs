@@ -21,8 +21,9 @@ public class HSNotesGenerator : MonoBehaviour
     private int measure;       // 最大生成個数16個の定数
 
     private int loop;       // 何回処理を行うか
-    private int cardNum;    // カードを何枚使ったかを入れるやつ
-    private List<int> levelList = new List<int>();
+    private int cardNum;    // カードを何枚使ったかを入れる
+    private List<int> levelList = new List<int>();  // 使用したカードのレベルの配列
+    private List<int> notesList = new List<int>();  // 流れてくるノーツの配列
 
     private bool rhythm;
     private int rCount = 16;
@@ -37,6 +38,7 @@ public class HSNotesGenerator : MonoBehaviour
         loop = 0;
         cardNum = BC.RhythmUseCard();
         levelList.Clear();
+        notesList.Clear();
         rCount = 16;
         CardRandom();
         flg = false;
@@ -55,11 +57,8 @@ public class HSNotesGenerator : MonoBehaviour
         {
             if (spawnCount >= measure)
             {
-                
                 loop++;
                 spawnCount = 0;
-
-                //num = 22;
             }
 
             // 時間カウント
@@ -78,7 +77,7 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[levelList[loop]]);
+                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[notesList[loop]]);
 
                 rCount--;
 
@@ -98,11 +97,12 @@ public class HSNotesGenerator : MonoBehaviour
     void CardRandom()
     {
         cardNum = BC.RhythmUseCard();
-        //for (int i = 0; i < BC.RhythmUseCard(); i++)
+        levelList = BC.RhythmLevel();
+
         for (int i = 0; i < cardNum; i++)
         {
-            random = Random.Range(0, 23);
-            levelList.Add(random);
+            random = ((levelList[i] - 1) * 16)  + Random.Range(1, 16);
+            notesList.Add(random);
         }
     }
 
@@ -112,6 +112,7 @@ public class HSNotesGenerator : MonoBehaviour
         spawnCount = 0;
         measure = 16;
         loop = 0;
+        notesList.Clear();
         levelList.Clear();
         rCount = 16;
     }
@@ -123,7 +124,7 @@ public class HSNotesGenerator : MonoBehaviour
 
     public List<int> Num()
     {
-        return levelList;
+        return notesList;
     }
 
     public int LoopNum()

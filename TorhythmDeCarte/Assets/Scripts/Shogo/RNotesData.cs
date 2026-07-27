@@ -20,6 +20,5 @@ namespace Assets.Scripts
         Binary1,
         Truenumber,
         NotesLevel,
-        LevelNum
     }
 }
