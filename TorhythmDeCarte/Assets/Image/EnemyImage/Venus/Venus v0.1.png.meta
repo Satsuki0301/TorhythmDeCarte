@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 26c8279cdf858b54195f179c9169d7e5
+guid: b65d3f50436bd0b42a31565e5ddbdf12
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2220586153520936733
-    second: skull.v0.0_0
+      213: 5837946778188825236
+    second: pixel-art(9)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: skull.v0.0_0
+      name: pixel-art(9)_0
       rect:
         serializedVersion: 2
-        x: 259
-        y: 319
-        width: 1542
-        height: 1002
+        x: 49
+        y: 0
+        width: 702
+        height: 981
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3e8cb3698a4ee21e0800000000000000
-      internalID: -2220586153520936733
+      spriteID: 492c49bf9ad840150800000000000000
+      internalID: 5837946778188825236
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      skull.v0.0_0: -2220586153520936733
+      pixel-art(9)_0: 5837946778188825236
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

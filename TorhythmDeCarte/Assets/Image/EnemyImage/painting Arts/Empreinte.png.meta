@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4b7eb7708c110fb4087180cfec67d17f
+guid: dea8a108e98e15c4ca925178f54b6ea8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2933739731234752730
-    second: Camem Soldier.v0.0_0
+      213: -7363934559187621860
+    second: ObserBule_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Camem Soldier.v0.0_0
+      name: ObserBule_0
       rect:
         serializedVersion: 2
-        x: 79
-        y: 179
-        width: 3822
-        height: 3162
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6277d4012434947d0800000000000000
-      internalID: -2933739731234752730
+      spriteID: c182662c88c0ec990800000000000000
+      internalID: -7363934559187621860
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Camem Soldier.v0.0_0: -2933739731234752730
+      ObserBule_0: -7363934559187621860
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
