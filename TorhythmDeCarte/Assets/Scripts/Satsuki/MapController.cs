@@ -159,7 +159,7 @@ public class MapController : MonoBehaviour
         }
         else
         {
-            Debug.Log("移動できなかったよ");
+            Debug.Log("移動できませんでした");
         }
     }
 
@@ -197,7 +197,7 @@ public class MapController : MonoBehaviour
         //ベクトルの長さや距離計算
         float distance = direction.magnitude;
 
-        //複雑な座標計算を経て線の長さや角度などを指定する
+        //座標計算を経て線の長さや角度などを指定する
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
         lineRect.anchoredPosition = start;

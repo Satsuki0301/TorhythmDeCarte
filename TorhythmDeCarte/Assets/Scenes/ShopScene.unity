@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -990,7 +990,7 @@ MonoBehaviour:
   - {fileID: 892242313}
   - {fileID: 375054553}
   - {fileID: 317994522}
-  allCardSprites:
+  allItemsSprites:
   - {fileID: -455235319690905860, guid: ee359e338a350fe4cae49ee7ce6ca6eb, type: 3}
   - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
@@ -1389,8 +1389,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1489,8 +1489,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u30B7\u30FC\u30F3\u3078"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 06aef8a16a5b16848ac97a60a4b77f2b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
