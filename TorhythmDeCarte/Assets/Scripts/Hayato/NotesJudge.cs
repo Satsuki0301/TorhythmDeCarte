@@ -55,6 +55,7 @@ public class NotesJudge : MonoBehaviour
         score = 0;
 
         maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
+        i++;
     }
 
     void Update()
@@ -86,19 +87,21 @@ public class NotesJudge : MonoBehaviour
             score = 0;
             ritsu = "0";
 
-            i++;
             maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
+            i++;
         }
 
         if (percentList.Count == NG.CardNum())
         {
+
+            Debug.Log(string.Join(",", percentList));
+
             // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
             BC.GetList(percentList);
             BC.BattleCameraActive();
             percentList.Clear();
+            NG.Reset();
         }
-
-        Debug.Log(string.Join(",", percentList));
 
     }
 

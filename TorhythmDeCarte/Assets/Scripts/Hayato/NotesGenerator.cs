@@ -15,8 +15,8 @@ public class HSNotesGenerator : MonoBehaviour
     private int random = 0;
 
     private float span = 0.125f;    // 生成速度
-    private float delta = 0;        // 時間カウントの初期化
-    private int spawnCount = 0;     // ノーツの生成数の初期化
+    private float delta;        // 時間カウントの初期化
+    private int spawnCount;     // ノーツの生成数の初期化
 
     private int measure;       // 最大生成個数16個の定数
 
@@ -30,14 +30,14 @@ public class HSNotesGenerator : MonoBehaviour
 
     void Start()
     {
-        loop = 0;
-        // カードを何枚使ったか
-
+        delta = 0;
+        spawnCount = 0;
         measure = 16;
-
+        loop = 0;
         cardNum = BC.RhythmUseCard();
+        levelList.Clear();
+        rCount = 16;
         CardRandom();
-
     }
 
     void Update()
@@ -95,6 +95,18 @@ public class HSNotesGenerator : MonoBehaviour
             random = Random.Range(0, 23);
             levelList.Add(random);
         }
+    }
+
+    public void Reset()
+    {
+        delta = 0;
+        spawnCount = 0;
+        measure = 16;
+        loop = 0;
+        cardNum = BC.RhythmUseCard();
+        levelList.Clear();
+        rCount = 16;
+        CardRandom();
     }
 
     public List<int> Num()
