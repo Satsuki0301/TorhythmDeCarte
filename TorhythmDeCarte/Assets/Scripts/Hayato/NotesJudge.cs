@@ -53,16 +53,44 @@ public class NotesJudge : MonoBehaviour
         //}
 
         score = 0;
-
-        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
-        i++;
     }
 
     void Update()
     {
-
         notes = GameObject.Find("notes(Clone)");
-        
+        maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
+
+        if (click + DB.DeleteCnt() == maxSpawn)
+        {
+            percentList.Add((int)Mathf.Round(percent / 10));
+            DB.DeleteCntReset();
+            click = 0;
+            score = 0;
+            ritsu = "0";
+            i++;
+        }
+
+        if (percentList.Count == NG.CardNum())
+        {
+
+            Debug.Log(string.Join(",", percentList));
+
+            // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
+            BC.GetList(percentList);
+            BC.BattleCameraActive();
+            percentList.Clear();
+            NG.Reset();
+
+            DB.DeleteCntReset();
+            click = 0;
+            score = 0;
+            ritsu = "0";
+            PGBM.text = "";
+
+            NG.Flag();
+
+            i = 0;
+        }
 
         // スペースキー / マウス左クリック / マウス右クリックを押すと
         if (Keyboard.current.spaceKey.wasPressedThisFrame || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
@@ -78,31 +106,6 @@ public class NotesJudge : MonoBehaviour
                 Debug.LogError(e);
             }
         }
-
-        if (click + DB.DeleteCnt() == maxSpawn)
-        {
-            percentList.Add((int)Mathf.Round(percent / 10));
-            DB.DeleteCntReset();
-            click = 0;
-            score = 0;
-            ritsu = "0";
-
-            maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
-            i++;
-        }
-
-        if (percentList.Count == NG.CardNum())
-        {
-
-            Debug.Log(string.Join(",", percentList));
-
-            // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
-            BC.GetList(percentList);
-            BC.BattleCameraActive();
-            percentList.Clear();
-            NG.Reset();
-        }
-
     }
 
     public int MaxSpawn()
