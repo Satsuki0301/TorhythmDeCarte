@@ -9,12 +9,16 @@ using System.Collections;
 public class CardData
 {
   [SerializeField]
-  string cardid;
-  public string Cardid { get {return cardid; } set { this.cardid = value;} }
+  int cardid;
+  public int Cardid { get {return cardid; } set { this.cardid = value;} }
   
   [SerializeField]
   string cardtype;
   public string Cardtype { get {return cardtype; } set { this.cardtype = value;} }
+  
+  [SerializeField]
+  string subtype;
+  public string Subtype { get {return subtype; } set { this.subtype = value;} }
   
   [SerializeField]
   int rhythmlevel;

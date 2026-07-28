@@ -31,6 +31,10 @@ public class BattleContollre : MonoBehaviour
     //敵の生成に必要な変数
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
+    [SerializeField] private GameObject enemyAreaMax;
+    [SerializeField] private GameObject enemyAreaMin;
+
+    private GameObject[,] attackEnemyList;  
 
     //rhythmゲームに渡す変数
     private List<int> maxPowerCards = new List<int>();
@@ -90,14 +94,37 @@ public class BattleContollre : MonoBehaviour
     /*呼び出し用(public)*/
     /*CardControllerが呼び出す関数*/
     //このターンに使ったカードの情報をリストに保存
-    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
+    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject enemyObj ,GameObject cardObj)
     {
+        
         playerController.CostDecrease(cost);
         maxPowerCards.Add(maxPower);
         minPowerCards.Add(minPower);
         levelCards.Add(level);
+        attackEnemyList[useCardCount, 0] = enemyObj;
+        for(int i = 1; i < enemyObjList.Count; i++)
+        {
+            attackEnemyList[useCardCount, i] = null;
+        }
         handController.MyListPosition(cardObj);
         useCardCount++;
+
+    }
+
+    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
+    {
+        
+        playerController.CostDecrease(cost);
+        maxPowerCards.Add(maxPower);
+        minPowerCards.Add(minPower);
+        levelCards.Add(level);
+        for(int i = 0; i < enemyObjList.Count; i++)
+        {
+            attackEnemyList[useCardCount, i] = enemyObjList[i];
+        }
+        handController.MyListPosition(cardObj);
+        useCardCount++;
+
     }
 
     //カードタイプの変換
@@ -133,9 +160,9 @@ public class BattleContollre : MonoBehaviour
         playerController.DefenseUp(defense);
     }
 
-    public void MenuActive(int maxpower, int minpower)
+    public void MenuActive(int level, string SType)
     {
-        textController.MenuSet(maxpower, minpower);
+        textController.MenuSet(level, SType);
     }
 
     public void MenuActive(string effect)
@@ -301,52 +328,20 @@ public class BattleContollre : MonoBehaviour
     private void EnemyGenerate()
     {
         //int s = Random.Range(1,4);
-        int s = 1;
-
+        int s = 3;
+        attackEnemyList = new GameObject[8, s];
         float spacing = Mathf.Max(0.5f, baseSpacing - (s * 0.1f));
 
-        for (int i = 0; i < s; i++)
+        for (int i = 1; i <= s; i++)
         {
-            Vector3 pos = new Vector3(i * spacing, enemyArea.transform.position.y, 0);
+            Vector3 pos = new Vector3(
+                (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * i + enemyAreaMin.transform.position.x
+                , enemyArea.transform.position.y
+                , 0);
             Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
+            enemyController.SetTextOffsetY((i - 1) * 30f);
         }
-            //if(s == 1)
-            //{
-            //    GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-            //    enemyControllers.Add(enemy.GetComponent<EnemyController>());
-            //    enemyControllers[enemyControllers.Count - 1].StartSet(this);
-            //    enemyObjList.Add(enemy);
-            //    Debug.Log("敵が死んだので生成");
-            //}else if(s == 2)
-            //{
-            //    for (int i = 0; i < s; i++)
-            //    {
-            //        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-            //        enemyControllers.Add(enemy.GetComponent<EnemyController>());
-            //        enemyControllers[enemyControllers.Count - 1].StartSet(this);
-            //        enemyObjList.Add(enemy);
-            //        enemyObjList[i].transform.localPosition = new Vector3(-3f + 3 * i, 0f, 0.0f);
-            //        Debug.Log("敵が死んだので生成");
-            //    }
-
-            //}else if(s == 3)
-            //{
-            //    for (int i = 0; i < s; i++)
-            //    {
-            //        GameObject enemy = Instantiate(enemyObj, enemyArea.transform.position, Quaternion.identity, enemyArea.transform);
-            //        enemyControllers.Add(enemy.GetComponent<EnemyController>());
-            //        enemyControllers[enemyControllers.Count - 1].StartSet(this);
-            //        enemyObjList.Add(enemy);
-            //        enemyObjList[i].transform.localPosition = new Vector3(-6f + 3 * i, 0f, 0.0f);
-            //        Debug.Log("敵が死んだので生成");
-            //    }
-            //}
-            //else
-            //{
-            //    Debug.Log("エラー");
-            //}
-
-        }
+    }
 
     //このターンに使ったカードの情報をリセット
     private void UseCardReset()

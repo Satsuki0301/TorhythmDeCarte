@@ -4,6 +4,7 @@ namespace Assets.Scripts
     {
        CardId,
        CardType,
+       SubType,
        RhythmLevel,
        MaxAttack,
        MinAttack,
