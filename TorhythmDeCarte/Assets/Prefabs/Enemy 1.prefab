@@ -48,7 +48,7 @@ Canvas:
   m_GameObject: {fileID: 368377912966599515}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -150,7 +150,7 @@ Canvas:
   m_GameObject: {fileID: 691009088153705881}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -230,7 +230,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1072028843496374193}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -238,7 +238,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 450, y: 215}
+  m_AnchoredPosition: {x: 450, y: 395}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1681159921657816102
@@ -451,6 +451,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_EnemyController
   enemyHpUI: {fileID: 7200849358980729889}
   enemyHpText: {fileID: 3146288955730397629}
+  textRect: {fileID: 3025000571504057800}
+  offset: {x: 50, y: 50}
   enemyData: {fileID: 11400000, guid: 9365054940aeedb43afda57025acb541, type: 2}
   my: {fileID: 6038761947843195459}
   spriteList:
@@ -468,6 +470,7 @@ MonoBehaviour:
   - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
   - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
   enemyNameText: {fileID: 6567058030189990605}
+  mainCam: {fileID: 0}
   spriteName: Bslime
 --- !u!61 &6281175666413536177
 BoxCollider2D:
@@ -620,7 +623,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 3076905950727818528}
   m_HandleRect: {fileID: 0}
@@ -658,7 +661,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3281075189244458820}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -813,7 +816,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4682440595518364712}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &512004297596526396
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -870,7 +873,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7873360523582931300}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -943,7 +946,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7909015123121290555}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

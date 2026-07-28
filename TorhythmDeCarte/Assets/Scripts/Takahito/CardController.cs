@@ -16,6 +16,7 @@ public class CardController : MonoBehaviour
     //カード位置の保存変数
     private Vector3 offset;
     private bool isDragging = false;
+    private GameObject obj;
     private Vector3 pos;
 
 
@@ -26,7 +27,8 @@ public class CardController : MonoBehaviour
     private int maxPower = 0;
     private int minPower = 0;
     private int level = 0;
-    private string Type = "";
+    private string AType = "";
+    private string SType = "";
     private const string Ptag = "player";
     private const string Etag = "enemy";
     
@@ -51,6 +53,9 @@ public class CardController : MonoBehaviour
     private const float invokeDelay = 0.5f;
     private const string cardTypeATK = "ATK";
     private const string cardTypeDEF = "DEF";
+    private const string cardSubTypeAll = "All";
+    private const string cardSubTypeSingle = "Single";
+    private const string cardSubTypeDouble = "Double";
     private const string scriptName = "CardArrangeCards";
     private const float test = 0.5f;
 
@@ -61,8 +66,9 @@ public class CardController : MonoBehaviour
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
         level = cardData.dataArray[s].Rhythmlevel;
-        Type = cardData.dataArray[s].Cardtype;
-        CardType(Type);
+        AType = cardData.dataArray[s].Cardtype;
+        SType = cardData.dataArray[s].Subtype;
+        CardType(AType);
     }
 
     public void StartSet(BattleContollre battleController)
@@ -79,7 +85,7 @@ public class CardController : MonoBehaviour
     private void OnMouseEnter()
     {
         this.transform.localPosition = new Vector3(pos.x, pos.y+test,pos.z);
-        battleController.MenuActive(maxPower, minPower);
+        battleController.MenuActive(level,SType);
     }
 
     //マウスが離れたらもとに戻す
@@ -98,7 +104,7 @@ public class CardController : MonoBehaviour
             //カードの種類がATKで、カードチェンジが可能な場合はカードを変更する
             if (battleController.IsChangeCard())
             {
-                if (Type == cardTypeATK)
+                if (AType == cardTypeATK)
                 {
                     ChangeCardImage();
                     battleController.BackChangeCard();
@@ -140,17 +146,27 @@ public class CardController : MonoBehaviour
         if (isEnter && CostCheck())
         {
             //プレイヤーにカードを使用
-            if(Ptag == tagName && Type == cardTypeDEF)
+            if(Ptag == tagName && AType == cardTypeDEF)
             {
                 Debug.Log("バフ");
-                AttackCardUse();
+                AttackCardUse(obj);
                 DefenseUp();
                 CardDestroy();
             //敵にカードを使用
-            }else if(Etag == tagName && Type == cardTypeATK)
+            }else if(Etag == tagName && AType == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                AttackCardUse();
+                if(SType == cardSubTypeAll)
+                {
+                    AttackCardUse();
+                }else if(SType == cardSubTypeSingle || SType == cardSubTypeDouble)
+                {
+                    AttackCardUse(obj);
+                }
+                else
+                {
+                    Debug.Log("エラー");
+                }
                 CardDestroy();
             }
             //エラー
@@ -172,6 +188,8 @@ public class CardController : MonoBehaviour
         isEnter = true;
         //当たったオブジェクトのタグを取得
         tagName = collision.gameObject.tag;
+        obj = collision.gameObject;
+        
     }
 
     //カードがキャラクターから離れた時
@@ -188,6 +206,13 @@ public class CardController : MonoBehaviour
         return battleController.CostChack();
     }
 
+    //コスト使用 カードの使用
+    private void AttackCardUse(GameObject Obj)
+    {
+        //battleControllerのスクリプト呼び出し
+        //アタックカードの値を渡す
+        battleController.CardUse(cost, maxPower, minPower, level, obj ,this.gameObject);
+    }
     //コスト使用 カードの使用
     private void AttackCardUse()
     {
@@ -211,9 +236,9 @@ public class CardController : MonoBehaviour
     //カード削除
     private void CardDestroy()
     {
-        if (Type == cardTypeDEF)
+        if (AType == cardTypeDEF)
         {
-            Type = cardTypeATK;
+            AType = cardTypeATK;
         }
         Destroy(this.gameObject);
     }
@@ -244,16 +269,16 @@ public class CardController : MonoBehaviour
     }
     private void ChangeCardImage()
     {
-        if(this.Type == cardTypeATK)
+        if(this.AType == cardTypeATK)
         {
-            this.Type = cardTypeDEF;
+            this.AType = cardTypeDEF;
             substrateSR.sprite = substrateSprite[1];
             Invoke(scriptName, invokeDelay);
             return;
         }
-        else if(this.Type == cardTypeDEF)
+        else if(this.AType == cardTypeDEF)
         {
-            this.Type = cardTypeATK;
+            this.AType = cardTypeATK;
             substrateSR.sprite = substrateSprite[0];
             Invoke(scriptName, invokeDelay);
             return;

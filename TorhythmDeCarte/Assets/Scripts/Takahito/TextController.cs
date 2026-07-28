@@ -118,10 +118,10 @@ public class TextController : MonoBehaviour
         Invoke("MessageTextReset", useCardtime);
     }
 
-    public void MenuSet(int maxpower, int minpower)
+    public void MenuSet(int level, string SType)
     {
         menu.SetActive(true);
-        menuText.text = "max" + maxpower +"min" +minpower;
+        menuText.text = "level" + level + "Type" + SType;
     }
 
     public void MenuSet(string Effect)
