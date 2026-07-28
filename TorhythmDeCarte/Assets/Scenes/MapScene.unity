@@ -527,6 +527,9 @@ MonoBehaviour:
   playerIcon: {fileID: 1445270466}
   linePrefab: {fileID: 5312263919952738587, guid: 8aceaf3271547cc4dbc924fee8258228, type: 3}
   lineParent: {fileID: 1026667732}
+  floorCount: 6
+  minNodesPerFloor: 2
+  maxNodesPerFloor: 3
 --- !u!1 &1026667731
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +599,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -160}
+  m_AnchoredPosition: {x: -300, y: 0}
   m_SizeDelta: {x: 40, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1445270467

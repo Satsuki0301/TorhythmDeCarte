@@ -953,7 +953,7 @@ GameObject:
   - component: {fileID: 640136257}
   - component: {fileID: 640136258}
   m_Layer: 0
-  m_Name: ShopController
+  m_Name: ShopSceneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

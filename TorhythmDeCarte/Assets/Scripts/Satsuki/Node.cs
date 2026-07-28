@@ -9,10 +9,10 @@ public class Node : MonoBehaviour
     //アタッチされたオブジェクトが持つ値
     public int id;
     public Vector2 nodePosition;
-    private MapController.NodeType nodeType;
+    private MapSceneController.NodeType nodeType;
 
     //スクリプト
-    private MapController mapController;
+    private MapSceneController mapController;
 
     //ノードのImageコンポーネント
     [SerializeField] private Image nodeImage;
@@ -29,7 +29,7 @@ public class Node : MonoBehaviour
     /// </summary>
     /// <param name="nodeData">ノードのデータ(個別で定義)</param>
     /// <param name="controller">マップの操作スクリプト</param>
-    public void Initialize(MapController.NodeData nodeData, MapController controller)
+    public void Initialize(MapSceneController.NodeData nodeData, MapSceneController controller)
     {
         //ノードのID
         id = nodeData.id;
@@ -68,27 +68,27 @@ public class Node : MonoBehaviour
         switch (nodeType)
         {
             //スタート地点
-            case MapController.NodeType.Title:
+            case MapSceneController.NodeType.Title:
                 nodeImage.sprite = titleSprite;
                 break;
 
             //戦闘
-            case MapController.NodeType.Battle:
+            case MapSceneController.NodeType.Battle:
                 nodeImage.sprite = battleSprite;
                 break;
 
             //ショップ
-            case MapController.NodeType.Shop:
+            case MapSceneController.NodeType.Shop:
                 nodeImage.sprite = shopSprite;
                 break;
 
             //エリート
-            case MapController.NodeType.Elite:
+            case MapSceneController.NodeType.Elite:
                 nodeImage.sprite = eliteSprite;
                 break;
 
             //クリア
-            case MapController.NodeType.Clear:
+            case MapSceneController.NodeType.Clear:
                 nodeImage.sprite = clearSprite;
                 break;
         }

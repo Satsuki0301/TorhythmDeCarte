@@ -10,7 +10,7 @@ public class RunManager : MonoBehaviour
 
     public int CurrentNodeId = 0;
 
-    public List<MapController.NodeData> MapData = new();
+    public List<MapSceneController.NodeData> MapData = new();
 
     public Vector2 PlayerIconPosition = new Vector2(-300, 0);
 
@@ -37,6 +37,8 @@ public class RunManager : MonoBehaviour
     /// </summary>
     public void InitializeRun()
     {
+        Debug.Log("‚¢‚ë‚ñ‚Èƒf[ƒ^‚ª‰Šú‰»‚³‚ê‚Ü‚µ‚½");
+
         CurrentNodeId = 0;
         MapData.Clear();
         PlayerIconPosition = new Vector2(-300, 0);

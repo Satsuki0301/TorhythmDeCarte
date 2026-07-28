@@ -5,7 +5,7 @@ using System.Linq;
 /// <summary>
 /// ショップシーンをコントロールする
 /// </summary>
-public class ShopController : MonoBehaviour
+public class ShopSceneController : MonoBehaviour
 {
     //取得するアイテムの枚数
     private const int itemsQuantity = 3;
