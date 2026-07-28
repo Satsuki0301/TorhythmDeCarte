@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class BarSetting : MonoBehaviour
@@ -5,6 +6,8 @@ public class BarSetting : MonoBehaviour
     Rigidbody2D rigid2D;
 
     [SerializeField] private NotesJudge JU;
+
+    [SerializeField] TextMeshProUGUI PGBM;
 
     [SerializeField] protected GameObject notes;
     private int deleteCnt = 0;
@@ -15,6 +18,10 @@ public class BarSetting : MonoBehaviour
         rigid2D = GetComponent<Rigidbody2D>();
         notes = GameObject.Find("notes(Clone)");
         Destroy(notes.gameObject);
+
+        PGBM.color = new Color(255, 0, 0); // red
+        PGBM.text = "miss";
+
         deleteCnt++;
     }
 

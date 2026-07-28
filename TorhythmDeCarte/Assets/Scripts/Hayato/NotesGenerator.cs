@@ -11,7 +11,6 @@ public class HSNotesGenerator : MonoBehaviour
 
     [SerializeField] private BattleContollre BC;
 
-    //private int num = 0;
     private int random = 0;
 
     private float span = 0.125f;    // ê∂ê¨ë¨ìx

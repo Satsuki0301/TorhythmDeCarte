@@ -30,21 +30,26 @@ public class NotesJudge : MonoBehaviour
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 0;
 
+    private float rhythmSpan = 2.0f;    // リズムが終わってから余裕を持たせる
+    private float rhythmDelta;        　// 時間カウント
+
+    private float PGBMSpan = 0.4f;      // PGBMの表記を時間で消す
+    private float PGBMDelta;
+
     private float percent = 0;
     private int score = 0;      // ノーツを叩けた精度 を初期化
+    private string ritsu;
     private int maxSpawn;       // 叩くノーツがいくつあるか
-    string ritsu = "";
 
     int click = 0;
 
-    private List<int> percentList = new List<int>();
-
+    private List<int> percentList = new List<int>();    // ダメージを確定させるための率の配列
 
     void Start()
     {
         rigid2D = GetComponent<Rigidbody2D>();
         judge = GameObject.Find("judge2");
-
+        COMBO.text = "<mark=#FFFFFF padding=\"30, 30, 1.5, 1.5\">";
         score = 0;
     }
 
@@ -59,7 +64,8 @@ public class NotesJudge : MonoBehaviour
         
         if (click + DB.DeleteCnt() == maxSpawn)
         {
-            percentList.Add((int)Mathf.Round(percent / 10));
+            percentList.Add((int)percent);
+            COMBO.text += percent + "%  ";
             DB.DeleteCntReset();
             click = 0;
             score = 0;
@@ -69,25 +75,43 @@ public class NotesJudge : MonoBehaviour
 
         if (percentList.Count == NG.CardNum())
         {
+            this.rhythmDelta += Time.deltaTime;
 
-            Debug.Log(string.Join(",", percentList));
+            if (this.rhythmDelta > this.rhythmSpan)
+            {
+                this.rhythmDelta = 0f;
 
-            // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
-            BC.GetList(percentList);
-            BC.BattleCameraActive();
-            percentList.Clear();
-            NG.Reset();
+                // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
+                BC.GetList(percentList);
+                BC.BattleCameraActive();
+                percentList.Clear();
+                NG.Reset();
 
-            DB.DeleteCntReset();
-            click = 0;
-            score = 0;
-            percent = 0;
-            COMBO.text = "";
-            PGBM.text = "";
+                DB.DeleteCntReset();
+                click = 0;
+                score = 0;
+                percent = 0;
+                COMBO.text = "<mark=#FFFFFF padding=\"30, 30, 1.5, 1.5\">";
+                PGBM.text = "";
 
-            NG.Flag();
+                NG.Flag();
 
-            i = 0;
+                i = 0;
+
+            }
+
+        }
+
+        if (PGBM.text != "")
+        {
+            this.PGBMDelta += Time.deltaTime;
+
+            if (this.PGBMDelta > this.PGBMSpan)
+            {
+                this.PGBMDelta = 0f;
+                PGBM.text = "";
+            }
+
         }
 
         // スペースキー / マウス左クリック / マウス右クリックを押すと
@@ -124,32 +148,32 @@ public class NotesJudge : MonoBehaviour
             {
                 case < 0.1f:
                     // 100%
+                    PGBM.color = new Color(255, 255, 0); // yellow
                     PGBM.text = "perfect";
-                    PGBM.color = new Color(255, 255, 0);
                     score += 1000;
                     break;
                 case < 0.2f:
                     // 75%
+                    PGBM.color = new Color(0, 255, 0); // green
                     PGBM.text = "great";
-                    PGBM.color = new Color(255, 165, 0);
                     score += 750;
                     break;
                 case < 0.3f:
                     // 50%
+                    PGBM.color = new Color(255, 0, 255); // purple
                     PGBM.text = "Good";
-                    PGBM.color = new Color(0, 0, 255);
                     score += 500;
                     break;
                 case < 0.4f:
                     // 25%
+                    PGBM.color = new Color(0, 0, 255); // blue
                     PGBM.text = "bad";
-                    PGBM.color = new Color(0, 0, 255);
                     score += 250;
                     break;
                 default:
                     // 0%
+                    PGBM.color = new Color(255, 0, 0); // red
                     PGBM.text = "miss";
-                    PGBM.color = new Color(255, 0, 0);
                     break;
             }
 
@@ -160,8 +184,8 @@ public class NotesJudge : MonoBehaviour
 
             // score ÷ maxSpawn でperfect率を出す。
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
-            percent = score / maxSpawn;
-            ritsu = Mathf.Round(percent / 10).ToString();
+            percent = Mathf.Round(score / maxSpawn / 10);
+
         }
     }
 }
