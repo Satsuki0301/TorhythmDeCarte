@@ -340,6 +340,7 @@ public class BattleContollre : MonoBehaviour
                 , 0);
             Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
             enemyController.SetTextOffsetY((i - 1) * 30f);
+            
         }
     }
 
