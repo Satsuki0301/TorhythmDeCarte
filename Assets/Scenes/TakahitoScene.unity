@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -256,6 +256,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 10905329}
   m_CullTransparentMesh: 1
+--- !u!1 &124084829
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 124084830}
+  m_Layer: 0
+  m_Name: EnemyAreaMin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &124084830
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124084829}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 831408534}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &133593433
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,8 +467,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ChangeCard
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -514,6 +545,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175987978}
   m_CullTransparentMesh: 1
+--- !u!1 &294426884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 294426885}
+  m_Layer: 0
+  m_Name: EnemyAreaMax
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &294426885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294426884}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 831408534}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &369917881
 GameObject:
   m_ObjectHideFlags: 0
@@ -934,6 +996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarSetting
   JU: {fileID: 1614001980}
+  PGBM: {fileID: 0}
   notes: {fileID: 0}
 --- !u!1 &464773882
 GameObject:
@@ -1931,7 +1994,9 @@ Transform:
   m_LocalPosition: {x: 5, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 294426885}
+  - {fileID: 124084830}
   m_Father: {fileID: 1536859462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &851569550
@@ -3119,9 +3184,10 @@ MonoBehaviour:
   rhythmCamera: {fileID: 806005311}
   turnButton: {fileID: 1747445602}
   deckLogButton: {fileID: 830949972}
-  backButton: {fileID: 133593435}
   enemyObj: {fileID: 2542658486115843384, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
   enemyArea: {fileID: 831408533}
+  enemyAreaMax: {fileID: 294426884}
+  enemyAreaMin: {fileID: 124084829}
   useCardCount: 0
 --- !u!4 &1245013446
 Transform:
@@ -4438,8 +4504,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30FC\u30F3\u7D42\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5078,8 +5144,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: <sprite=0>0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

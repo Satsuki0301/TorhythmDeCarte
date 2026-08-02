@@ -338,9 +338,11 @@ public class BattleContollre : MonoBehaviour
                 (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * i + enemyAreaMin.transform.position.x
                 , enemyArea.transform.position.y
                 , 0);
-            Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
-            enemyController.SetTextOffsetY((i - 1) * 30f);
-            
+            GameObject enemy = Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
+            EnemyController controller = enemy.GetComponent<EnemyController>();
+            controller.SetCanvasPosition((i - 1) * 30f);
+            //enemyController.SetTextOffsetY((i - 1) * 30f);
+
         }
     }
 
