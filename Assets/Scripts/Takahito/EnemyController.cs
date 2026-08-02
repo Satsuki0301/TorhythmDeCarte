@@ -30,7 +30,9 @@ public class EnemyController : MonoBehaviour
     //敵のHPバー
     [SerializeField] private Slider enemyHpUI;
     [SerializeField] private TextMeshProUGUI enemyHpText;
-    [SerializeField] private RectTransform textRect;
+    [SerializeField] private RectTransform nameRect;
+    [SerializeField] private Canvas nameCanvas;
+    [SerializeField] private Canvas hpCanvas;
     [SerializeField] private Vector2 offset;
 
     //敵のエクセルデータ
@@ -171,6 +173,11 @@ public class EnemyController : MonoBehaviour
                 GetProperty($"Attackpatternrate{i}").GetValue(enemyData.dataArray[s]));
         }
 
+        //enemyHpText.transform.SetParent(this.transform, false);
+        //enemyHpText.transform.localPosition = new Vector3(0, 2.0f, 0);
+        //enemyHpUI.transform.SetParent(this.transform, false);
+        //enemyHpUI.transform.localPosition = new Vector3(0, 2.0f, 0);
+
         //for (int i = 1; i <= s; i++)
         //{
         //    Vector3 pos = new Vector3(
@@ -202,11 +209,10 @@ public class EnemyController : MonoBehaviour
         //    , 0f);
     }
 
-    public void SetTextOffsetY(float offsetY)
+    public void SetCanvasPosition(float pos)
     {
-        Vector2 pos = textRect.anchoredPosition;
-        pos.y += offsetY;
-        textRect.anchoredPosition = pos;
+        nameCanvas.transform.localPosition = new Vector3(0, 15f, 0);
+        hpCanvas.transform.localPosition = new Vector3(0, -15f, 0);
     }
 
     //敵のHPの更新
