@@ -27,6 +27,7 @@ public class EnemyController : MonoBehaviour
 
     //ほかのスクリプト呼び出し
     private BattleContollre battleContollre;
+
     //敵のHPバー
     [SerializeField] private Slider enemyHpUI;
     [SerializeField] private TextMeshProUGUI enemyHpText;
@@ -44,18 +45,16 @@ public class EnemyController : MonoBehaviour
     private List<EnemySpriteList> enemySpriteList = new List<EnemySpriteList>();
     [SerializeField] private TextMeshProUGUI enemyNameText;
 
-
-    [SerializeField] Camera mainCam;
     //敵のステータス
     private string enemyName;
     private int enemyMaxHp; //HPバーに必要な最大値
     private int enemyHp; //HP
     private int enemyAttack; //攻撃力
-    private int enemyDefense;
+    private int enemyDefense; //防御
     [SerializeField] private string spriteName; //画像
-    private int attackPatterns = 0;
-    private List<String> attackPatternList = new List<string>();
-    private List<int> behaviorPatternrateList = new List<int>();
+    private int attackPatterns = 0; //敵の攻撃パターン数
+    private List<String> attackPatternList = new List<string>(); //攻撃パターンの種類
+    private List<int> behaviorPatternrateList = new List<int>(); //攻撃パターンの確率
 
     float test = 0;
 
@@ -172,41 +171,6 @@ public class EnemyController : MonoBehaviour
             behaviorPatternrateList.Add((int)enemyData.dataArray[0].GetType().
                 GetProperty($"Attackpatternrate{i}").GetValue(enemyData.dataArray[s]));
         }
-
-        //enemyHpText.transform.SetParent(this.transform, false);
-        //enemyHpText.transform.localPosition = new Vector3(0, 2.0f, 0);
-        //enemyHpUI.transform.SetParent(this.transform, false);
-        //enemyHpUI.transform.localPosition = new Vector3(0, 2.0f, 0);
-
-        //for (int i = 1; i <= s; i++)
-        //{
-        //    Vector3 pos = new Vector3(
-        //        (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * i + enemyAreaMin.transform.position.x
-        //        , enemyArea.transform.position.y
-        //        , 0);
-        //}
-
-        Debug.Log(my.transform.position.x);
-        //Vector2 pos = textRect.anchoredPosition;
-        //pos.y += offsetY;
-        //textRect.anchoredPosition = pos;
-
-        //enemyHpText.transform.position =
-        //    new Vector3(0
-        //    , 0
-        //    , 0f);
-        //enemyHpUI.transform.localPosition =
-        //    new Vector3(0
-        //    , 0
-        //    , 0f);
-        ////enemyHpText.transform.localPosition =
-        ////    new Vector3(my.transform.position.x
-        ////    , my.transform.position.y - 60
-        ////    , 0f);
-        //enemyNameText.transform.localPosition =
-        //    new Vector3(this.transform.position.x * 30
-        //    , 150f
-        //    , 0f);
     }
 
     public void SetCanvasPosition(float pos)
@@ -277,6 +241,7 @@ public class EnemyController : MonoBehaviour
 
     private void Attack()
     {
+        Debug.Log(enemyAttack);
         battleContollre.EnemyAttack(enemyAttack);
     }
 

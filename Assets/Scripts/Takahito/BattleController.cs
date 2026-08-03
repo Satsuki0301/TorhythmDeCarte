@@ -111,6 +111,7 @@ public class BattleContollre : MonoBehaviour
 
     }
 
+    //オーバーライド
     public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
     {
         
@@ -192,6 +193,8 @@ public class BattleContollre : MonoBehaviour
         }
     }
 
+
+    //敵が倒された時の削除処理
     public void EnemyDie(EnemyController enemy)
     {
         enemyObjList.Remove(enemy.gameObject);
@@ -211,7 +214,7 @@ public class BattleContollre : MonoBehaviour
     }
     /*EnemyControllerが呼び出す関数ここまで*/
 
-    //rhythmゲームが呼ぶ関数
+    /*rhythmゲームが呼ぶ関数*/
     public List<int> RhythmMaxPower()
     {
         return maxPowerCards;
@@ -232,6 +235,7 @@ public class BattleContollre : MonoBehaviour
         return useCardCount;
     }
 
+    //rhythmゲームの成功率をリストで受け取る
     public void GetList(List<int> getAttackList)
     {
         attackList = getAttackList;
@@ -240,7 +244,8 @@ public class BattleContollre : MonoBehaviour
             Debug.Log(attackList[i]);
         }
     }
-
+    
+    //リズムゲームが終わったらカメラをバトルに戻す
     public void BattleCameraActive()
     {
         //サブカメラを消す
@@ -250,6 +255,7 @@ public class BattleContollre : MonoBehaviour
 
         Back();
     }
+    /*ここまでrhythmゲームが呼ぶ関数*/
 
     /*playerControllerが呼び出す関数*/
     public void SetRelic(string relicName, string relicEffect)
@@ -295,10 +301,15 @@ public class BattleContollre : MonoBehaviour
         }
         else
         {
-            for (int i = 0; i < enemyControllers.Count; i++)
+
+            foreach (EnemyController controller in enemyControllers)
             {
-                enemyControllers[i].BehaviorPattern();
+                controller.BehaviorPattern();
             }
+            //for (int i = 0; i < enemyControllers.Count; i++)
+            //{
+            //    enemyControllers[i].BehaviorPattern();
+            //}
         }
         //コストリセット
         playerController.CostReset();
@@ -327,21 +338,28 @@ public class BattleContollre : MonoBehaviour
     //敵の生成
     private void EnemyGenerate()
     {
-        //int s = Random.Range(1,4);
-        int s = 3;
+        //敵の数をランダムで設定
+        int s = Random.Range(1,4);
+        //int s = 3;
+        //敵の数にお応じて配列の数変動
         attackEnemyList = new GameObject[8, s];
-        float spacing = Mathf.Max(0.5f, baseSpacing - (s * 0.1f));
 
+        //敵の数だけ繰り返す
         for (int i = 1; i <= s; i++)
         {
+            //生成位置を敵の数で変動
             Vector3 pos = new Vector3(
                 (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * i + enemyAreaMin.transform.position.x
                 , enemyArea.transform.position.y
                 , 0);
+            //生成
             GameObject enemy = Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
+            //enemycontrollerをリストに追加とbattleControllerを設定
             EnemyController controller = enemy.GetComponent<EnemyController>();
+            enemyControllers.Add(controller);
+            controller.StartSet(this);
+            //敵のCanvasの位置を設定
             controller.SetCanvasPosition((i - 1) * 30f);
-            //enemyController.SetTextOffsetY((i - 1) * 30f);
 
         }
     }
@@ -367,7 +385,8 @@ public class BattleContollre : MonoBehaviour
                 power = MathF.Round(power / 100);
                 power += minPowerCards[i];
                 Debug.Log(power);
-                enemyControllers[enemyControllers.Count - 1].HpDecrease((int)power);
+                EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
+                controller.HpDecrease((int)power);
             }
             else
             {
