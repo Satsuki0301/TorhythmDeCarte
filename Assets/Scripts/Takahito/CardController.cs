@@ -156,17 +156,18 @@ public class CardController : MonoBehaviour
             }else if(Etag == tagName && AType == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                if(SType == cardSubTypeAll)
-                {
-                    AttackCardUse();
-                }else if(SType == cardSubTypeSingle || SType == cardSubTypeDouble)
-                {
-                    AttackCardUse(obj);
-                }
-                else
-                {
-                    Debug.Log("エラー");
-                }
+                AttackCardUse(obj);
+                //if(SType == cardSubTypeAll)
+                //{
+                //    AttackCardUse();
+                //}else if(SType == cardSubTypeSingle || SType == cardSubTypeDouble)
+                //{
+                //    AttackCardUse(obj);
+                //}
+                //else
+                //{
+                //    Debug.Log("エラー");
+                //}
                 CardDestroy();
             }
             //エラー
@@ -189,6 +190,7 @@ public class CardController : MonoBehaviour
         //当たったオブジェクトのタグを取得
         tagName = collision.gameObject.tag;
         obj = collision.gameObject;
+        Debug.Log(collision.gameObject + "付いた");
         
     }
 
@@ -196,6 +198,9 @@ public class CardController : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         isEnter = false;
+        tagName = null;
+        obj = null;
+        Debug.Log("離れた");
     }
 
     /*自分用(private)*/
