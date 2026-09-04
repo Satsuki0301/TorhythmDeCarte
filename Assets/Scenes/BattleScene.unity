@@ -1757,8 +1757,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ChangeCard
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1894,8 +1894,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30FC\u30F3\u7D42\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2179,8 +2179,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30BF\u30A4\u30C8\u30EB\u306B\u623B\u308B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2538,8 +2538,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3892,8 +3892,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3909,7 +3909,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: a5d3bd6126a2157449dbdba3506e938f, type: 2}
+  m_spriteAsset: {fileID: 11400000, guid: 80ea8fbe90195bd42b383de4e762da81, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
@@ -4824,8 +4824,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4841,7 +4841,7 @@ MonoBehaviour:
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 11400000, guid: 19de09317c0f0254597d2ccd2b878666, type: 2}
+  m_spriteAsset: {fileID: 11400000, guid: b8d53e21100e02941b779d6f5190c8d3, type: 2}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
   m_TextStyleHashCode: -1183493901
