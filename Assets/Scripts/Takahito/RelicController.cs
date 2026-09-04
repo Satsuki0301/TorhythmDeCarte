@@ -3,7 +3,6 @@ using NUnit.Framework.Internal;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.PlayerSettings;
 
 public class RelicController : MonoBehaviour
 {

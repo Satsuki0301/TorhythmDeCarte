@@ -45,9 +45,13 @@ public class BattleContollre : MonoBehaviour
     //rhythmゲームからもらう変数
     private List<int> attackList = new List<int>();
 
+    //カードタイプ
+    private List<string> Atype = new List<string>();
+
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
     private float baseSpacing = 3.0f;
+    string attackType = "All";
 
 
     //テスト用
@@ -94,13 +98,14 @@ public class BattleContollre : MonoBehaviour
     /*呼び出し用(public)*/
     /*CardControllerが呼び出す関数*/
     //このターンに使ったカードの情報をリストに保存
-    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject enemyObj ,GameObject cardObj)
+    public void CardUse(int cost, int maxPower, int minPower, int level, string AType, GameObject enemyObj ,GameObject cardObj)
     {
         
         playerController.CostDecrease(cost);
         maxPowerCards.Add(maxPower);
         minPowerCards.Add(minPower);
         levelCards.Add(level);
+        Atype.Add(AType);
         attackEnemyList[useCardCount, 0] = enemyObj;
         for(int i = 1; i < enemyObjList.Count; i++)
         {
@@ -112,13 +117,14 @@ public class BattleContollre : MonoBehaviour
     }
 
     //オーバーライド
-    public void CardUse(int cost, int maxPower, int minPower, int level, GameObject cardObj)
+    public void CardUse(int cost, int maxPower, int minPower, int level, string AType, GameObject cardObj)
     {
         
         playerController.CostDecrease(cost);
         maxPowerCards.Add(maxPower);
         minPowerCards.Add(minPower);
         levelCards.Add(level);
+        Atype.Add(AType);
         for(int i = 0; i < enemyObjList.Count; i++)
         {
             attackEnemyList[useCardCount, i] = enemyObjList[i];
@@ -271,11 +277,13 @@ public class BattleContollre : MonoBehaviour
     {
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
-        //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
-        RhythmCameraActive();
-        
-        
-        
+        if(useCardCount <= 0)
+        {
+            //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
+            RhythmCameraActive();
+        }
+        //カードの使用がないならリズムをとばす
+        Back();
     }
 
     //後で実装
@@ -381,12 +389,29 @@ public class BattleContollre : MonoBehaviour
         {
             if (enemyControllers.Count > 0)
             {
-                power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                power = MathF.Round(power / 100);
-                power += minPowerCards[i];
-                Debug.Log(power);
-                EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
-                controller.HpDecrease((int)power);
+                if (Atype[useCardCount] == attackType)
+                {
+                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                    power = MathF.Round(power / 100);
+                    power += minPowerCards[i];
+                    Debug.Log(power);
+                    for(int j = 0; j < attackEnemyList.GetLength(i); j++)
+                    {
+                        EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
+                        controller.HpDecrease((int)power);
+                    }
+
+                }
+                else
+                {
+                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                    power = MathF.Round(power / 100);
+                    power += minPowerCards[i];
+                    Debug.Log(power);
+                    EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
+                    controller.HpDecrease((int)power);
+                }
+                
             }
             else
             {
