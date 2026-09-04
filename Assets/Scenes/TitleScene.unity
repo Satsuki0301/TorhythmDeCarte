@@ -360,8 +360,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u7D42\u4E86"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1286,6 +1286,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &568943676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 568943677}
+  m_Layer: 0
+  m_Name: fake
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &568943677
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568943676}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &598642919
 GameObject:
   m_ObjectHideFlags: 0
@@ -1599,8 +1630,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1827,8 +1858,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B9\u30BF\u30FC\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2603,8 +2634,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ~ Torhythm De Carte ~
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2869,8 +2900,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AE\u30E3\u30E9\u30EA\u30FC"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3204,8 +3235,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C8\u30EA\u30BA\u30E0\u30C9\u30A5\u30AB\u30EB\u30C8"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 293e7a042cf67314fb721ded8c822512, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3431,3 +3462,4 @@ SceneRoots:
   - {fileID: 1260188378}
   - {fileID: 1649770199}
   - {fileID: 1308026512}
+  - {fileID: 568943677}
