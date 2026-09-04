@@ -19,7 +19,7 @@ MonoBehaviour:
     cardtype: ATK
     subtype: Double
     rhythmlevel: 1
-    maxattack: 3
+    maxattack: 5
     minattack: 1
     cost: 1
     rarity: common
@@ -27,7 +27,7 @@ MonoBehaviour:
     cardtype: ATK
     subtype: All
     rhythmlevel: 1
-    maxattack: 3
+    maxattack: 5
     minattack: 1
     cost: 1
     rarity: common
@@ -35,15 +35,15 @@ MonoBehaviour:
     cardtype: ATK
     subtype: Single
     rhythmlevel: 1
-    maxattack: 3
-    minattack: 1
+    maxattack: 5
+    minattack: 3
     cost: 1
     rarity: common
   - cardid: 0
     cardtype: ATK
     subtype: Double
     rhythmlevel: 1
-    maxattack: 3
+    maxattack: 5
     minattack: 1
     cost: 1
     rarity: common
@@ -51,7 +51,7 @@ MonoBehaviour:
     cardtype: ATK
     subtype: All
     rhythmlevel: 1
-    maxattack: 3
+    maxattack: 5
     minattack: 1
     cost: 1
     rarity: common
@@ -59,7 +59,7 @@ MonoBehaviour:
     cardtype: ATK
     subtype: Single
     rhythmlevel: 1
-    maxattack: 3
+    maxattack: 5
     minattack: 1
     cost: 1
     rarity: common
@@ -264,24 +264,168 @@ MonoBehaviour:
     cost: 2
     rarity: common
   - cardid: 0
-    cardtype: 
-    subtype: 
+    cardtype: ATK
+    subtype: All
     rhythmlevel: 0
     maxattack: 0
     minattack: 0
     cost: 0
     rarity: 
   - cardid: 0
-    cardtype: 
-    subtype: 
+    cardtype: ATK
+    subtype: Single
     rhythmlevel: 0
     maxattack: 0
     minattack: 0
     cost: 0
     rarity: 
   - cardid: 0
-    cardtype: 
-    subtype: 
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: All
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Single
+    rhythmlevel: 0
+    maxattack: 0
+    minattack: 0
+    cost: 0
+    rarity: 
+  - cardid: 0
+    cardtype: ATK
+    subtype: Double
     rhythmlevel: 0
     maxattack: 0
     minattack: 0
