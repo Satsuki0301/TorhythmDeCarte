@@ -216,21 +216,21 @@ public class CardController : MonoBehaviour
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, obj ,this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, AType, obj ,this.gameObject);
     }
     //コスト使用 カードの使用
     private void AttackCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, AType, this.gameObject);
     }
 
     private void BuffCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //バフカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, AType, this.gameObject);
     }
 
     private void CardArrangeCards()

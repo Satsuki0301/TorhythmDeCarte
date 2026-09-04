@@ -76,14 +76,14 @@ public class TextController : MonoBehaviour
     public void PlayerHp(int HP)
     {
         this.playerHP = HP;
-        playerHPText.text = hpTemplateText + playerHP;
+        playerHPText.text = templateText + playerHP;
     }
 
     //防御の更新
     public void PlayerDefense(int defense)
     {
         this.playerDefense = defense;
-        playerDefenseText.text = defenseTemplateText + playerDefense;
+        playerDefenseText.text = templateText + playerDefense;
     }
 
     //コストの更新
@@ -97,7 +97,7 @@ public class TextController : MonoBehaviour
     public void GoldUp(int gl)
     {
         this.gold = gl;
-        goldText.text = goldTemplateText + gold;
+        goldText.text = templateText + gold;
     }
 
     public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount, BattleContollre battleContollre)
