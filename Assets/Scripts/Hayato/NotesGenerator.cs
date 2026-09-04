@@ -1,7 +1,9 @@
 using Assets.Scripts;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor.Tilemaps;
+#endif
 using UnityEngine;
 
 public class HSNotesGenerator : MonoBehaviour
@@ -100,7 +102,7 @@ public class HSNotesGenerator : MonoBehaviour
 
         for (int i = 0; i < cardNum; i++)
         {
-            random = ((levelList[i] - 1) * 16)  + Random.Range(1, 16);
+            random = ((levelList[i] - 1) * 16)  + Random.Range(1, 17);
             notesList.Add(random);
         }
     }
