@@ -453,25 +453,25 @@ MonoBehaviour:
   enemyHpText: {fileID: 3146288955730397629}
   nameRect: {fileID: 3025000571504057800}
   nameCanvas: {fileID: 5006712294933884013}
+  hpCanvas: {fileID: 0}
   offset: {x: 50, y: 50}
   enemyData: {fileID: 11400000, guid: 9365054940aeedb43afda57025acb541, type: 2}
   my: {fileID: 6038761947843195459}
   spriteList:
   - {fileID: 21300000, guid: 00c53f83c59e2274b97ffed62a4e39f2, type: 3}
   - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: 60671167894877319, guid: 33119a6f47f68e84ab54752aafe6c062, type: 3}
   - {fileID: -35195481091616883, guid: f2fbb7ba0e96daf40832bf01a1744547, type: 3}
   - {fileID: -3695428895892483098, guid: 2f1a373fdd027724f8a0081644a940c2, type: 3}
   - {fileID: -2582171284033179612, guid: 25ffa13eb13f02c4696d185d76d7c793, type: 3}
   - {fileID: -5196009022173943014, guid: 2433a715df436c44fac1ed0b100344b5, type: 3}
   - {fileID: -2209862079983438729, guid: f2d51f187d099d341b9f90662a98c776, type: 3}
   - {fileID: 21300000, guid: 833846921fc568449bdc2171a47ef6c8, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: -7363934559187621860, guid: dea8a108e98e15c4ca925178f54b6ea8, type: 3}
   - {fileID: 1517583279373190723, guid: acd2624bc3dd90d43a5f778681c49d31, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: -1462907866976831823, guid: 536f3d898d2c92f41bc106684c6a440f, type: 3}
+  - {fileID: 5837946778188825236, guid: b65d3f50436bd0b42a31565e5ddbdf12, type: 3}
   enemyNameText: {fileID: 6567058030189990605}
-  mainCam: {fileID: 0}
   spriteName: Bslime
 --- !u!61 &6281175666413536177
 BoxCollider2D:

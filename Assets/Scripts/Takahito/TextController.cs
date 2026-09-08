@@ -68,7 +68,7 @@ public class TextController : MonoBehaviour
         //playerHPText.spriteAsset = test;
         playerHPText.text = templateText + playerHP;
         playerDefenseText.text = templateText + playerDefense;
-        costText.text = cs.ToString();
+        costText.text = cs.ToString() + "/8";
         goldText.text = templateText + gold;
     }
 
@@ -90,7 +90,7 @@ public class TextController : MonoBehaviour
     public void PlayerCost(int cost)
     {
         this.cost = cost;
-        costText.text = cost.ToString();
+        costText.text = cost.ToString()+"/8";
     }
 
     //ゴールドの更新

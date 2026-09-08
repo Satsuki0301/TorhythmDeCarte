@@ -273,6 +273,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2051222828321905809
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2830570213455286284}
+  - component: {fileID: 1396049836795919616}
+  m_Layer: 7
+  m_Name: attack
+  m_TagString: card
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2830570213455286284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051222828321905809}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6138628363949537647}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1396049836795919616
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051222828321905809}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 6
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
 --- !u!1 &3252770113573379965
 GameObject:
   m_ObjectHideFlags: 0
@@ -487,6 +578,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2830570213455286284}
   - {fileID: 4460499875043267102}
   - {fileID: 1489274504885639108}
   - {fileID: 1987164591413353685}
@@ -612,9 +704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 389925921fa86a549ab63d6549898bf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::T_test
-  cardData: {fileID: 11400000, guid: a9800fac67b5f38489878e156c3e677e, type: 2}
-  menu: {fileID: 0}
-  menuText: {fileID: 0}
+  cardData: {fileID: 11400000, guid: 528bf9610c5d6ee4ab41d290d0d1605f, type: 2}
   costSprite:
   - {fileID: 0}
   - {fileID: -6692824936366989266, guid: d21d1d0fb90886642aa4970a6d108d47, type: 3}
@@ -669,6 +759,10 @@ MonoBehaviour:
   - {fileID: -8636917062310809659, guid: aa61cc4527cfab84ca83c6241cdd5962, type: 3}
   - {fileID: 1117613969929975941, guid: 30f2783e6e3ba8d44b58e1699957e296, type: 3}
   - {fileID: -921695915201812517, guid: c7463cadd161f104c8d4b26831ca4ebe, type: 3}
+  attackSprite:
+  - {fileID: -1876575632989397844, guid: 4b01e5cbea9215b48b09a8f68b1b7bb6, type: 3}
+  - {fileID: -3236675104909177313, guid: 3fbc0ff280620684ab38a30cfedc3130, type: 3}
+  - {fileID: 7441861488978599509, guid: be74a6c33398fe34c8e1471e0938c499, type: 3}
   substrateSprite:
   - {fileID: 8574915176529702039, guid: 2255022f01429db4e9e55b43a8f4e17f, type: 3}
   - {fileID: 2033583524629229619, guid: 501dc3e90a4a2e141ba723f1c34c1222, type: 3}
@@ -677,6 +771,7 @@ MonoBehaviour:
   damageMaxTenSR: {fileID: 5902213311342040336}
   damageMinOneSR: {fileID: 6297748520726226476}
   damageMinTenSR: {fileID: 5931371135458794316}
+  attackSR: {fileID: 1396049836795919616}
   substrateSR: {fileID: 7361989908265680352}
 --- !u!1 &6142240010359157756
 GameObject:

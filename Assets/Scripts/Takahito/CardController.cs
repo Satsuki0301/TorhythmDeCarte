@@ -39,6 +39,7 @@ public class CardController : MonoBehaviour
     [SerializeField] private Sprite[] damageMaxTenSprite = new Sprite[10];
     [SerializeField] private Sprite[] damageMinOneSprite = new Sprite[10];
     [SerializeField] private Sprite[] damageMinTenSprite = new Sprite[10];
+    [SerializeField] private Sprite[] attackSprite = new Sprite[3];
     [SerializeField] private Sprite[] substrateSprite = new Sprite[2];
 
     //各イラストのSpriteRenderer
@@ -47,6 +48,7 @@ public class CardController : MonoBehaviour
     [SerializeField] private SpriteRenderer damageMaxTenSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMinOneSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer damageMinTenSR = new SpriteRenderer();
+    [SerializeField] private SpriteRenderer attackSR = new SpriteRenderer();
     [SerializeField] private SpriteRenderer substrateSR = new SpriteRenderer();
 
     //固定数値,固定TypeName
@@ -272,6 +274,7 @@ public class CardController : MonoBehaviour
         MinOneSprite();
         MinTenSprite();
         CostSprite();
+        AttackSprite();
     }
     private void ChangeCardImage()
     {
@@ -366,6 +369,22 @@ public class CardController : MonoBehaviour
     private void CostSprite()
     {
         costSR.sprite = costSprite[cost];
+    }
+    private void AttackSprite()
+    {
+        switch (SType)
+        {
+            case cardSubTypeAll:
+                attackSR.sprite = attackSprite[0];
+                return;
+            case cardSubTypeDouble:
+                attackSR.sprite = attackSprite[1];
+                return;
+            case cardSubTypeSingle:
+                attackSR.sprite = attackSprite[2];
+                return;
+
+        }
     }
 
     /*テスト用*/

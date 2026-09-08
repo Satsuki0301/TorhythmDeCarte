@@ -271,8 +271,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -460,19 +460,18 @@ MonoBehaviour:
   spriteList:
   - {fileID: 21300000, guid: 00c53f83c59e2274b97ffed62a4e39f2, type: 3}
   - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: 60671167894877319, guid: 33119a6f47f68e84ab54752aafe6c062, type: 3}
   - {fileID: -35195481091616883, guid: f2fbb7ba0e96daf40832bf01a1744547, type: 3}
   - {fileID: -3695428895892483098, guid: 2f1a373fdd027724f8a0081644a940c2, type: 3}
   - {fileID: -2582171284033179612, guid: 25ffa13eb13f02c4696d185d76d7c793, type: 3}
   - {fileID: -5196009022173943014, guid: 2433a715df436c44fac1ed0b100344b5, type: 3}
   - {fileID: -2209862079983438729, guid: f2d51f187d099d341b9f90662a98c776, type: 3}
   - {fileID: 21300000, guid: 833846921fc568449bdc2171a47ef6c8, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: -7363934559187621860, guid: dea8a108e98e15c4ca925178f54b6ea8, type: 3}
   - {fileID: 1517583279373190723, guid: acd2624bc3dd90d43a5f778681c49d31, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
+  - {fileID: -1462907866976831823, guid: 536f3d898d2c92f41bc106684c6a440f, type: 3}
+  - {fileID: 5837946778188825236, guid: b65d3f50436bd0b42a31565e5ddbdf12, type: 3}
   enemyNameText: {fileID: 6567058030189990605}
-  mainCam: {fileID: 0}
   spriteName: Bslime
 --- !u!61 &6281175666413536177
 BoxCollider2D:
@@ -518,7 +517,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10, y: 10}
+  m_Size: {x: 10, y: 15}
   m_EdgeRadius: 0
 --- !u!50 &5195929006843033472
 Rigidbody2D:
@@ -704,8 +703,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: -160
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: d48d743219f8ab24c868af80ec2eb321, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
