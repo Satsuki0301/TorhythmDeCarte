@@ -103,7 +103,7 @@ public class HSNotesGenerator : MonoBehaviour
         for (int i = 0; i < cardNum; i++)
         {
             // excelのデータ量に応じて Random.Range(1, ?) の値を変える
-            random = ((levelList[i] - 1) * 16)  + Random.Range(1, 9);
+            random = ((levelList[i] - 1) * 8)  + Random.Range(1, 9);
             notesList.Add(random);
         }
     }
