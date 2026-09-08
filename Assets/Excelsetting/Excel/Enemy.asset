@@ -65,9 +65,9 @@ MonoBehaviour:
     test: 1
   - enemyid: E005
     enemyname: BlueCheese
-    hp: 20
-    attack: 5
-    debuff: 5
+    hp: 30
+    attack: 3
+    debuff: 25
     image: BlueCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -77,9 +77,9 @@ MonoBehaviour:
     test: 1
   - enemyid: E006
     enemyname: YellowCheese
-    hp: 20
-    attack: 5
-    debuff: 5
+    hp: 40
+    attack: 4
+    debuff: 10
     image: YellowCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -89,8 +89,8 @@ MonoBehaviour:
     test: 1
   - enemyid: E007
     enemyname: CamenSoldier
-    hp: 40
-    attack: 3
+    hp: 100
+    attack: 8
     debuff: 10
     image: CamenSoldier
     attackpatterns: 2
@@ -172,41 +172,41 @@ MonoBehaviour:
     attackpatternrate2: 100
     test: 1
   - enemyid: E014
-    enemyname: 
-    hp: 0
-    attack: 0
-    debuff: 0
-    image: 
-    attackpatterns: 0
-    attackpattern1: 
-    attackpatternrate1: 0
-    attackpattern2: 
-    attackpatternrate2: 0
-    test: 0
+    enemyname: Connaisseur
+    hp: 120
+    attack: 11
+    debuff: 15
+    image: Connaisseur
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
   - enemyid: E015
-    enemyname: 
-    hp: 0
-    attack: 0
-    debuff: 0
-    image: 
-    attackpatterns: 0
-    attackpattern1: 
-    attackpatternrate1: 0
-    attackpattern2: 
-    attackpatternrate2: 0
-    test: 0
+    enemyname: Roquepique
+    hp: 80
+    attack: 7
+    debuff: 50
+    image: Roquepique
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
   - enemyid: E016
-    enemyname: 
-    hp: 0
-    attack: 0
-    debuff: 0
-    image: 
-    attackpatterns: 0
-    attackpattern1: 
-    attackpatternrate1: 0
-    attackpattern2: 
-    attackpatternrate2: 0
-    test: 0
+    enemyname: Heraq
+    hp: 150
+    attack: 20
+    debuff: 25
+    image: Heraq
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
   - enemyid: E017
     enemyname: 
     hp: 0
