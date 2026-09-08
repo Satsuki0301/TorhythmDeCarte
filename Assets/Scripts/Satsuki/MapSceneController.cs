@@ -48,11 +48,11 @@ public class MapSceneController : MonoBehaviour
     //ノードが持つデータ
     public class NodeData
     {
-        public int id;
-        public int floor;
-        public NodeType nodeType;
-        public Vector2 nodePosition;
-        public List<int> nextNodeIds = new();
+        public int id;                          //ノードが持つ固有のID
+        public int floor;                       //ノードの階層
+        public NodeType nodeType;               //ノードの種類(戦闘、ショップなど)
+        public Vector2 nodePosition;            //ノードの座標
+        public List<int> nextNodeIds = new();   //現在のノードから進行可能なノードのID
     }
 
     //マップは一旦固定で行うため、仮データを作成
@@ -106,6 +106,7 @@ public class MapSceneController : MonoBehaviour
         //IDの割り振り用変数
         int nodeId = 0;
 
+        //フロアの階数分、for文を回す
         for (int floor = 0; floor < floorCount; floor++)
         {
             int nodeCount;
@@ -243,6 +244,7 @@ public class MapSceneController : MonoBehaviour
                 currentNode.nextNodeIds.Add(nextNode.id);
             }
 
+            //どこからも進行できないノードを進行可能にする
             EnsureAllNodesHaveConnection(currentFloor, nextFloor);
         }
     }

@@ -9,6 +9,9 @@ public class ClickToDelete : MonoBehaviour
     //シーン名称を受け取るための変数
     private string sceneName;
 
+    /// <summary>
+    /// シーン読み込み時に動作
+    /// </summary>
     private void Start()
     {
         //現在のシーン名称の取得
