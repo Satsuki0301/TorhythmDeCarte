@@ -40,7 +40,7 @@ public class NotesJudge : MonoBehaviour
 
     private float percent = 0;
     private int score = 0;      // ノーツを叩けた精度 を初期化
-    private string ritsu;
+    //private string ritsu;
     private int maxSpawn;       // 叩くノーツがいくつあるか
 
     int click = 0;
@@ -115,6 +115,24 @@ public class NotesJudge : MonoBehaviour
             }
 
         }
+
+        /*
+        private float 任意の名前span = 遅らせたい時間;
+        private float 任意の名前delta;
+        
+        if (遅らせたい処理に入る条件)
+        {
+             this.任意の名前delta += Time.deltaTime;
+             
+             if (this.任意の名前delta > this.任意の名前span)
+             {
+                 this.任意の名前delta = 0f;
+                 
+                 [処理]
+                 
+             }
+        }
+         */
 
         // スペースキー / マウス左クリック / マウス右クリックを押すと
         if (Keyboard.current.spaceKey.wasPressedThisFrame || Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
