@@ -156,18 +156,19 @@ public class CardController : MonoBehaviour
             }else if(Etag == tagName && AType == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                AttackCardUse(obj);
-                //if(SType == cardSubTypeAll)
-                //{
-                //    AttackCardUse();
-                //}else if(SType == cardSubTypeSingle || SType == cardSubTypeDouble)
-                //{
-                //    AttackCardUse(obj);
-                //}
-                //else
-                //{
-                //    Debug.Log("エラー");
-                //}
+                //AttackCardUse(obj);
+                if (SType == cardSubTypeAll)
+                {
+                    AttackCardUse();
+                }
+                else if (SType == cardSubTypeSingle || SType == cardSubTypeDouble)
+                {
+                    AttackCardUse(obj);
+                }
+                else
+                {
+                    Debug.Log("エラー");
+                }
                 CardDestroy();
             }
             //エラー
@@ -216,21 +217,21 @@ public class CardController : MonoBehaviour
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, AType, obj ,this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, SType, obj ,this.gameObject);
     }
     //コスト使用 カードの使用
     private void AttackCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, AType, this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, SType, this.gameObject);
     }
 
     private void BuffCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //バフカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, AType, this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, SType, this.gameObject);
     }
 
     private void CardArrangeCards()

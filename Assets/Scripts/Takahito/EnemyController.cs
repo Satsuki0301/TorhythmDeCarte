@@ -129,12 +129,12 @@ public class EnemyController : MonoBehaviour
     {
         this.enemyHp -= damage;
         EnemyHp(enemyHp);
+        Debug.Log(enemyHp);
         //HP‚ª0ˆÈ‰º‚Ì‚Æ‚«‚Í“G‚ğíœ
         if (enemyHp <= 0)
         {
             battleContollre.EnemyDie(this);
             GoldDrop();
-            battleContollre.RelicDrop(RelicDrop());
             Destroy(this.gameObject);
         }
     }
@@ -241,7 +241,6 @@ public class EnemyController : MonoBehaviour
 
     private void Attack()
     {
-        Debug.Log(enemyAttack);
         battleContollre.EnemyAttack(enemyAttack);
     }
 
