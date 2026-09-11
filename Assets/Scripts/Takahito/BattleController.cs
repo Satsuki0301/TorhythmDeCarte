@@ -7,6 +7,24 @@ using UnityEngine.UI;
 using UnityEngine.XR;
 using Random = UnityEngine.Random;
 
+/*
+        private float 任意の名前span = 遅らせたい時間;
+        private float 任意の名前delta;
+        
+        if (遅らせたい処理に入る条件)
+        {
+             this.任意の名前delta += Time.deltaTime;
+             
+             if (this.任意の名前delta > this.任意の名前span)
+             {
+                 this.任意の名前delta = 0f;
+                 
+                 [処理]
+                 
+             }
+        }
+         */
+
 public class BattleContollre : MonoBehaviour
 {
 
@@ -26,8 +44,6 @@ public class BattleContollre : MonoBehaviour
     //ターン終了ボタン
     [SerializeField] private Button turnButton;
     [SerializeField] private Button deckLogButton;
-    //[SerializeField] private Button backButton;
-
     //敵の生成に必要な変数
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
@@ -51,12 +67,17 @@ public class BattleContollre : MonoBehaviour
 
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
+
+    //固定値
     private float baseSpacing = 3.0f;
     string STypeAll = "All";
     string STypeSingle = "Single";
     string STypeDouble = "Double";
     string ATypeATK = "ATK";
     string ATypeDEF = "DEF";
+    private float delaySpan = 1f;
+    private float delayDelta;
+    private bool delayFlag = false;
 
 
     //テスト用
@@ -69,9 +90,6 @@ public class BattleContollre : MonoBehaviour
     {
         //ボタンのイベントリスナー
         turnButton.onClick.AddListener(TurnManagement);
-        //今はない
-        //deckLogButton.onClick.AddListener(DeckLogList);
-        //backButton.onClick.AddListener(Back);
 
         //敵を生成
         EnemyGenerate();
@@ -81,11 +99,12 @@ public class BattleContollre : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (delayFlag)
+        {
+            this.delayDelta += Time.deltaTime;
+        }
+
         //敵がいないなら終了
-        //if (enemyController == null)
-        //{
-        //EnemyGenerate();
-        //}
         if (Keyboard.current.wKey.wasPressedThisFrame)
         {
             for(int i = 0; i < useCardCount; i++)
@@ -190,10 +209,10 @@ public class BattleContollre : MonoBehaviour
     }
 
     //プレイヤーの防御力を上げる
-    public void DefenseUp(int defense)
-    {
-        playerController.DefenseUp(defense);
-    }
+    //public void DefenseUp(int defense)
+    //{
+    //    playerController.DefenseUp(defense);
+    //}
 
     public void MenuActive(int level, string SType)
     {
@@ -304,54 +323,47 @@ public class BattleContollre : MonoBehaviour
     {
         Debug.Log("ターン終了");
         Debug.Log("自分の攻撃");
+        Debug.Log(useCardCount);
         if(useCardCount > 0)
         {
             //このターンに使ったカードの攻撃力を合計して敵にダメージを与える
             RhythmCameraActive();
         }
-        //カードの使用がないならリズムをとばす
-        Back();
+        else
+        {
+            //カードの使用がないならリズムをとばす
+            Back();
+        }
+       
     }
-
-    //後で実装
-    //デッキログのボタンが押されたとき
-    //private void DeckLogList()
-    //{
-    //}
 
     //戻るボタンが押されたとき
     private void Back()
     {
 
-        PlayerAttack(useCardCount);
         Debug.Log("手札の破棄");
         //手札破棄
         handController.TurnEnd();
+        //Invoke("handController.TurnEnd", delaySpan);
+
+        delaySpan += 0.5f;
+        //PlayerAttack(useCardCount);
+        Invoke("PlayerAttack", delaySpan);
+
+
+
         Debug.Log("相手の攻撃");
-        //相手の攻撃テスト
-        if (enemyControllers.Count <= 0)
-        {
-            //EnemyGenerate();
-            GameEnd();
-        }
-        else
-        {
+        delaySpan += 0.5f;
+        Invoke("test", delaySpan);
 
-            foreach (EnemyController controller in enemyControllers)
-            {
-                controller.BehaviorPattern();
-            }
-        }
-        //コストリセット
-        playerController.CostReset();
-        //防御リセット
-        playerController.DefenseReset();
-        drawInt = 4;
-        deckController.TurnStartHand(drawInt);
 
-        UseCardReset();
+        //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
+
+        delaySpan += 0.5f;
+        Invoke("UseCardReset", delaySpan);
     }
 
+    //リズムゲームに画面変更
     private void RhythmCameraActive()
     {
         //メインカメラを消す
@@ -405,10 +417,15 @@ public class BattleContollre : MonoBehaviour
         Stype.Clear();
         Atype.Clear();
         useCardCount = 0;
+        //コストリセット
+        playerController.CostReset();
+        //防御リセット
+        playerController.DefenseReset();
+        delaySpan = 1f;
     }
 
-    //プレイヤーの攻撃
-    private void PlayerAttack(int useCardCount)
+    //プレイヤーの攻撃または防御
+    private void PlayerAttack()
     {
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
@@ -460,7 +477,11 @@ public class BattleContollre : MonoBehaviour
                 }
                 else if (Atype[i] == ATypeDEF)
                 {
-
+                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                    power = MathF.Round(power / 100);
+                    power += minPowerCards[i];
+                    Debug.Log(power);
+                    playerController.DefenseUp((int)power);
                 }
                 else
                 {
@@ -474,10 +495,30 @@ public class BattleContollre : MonoBehaviour
                 //EnemyGenerate();
             }
         }
-        
+
+        drawInt = 4;
+        deckController.TurnStartHand(drawInt);
+
     }
     /*自分用ここまで*/
 
     //テスト用
+    private void test()
+    {
+        //相手の攻撃テスト
+        if (enemyControllers.Count <= 0)
+        {
+            //EnemyGenerate();
+            GameEnd();
+        }
+        else
+        {
+
+            foreach (EnemyController controller in enemyControllers)
+            {
+                controller.BehaviorPattern();
+            }
+        }
+    }
     /*テスト用はここまで*/
 }

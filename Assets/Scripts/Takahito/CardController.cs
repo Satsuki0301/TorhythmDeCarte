@@ -63,7 +63,7 @@ public class CardController : MonoBehaviour
 
     private void Awake()
     {
-        int s = Random.Range(0, 31);
+        int s = Random.Range(0, 64);
         cost = cardData.dataArray[s].Cost;
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
@@ -151,8 +151,7 @@ public class CardController : MonoBehaviour
             if(Ptag == tagName && AType == cardTypeDEF)
             {
                 Debug.Log("バフ");
-                AttackCardUse(obj);
-                DefenseUp();
+                BuffCardUse();
                 CardDestroy();
             //敵にカードを使用
             }else if(Etag == tagName && AType == cardTypeATK)
@@ -161,11 +160,11 @@ public class CardController : MonoBehaviour
                 //AttackCardUse(obj);
                 if (SType == cardSubTypeAll)
                 {
-                    AttackCardUse();
+                    AttackAllCardUse();
                 }
                 else if (SType == cardSubTypeSingle || SType == cardSubTypeDouble)
                 {
-                    AttackCardUse(obj);
+                    AttackCardUse();
                 }
                 else
                 {
@@ -215,14 +214,14 @@ public class CardController : MonoBehaviour
     }
 
     //コスト使用 カードの使用
-    private void AttackCardUse(GameObject Obj)
+    private void AttackCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
         battleController.CardUse(cost, maxPower, minPower, level, SType, AType, obj ,this.gameObject);
     }
     //コスト使用 カードの使用
-    private void AttackCardUse()
+    private void AttackAllCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
@@ -388,10 +387,10 @@ public class CardController : MonoBehaviour
     }
 
     /*テスト用*/
-    private void DefenseUp()
-    {
-        battleController.DefenseUp(this.maxPower);
-    }
+    //private void DefenseUp()
+    //{
+    //    battleController.DefenseUp(this.maxPower);
+    //}
     /*テスト用ここまで*/
     /*自分用ここまで*/
 

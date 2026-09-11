@@ -65,8 +65,6 @@ public class EnemyController : MonoBehaviour
     {
         //Debug.Log(enemyHp);
         enemySpriteList.Add(new EnemySpriteList(enemyData.dataArray[0].Enemyname, spriteList[0] ));
-        Debug.Log(enemySpriteList[0].spriteName);
-        Debug.Log(enemySpriteList[0].sprite);
     }
 
     // Update is called once per frame
@@ -175,8 +173,8 @@ public class EnemyController : MonoBehaviour
 
     public void SetCanvasPosition(float pos)
     {
-        nameCanvas.transform.localPosition = new Vector3(0, 15f, 0);
-        hpCanvas.transform.localPosition = new Vector3(0, -15f, 0);
+        nameCanvas.transform.localPosition = new Vector3(0, 10f, 0);
+        hpCanvas.transform.localPosition = new Vector3(0, -10f, 0);
     }
 
     //ìGÇÃHPÇÃçXêV
