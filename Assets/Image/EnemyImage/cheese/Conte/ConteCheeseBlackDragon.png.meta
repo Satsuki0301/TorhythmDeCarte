@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 25ffa13eb13f02c4696d185d76d7c793
+guid: 54099465ad7e3044d92bdb12149d63a9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2582171284033179612
-    second: ConteCheeseBlackDragon_0
+      213: 878130953088834983
+    second: "\u753B\u50CF1_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,56 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ConteCheeseBlackDragon_0
+      name: "\u753B\u50CF1_0"
       rect:
         serializedVersion: 2
-        x: 99
-        y: 109
-        width: 312
-        height: 322
+        x: 298
+        y: 268
+        width: 934
+        height: 964
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 420fcf9e5e84a2cd0800000000000000
-      internalID: -2582171284033179612
+      spriteID: 7ad9225037fbf2c00800000000000000
+      internalID: 878130953088834983
       vertices: []
       indices: 
       edges: []
@@ -174,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ConteCheeseBlackDragon_0: -2582171284033179612
+      "\u753B\u50CF1_0": 878130953088834983
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c8f117fbfa429ed4cb011292caad01a6
+guid: d6556747bd2f2db48ba058153d86b6c2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3744309810781456032
-    second: heraq_0
+      213: -6492007534750036604
+    second: LivingArmor_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: heraq_0
+      name: LivingArmor_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 0
-        width: 1812
-        height: 1981
+        x: 399
+        y: 59
+        width: 1202
+        height: 1842
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0697c57b01a890cc0800000000000000
-      internalID: -3744309810781456032
+      spriteID: 48d80141b81c7e5a0800000000000000
+      internalID: -6492007534750036604
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      heraq_0: -3744309810781456032
+      LivingArmor_0: -6492007534750036604
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

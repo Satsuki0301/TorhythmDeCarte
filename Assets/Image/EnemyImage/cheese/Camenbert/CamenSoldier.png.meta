@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 90c7c107fc674774094d67a206e2fba1
+guid: 5be287e41f9e94f46a670dab0c3b71d7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5747699802635640288
-    second: Slime.v0.1_0
+      213: -1695442985233684373
+    second: CamenSoldier 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Slime.v0.1_0
+      name: CamenSoldier 1_0
       rect:
         serializedVersion: 2
-        x: 59
-        y: 59
-        width: 1882
-        height: 1762
+        x: 28
+        y: 50
+        width: 1406
+        height: 1141
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0ed1ea3948ee3cf40800000000000000
-      internalID: 5747699802635640288
+      spriteID: b68e73876939878e0800000000000000
+      internalID: -1695442985233684373
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Slime.v0.1_0: 5747699802635640288
+      CamenSoldier 1_0: -1695442985233684373
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
