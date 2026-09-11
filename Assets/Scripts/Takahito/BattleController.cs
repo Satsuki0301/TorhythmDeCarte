@@ -47,13 +47,16 @@ public class BattleContollre : MonoBehaviour
 
     //カードタイプ
     private List<string> Stype = new List<string>();
+    private List<string> Atype = new List<string>();
 
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
     private float baseSpacing = 3.0f;
-    string attackTypeAll = "All";
-    string attackTypeSingle = "Single";
-    string attackTypeDouble = "Double";
+    string STypeAll = "All";
+    string STypeSingle = "Single";
+    string STypeDouble = "Double";
+    string ATypeATK = "ATK";
+    string ATypeDEF = "DEF";
 
 
     //テスト用
@@ -101,7 +104,7 @@ public class BattleContollre : MonoBehaviour
     /*呼び出し用(public)*/
     /*CardControllerが呼び出す関数*/
     //このターンに使ったカードの情報をリストに保存
-    public void CardUse(int cost, int maxPower, int minPower, int level, string SType, GameObject enemyObj ,GameObject cardObj)
+    public void CardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject enemyObj ,GameObject cardObj)
     {
         
         playerController.CostDecrease(cost);
@@ -109,19 +112,21 @@ public class BattleContollre : MonoBehaviour
         minPowerCards.Add(minPower);
         levelCards.Add(level);
         Stype.Add(SType);
+        Atype.Add(AType);
         Debug.Log("ALLじゃない");
         attackEnemyList[useCardCount, 0] = enemyObj;
         for(int i = 1; i < enemyObjList.Count; i++)
         {
             attackEnemyList[useCardCount, i] = null;
         }
+        
         handController.MyListPosition(cardObj);
         useCardCount++;
 
     }
 
     //オーバーライド
-    public void CardUse(int cost, int maxPower, int minPower, int level, string SType, GameObject cardObj)
+    public void CardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject cardObj)
     {
         
         playerController.CostDecrease(cost);
@@ -129,7 +134,8 @@ public class BattleContollre : MonoBehaviour
         minPowerCards.Add(minPower);
         levelCards.Add(level);
         Stype.Add(SType);
-        for(int i = 0; i < enemyObjList.Count; i++)
+        Atype.Add(AType);
+        for (int i = 0; i < enemyObjList.Count; i++)
         {
             attackEnemyList[useCardCount, i] = enemyObjList[i];
         }
@@ -137,6 +143,20 @@ public class BattleContollre : MonoBehaviour
         {
             Debug.Log(e);
         }
+        handController.MyListPosition(cardObj);
+        useCardCount++;
+
+    }
+
+    public void BuffCardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject cardObj)
+    {
+
+        playerController.CostDecrease(cost);
+        maxPowerCards.Add(maxPower);
+        minPowerCards.Add(minPower);
+        levelCards.Add(level);
+        Stype.Add(SType);
+        Atype.Add(AType);
         handController.MyListPosition(cardObj);
         useCardCount++;
 
@@ -383,6 +403,7 @@ public class BattleContollre : MonoBehaviour
         minPowerCards.Clear();
         levelCards.Clear();
         Stype.Clear();
+        Atype.Clear();
         useCardCount = 0;
     }
 
@@ -394,46 +415,58 @@ public class BattleContollre : MonoBehaviour
         {
             if (enemyControllers.Count > 0)
             {
-                if (Stype[i] == attackTypeAll)
+                if (Atype[i] == ATypeATK)
                 {
-                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                    power = MathF.Round(power / 100);
-                    power += minPowerCards[i];
-                    Debug.Log(power);
-                    int s = enemyObjList.Count;
-                    for (int j = 0; j < s; j++)
+                    if (Stype[i] == STypeAll)
                     {
-                        EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
-                        controller.HpDecrease((int)power);
-                    }
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100);
+                        power += minPowerCards[i];
+                        Debug.Log(power);
+                        int s = enemyObjList.Count;
+                        for (int j = 0; j < s; j++)
+                        {
+                            EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
+                            controller.HpDecrease((int)power);
+                        }
 
-                }
-                else if(Stype[i] == attackTypeDouble)
-                {
-                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                    power = MathF.Round(power / 100);
-                    power += minPowerCards[i];
-                    
-                    for(int j = 0; j < 2; j++)
+                    }
+                    else if (Stype[i] == STypeDouble)
                     {
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100);
+                        power += minPowerCards[i];
+
+                        for (int j = 0; j < 2; j++)
+                        {
+                            Debug.Log(power);
+                            EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
+                            controller.HpDecrease((int)power);
+                        }
+                    }
+                    else if (Stype[i] == STypeSingle)
+                    {
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100);
+                        power += minPowerCards[i];
                         Debug.Log(power);
                         EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
                         controller.HpDecrease((int)power);
                     }
+                    else
+                    {
+                        Debug.Log("エラー");
+                    }
                 }
-                else if (Stype[i] == attackTypeSingle)
+                else if (Atype[i] == ATypeDEF)
                 {
-                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                    power = MathF.Round(power / 100);
-                    power += minPowerCards[i];
-                    Debug.Log(power);
-                    EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
-                    controller.HpDecrease((int)power);
+
                 }
                 else
                 {
                     Debug.Log("エラー");
                 }
+                
                 
             }
             else
