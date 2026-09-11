@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: ab5546378e8765849832eb0770cdbd8f
+guid: 4cf92674fd70b984bad8e718a4cf832f
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -103,10 +103,10 @@ TextureImporter:
       name: Roquepique_0
       rect:
         serializedVersion: 2
-        x: 39
-        y: 69
-        width: 1912
-        height: 1592
+        x: 28
+        y: 50
+        width: 1406
+        height: 1171
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

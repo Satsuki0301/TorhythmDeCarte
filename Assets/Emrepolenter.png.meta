@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 536f3d898d2c92f41bc106684c6a440f
+guid: 7e97df6da43574149b10561074ee4601
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1462907866976831823
-    second: "\u9283\u5263_0"
+      213: -2625518701901932756
+    second: Emrepolenter_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u9283\u5263_0"
+      name: Emrepolenter_0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 161
-        width: 548
-        height: 206
+        x: 99
+        y: 0
+        width: 1442
+        height: 1961
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b6b8b9bb05b2bbe0800000000000000
-      internalID: -1462907866976831823
+      spriteID: c279df5b6a8409bd0800000000000000
+      internalID: -2625518701901932756
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\u9283\u5263_0": -1462907866976831823
+      Emrepolenter_0: -2625518701901932756
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

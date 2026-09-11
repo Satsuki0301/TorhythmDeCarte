@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c0c620f52fab6a24e9560da70e09aa53
+guid: 5be287e41f9e94f46a670dab0c3b71d7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7718619514398277530
-    second: WhiteCheeseSilverDragonBiggest_0
+      213: -1695442985233684373
+    second: CamenSoldier 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: WhiteCheeseSilverDragonBiggest_0
+      name: CamenSoldier 1_0
       rect:
         serializedVersion: 2
-        x: 639
-        y: 519
-        width: 802
-        height: 842
+        x: 28
+        y: 50
+        width: 1406
+        height: 1141
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a9f7b18ad8b0e1b60800000000000000
-      internalID: 7718619514398277530
+      spriteID: b68e73876939878e0800000000000000
+      internalID: -1695442985233684373
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      WhiteCheeseSilverDragonBiggest_0: 7718619514398277530
+      CamenSoldier 1_0: -1695442985233684373
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9b8f73275d405ea4c813e9f099e74234
+guid: 612c8ce2dcd0d964eb9512b150e567ee
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1271361104619536068
-    second: Slime.v1.0_0
+      213: 2504489103900749180
+    second: Emrepolenter_sym_B_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,43 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: iOS
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Slime.v1.0_0
+      name: Emrepolenter_sym_B_0
       rect:
         serializedVersion: 2
-        x: 79
-        y: 59
-        width: 1822
-        height: 1762
+        x: 519
+        y: 0
+        width: 1002
+        height: 1680
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4ce781e4038c4a110800000000000000
-      internalID: 1271361104619536068
+      spriteID: c7d27d5129bb1c220800000000000000
+      internalID: 2504489103900749180
       vertices: []
       indices: 
       edges: []
@@ -161,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Slime.v1.0_0: 1271361104619536068
+      Emrepolenter_sym_B_0: 2504489103900749180
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
