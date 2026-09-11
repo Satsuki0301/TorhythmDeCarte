@@ -40,7 +40,6 @@ public class NotesJudge : MonoBehaviour
 
     private float percent = 0;
     private int score = 0;      // ƒm[ƒc‚ğ’@‚¯‚½¸“x ‚ğ‰Šú‰»
-    //private string ritsu;
     private int maxSpawn;       // ’@‚­ƒm[ƒc‚ª‚¢‚­‚Â‚ ‚é‚©
 
     int click = 0;
@@ -117,16 +116,16 @@ public class NotesJudge : MonoBehaviour
         }
 
         /*
-        private float ”CˆÓ‚Ì–¼‘Ospan = ’x‚ç‚¹‚½‚¢ŠÔ;
-        private float ”CˆÓ‚Ì–¼‘Odelta;
+        private float span = ’x‚ç‚¹‚½‚¢ŠÔ;
+        private float delta;
         
-        if (’x‚ç‚¹‚½‚¢ˆ—‚É“ü‚éğŒ)
+        if (ğŒ)
         {
-             this.”CˆÓ‚Ì–¼‘Odelta += Time.deltaTime;
+             this.delta += Time.deltaTime;
              
-             if (this.”CˆÓ‚Ì–¼‘Odelta > this.”CˆÓ‚Ì–¼‘Ospan)
+             if (this.delta > this.span)
              {
-                 this.”CˆÓ‚Ì–¼‘Odelta = 0f;
+                 this.delta = 0f;
                  
                  [ˆ—]
                  
@@ -208,4 +207,5 @@ public class NotesJudge : MonoBehaviour
 
         }
     }
+
 }
