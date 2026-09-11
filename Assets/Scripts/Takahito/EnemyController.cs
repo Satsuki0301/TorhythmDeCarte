@@ -143,7 +143,7 @@ public class EnemyController : MonoBehaviour
     //敵ステータスの初期化
     private void SetStart()
     {
-        int s = Random.Range(0, 13);
+        int s = Random.Range(0, 17);
         //名前
         this.enemyName = enemyData.dataArray[s].Enemyname;
         //HPMax
