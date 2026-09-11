@@ -16,6 +16,7 @@ public class HSNotesGenerator : MonoBehaviour
     private int random = 0;
 
     private float span = 0.125f;    // 生成速度
+
     private float delta;        // 時間カウントの初期化
     private int spawnCount;     // ノーツの生成数の初期化
 
