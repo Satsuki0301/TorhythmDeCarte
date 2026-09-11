@@ -17,8 +17,8 @@ MonoBehaviour:
   dataArray:
   - enemyid: E001
     enemyname: Slime
-    hp: 15
-    attack: 3
+    hp: 20
+    attack: 5
     debuff: 20
     image: Slime
     attackpatterns: 2
@@ -29,44 +29,44 @@ MonoBehaviour:
     test: 1
   - enemyid: E002
     enemyname: BigSlime
-    hp: 40
-    attack: 5
+    hp: 250
+    attack: 8
     debuff: 20
     image: BigSlime
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 60
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E003
     enemyname: LivingArmor
-    hp: 50
-    attack: 6
+    hp: 120
+    attack: 11
     debuff: 15
     image: LivingArmor
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 80
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E004
     enemyname: WhiteCheese
-    hp: 20
-    attack: 5
+    hp: 35
+    attack: 10
     debuff: 5
     image: WhiteCheese
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 65
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E005
     enemyname: BlueCheese
-    hp: 30
-    attack: 3
+    hp: 45
+    attack: 12
     debuff: 25
     image: BlueCheese
     attackpatterns: 2
@@ -77,56 +77,56 @@ MonoBehaviour:
     test: 1
   - enemyid: E006
     enemyname: YellowCheese
-    hp: 40
-    attack: 4
+    hp: 58
+    attack: 8
     debuff: 10
     image: YellowCheese
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 75
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E007
     enemyname: CamenSoldier
     hp: 100
-    attack: 8
+    attack: 16
     debuff: 10
     image: CamenSoldier
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 95
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E008
     enemyname: ShadowLamp
     hp: 88
-    attack: 8
+    attack: 12
     debuff: 88
     image: ShadowLamp
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 55
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E009
-    enemyname: StreetLight
+    enemyname: StreetNighter
     hp: 400
-    attack: 18
+    attack: 24
     debuff: 50
-    image: StreetLight
+    image: StreetNighter
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 40
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E010
     enemyname: ObserBule
-    hp: 43
-    attack: 1
+    hp: 52
+    attack: 10
     debuff: 100
     image: ObserBule
     attackpatterns: 2
@@ -138,33 +138,33 @@ MonoBehaviour:
   - enemyid: E011
     enemyname: skullFace
     hp: 99
-    attack: 14
+    attack: 19
     debuff: 66
     image: skullFace
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 60
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E012
-    enemyname: pistol
+    enemyname: Sorne
     hp: 50
-    attack: 20
+    attack: 30
     debuff: 10
-    image: pistol
+    image: Sorne
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 40
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E013
-    enemyname: Venus
-    hp: 90
-    attack: 25
+    enemyname: Emrepolenter
+    hp: 136
+    attack: 30
     debuff: 10
-    image: Venus
+    image: Emrepolenter
     attackpatterns: 2
     attackpattern1: ATK
     attackpatternrate1: 50
@@ -174,51 +174,51 @@ MonoBehaviour:
   - enemyid: E014
     enemyname: Connaisseur
     hp: 120
-    attack: 11
+    attack: 22
     debuff: 15
     image: Connaisseur
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 62
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E015
     enemyname: Roquepique
-    hp: 80
-    attack: 7
+    hp: 90
+    attack: 13
     debuff: 50
     image: Roquepique
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 72
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E016
-    enemyname: Heraq
+    enemyname: DieuSwing
     hp: 150
     attack: 20
     debuff: 25
-    image: Heraq
+    image: DieuSwing
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 46
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E017
-    enemyname: 
-    hp: 0
-    attack: 0
-    debuff: 0
-    image: 
-    attackpatterns: 0
-    attackpattern1: 
-    attackpatternrate1: 0
-    attackpattern2: 
-    attackpatternrate2: 0
-    test: 0
+    enemyname: "Emrepolenter\u03A3"
+    hp: 999
+    attack: 50
+    debuff: 25
+    image: "Emrepolenter\u03A3"
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 33
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
   - enemyid: E018
     enemyname: 
     hp: 0
