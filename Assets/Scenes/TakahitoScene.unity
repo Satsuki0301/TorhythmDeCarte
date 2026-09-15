@@ -2031,7 +2031,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 100
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -2060,7 +2060,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   textController: {fileID: 2059143280}
   battleController: {fileID: 1245013445}
-  playerHp: 1000
+  playerHp: 1
   playerDefense: 0
   cost: 8
   gold: 0
@@ -2522,7 +2522,6 @@ MonoBehaviour:
   battleCamera: {fileID: 1271453509}
   rhythmCamera: {fileID: 1514646679}
   turnButton: {fileID: 1747445602}
-  deckLogButton: {fileID: 0}
   enemyObj: {fileID: 2542658486115843384, guid: 6a50250d5d2655a458d578fb09fb7227, type: 3}
   enemyArea: {fileID: 831408533}
   enemyAreaMax: {fileID: 294426884}
@@ -3889,7 +3888,6 @@ MonoBehaviour:
   playerHPText: {fileID: 920780650}
   playerDefenseText: {fileID: 369917883}
   costText: {fileID: 937415867}
-  deckLogText: {fileID: 0}
   useCardText: {fileID: 670417636}
   goldText: {fileID: 1996021094}
   relicList: {fileID: 1348979299}
