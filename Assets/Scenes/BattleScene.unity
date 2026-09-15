@@ -2460,7 +2460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_BattleContolre
   deckController: {fileID: 590686946}
   handController: {fileID: 2081920593}
-  enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+  enemyController: {fileID: 2402432481139952993, guid: 6a50250d5d2655a458d578fb09fb7227, type: 3}
   playerController: {fileID: 144033421}
   changeCardController: {fileID: 766732278}
   relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
@@ -2468,8 +2468,7 @@ MonoBehaviour:
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   turnButton: {fileID: 438447689}
-  deckLogButton: {fileID: 0}
-  enemyObj: {fileID: 2542658486115843384, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+  enemyObj: {fileID: 2542658486115843384, guid: 6a50250d5d2655a458d578fb09fb7227, type: 3}
   enemyArea: {fileID: 517182164}
   enemyAreaMax: {fileID: 1964710800}
   enemyAreaMin: {fileID: 1043481747}
@@ -2612,7 +2611,6 @@ MonoBehaviour:
   playerHPText: {fileID: 927524741}
   playerDefenseText: {fileID: 1480112941}
   costText: {fileID: 2126117285}
-  deckLogText: {fileID: 0}
   useCardText: {fileID: 2055145210}
   goldText: {fileID: 2052635493}
   relicList: {fileID: 887570743}
@@ -3669,7 +3667,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -240, y: -100}
-  m_SizeDelta: {x: 300, y: 150}
+  m_SizeDelta: {x: 360, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1671970128
 MonoBehaviour:
@@ -3712,7 +3710,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 1141339532889810458, guid: d3b856a4a92b60d43bb048637316a58c, type: 3}
+    m_HighlightedSprite: {fileID: -7895882330811165929, guid: f96959adcbe1a9e4fa87aee82e7ee23e, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -3759,7 +3757,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2972562793236922318, guid: 10c4998d6e41e6143b839c73104b719f, type: 3}
+  m_Sprite: {fileID: 5977909681173559098, guid: aadcf3f6e3ab1fd49892b31993cf2e4f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
