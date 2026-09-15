@@ -87,7 +87,7 @@ public class CardController : MonoBehaviour
     private void OnMouseEnter()
     {
         this.transform.localPosition = new Vector3(pos.x, pos.y+test,pos.z);
-        battleController.MenuActive(level,SType);
+        battleController.MenuActive(cost,level,SType);
     }
 
     //ƒ}ƒEƒX‚ª—£‚ê‚½‚ç‚à‚Æ‚É–ß‚·

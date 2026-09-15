@@ -114,10 +114,11 @@ public class TextController : MonoBehaviour
         Invoke("MessageTextReset", useCardtime);
     }
 
-    public void MenuSet(int level, string SType)
+    public void MenuSet(int cost ,int level, string SType)
     {
         menu.SetActive(true);
-        menuText.text = "level" + level + "Type" + SType;
+        menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "Type" + SType;
+
     }
 
     public void MenuSet(string Effect)

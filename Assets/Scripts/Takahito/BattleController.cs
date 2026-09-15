@@ -114,17 +114,17 @@ public class BattleContollre : MonoBehaviour
         }
         if (playerController.HpChack() <= 0)
         {
-            //try
-            //{
+            try
+            {
                 RunManager.Instance.InitializeRun();
                 SceneManager.LoadScene("TitleScene");
-            //}
-            //catch
-            //{
-            //    SceneManager.LoadScene("TitleScene");
-            //}
-           
         }
+            catch
+            {
+            SceneManager.LoadScene("TitleScene");
+        }
+
+    }
     }
 
     /*ŒÄ‚Ño‚µ—p(public)*/
@@ -224,9 +224,9 @@ public class BattleContollre : MonoBehaviour
     //    playerController.DefenseUp(defense);
     //}
 
-    public void MenuActive(int level, string SType)
+    public void MenuActive(int cost,int level, string SType)
     {
-        textController.MenuSet(level, SType);
+        textController.MenuSet(cost ,level, SType);
     }
 
     public void MenuActive(string effect)
