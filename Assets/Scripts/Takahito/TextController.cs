@@ -117,7 +117,19 @@ public class TextController : MonoBehaviour
     public void MenuSet(int cost ,int level, string SType)
     {
         menu.SetActive(true);
-        menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "Type" + SType;
+        switch (SType)
+        {
+            case "All":
+                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "‘S‘ÌUŒ‚";
+                return;
+            case "Single":
+                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "’P‘ÌUŒ‚";
+                return;
+            case "Double":
+                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2‰ñUŒ‚";
+                return;
+        }
+        
 
     }
 
