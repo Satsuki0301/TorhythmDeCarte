@@ -74,7 +74,7 @@ public class BattleContollre : MonoBehaviour
     string STypeDouble = "Double";
     string ATypeATK = "ATK";
     string ATypeDEF = "DEF";
-    private float delaySpan = 1f;
+    private float delaySpan = 2f;
     private float delayDelta;
     private bool delayFlag = false;
 
@@ -118,13 +118,27 @@ public class BattleContollre : MonoBehaviour
             {
                 RunManager.Instance.InitializeRun();
                 SceneManager.LoadScene("TitleScene");
-        }
+            }
             catch
             {
             SceneManager.LoadScene("TitleScene");
+            }
+
         }
 
-    }
+        if(Time.timeScale == 0)
+        {
+            this.delayDelta += Time.unscaledDeltaTime;
+
+            if (this.delayDelta > this.delaySpan)
+            {
+                this.delayDelta = 0f;
+
+                Time.timeScale = 1;
+
+
+             }
+        }
     }
 
     /*呼び出し用(public)*/
@@ -350,26 +364,28 @@ public class BattleContollre : MonoBehaviour
     //戻るボタンが押されたとき
     private void Back()
     {
+        //Time.timeScale = 0;
 
         Debug.Log("手札の破棄");
         //手札破棄
         handController.TurnEnd();
         //Invoke("handController.TurnEnd", delaySpan);
-
         PlayerAttack();
         //Invoke("PlayerAttack", delaySpan);
 
-
+        
 
         Debug.Log("相手の攻撃");
         delaySpan += 0.5f;
-        Invoke("test", delaySpan);
+        test();
+        //Invoke("test", delaySpan);
 
 
         //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
 
         delaySpan += 1f;
-        Invoke("UseCardReset", delaySpan);
+        UseCardReset();
+        //Invoke("UseCardReset", delaySpan);
     }
 
     //リズムゲームに画面変更
@@ -439,6 +455,7 @@ public class BattleContollre : MonoBehaviour
     //プレイヤーの攻撃または防御
     private void PlayerAttack()
     {
+        
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
@@ -522,7 +539,7 @@ public class BattleContollre : MonoBehaviour
                 //EnemyGenerate();
             }
         }
-
+        
     }
     /*自分用ここまで*/
 
