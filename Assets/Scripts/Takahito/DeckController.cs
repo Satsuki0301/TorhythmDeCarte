@@ -29,11 +29,6 @@ public class DeckController : MonoBehaviour
     private const int x = -5;
     private const int y = -4;
 
-    //デッキログのリスト
-    private List<CardData> deckList = new List<CardData>();
-    private List<GameObject> deckLogList = new List<GameObject>();
-    //private GameObject CardObj;
-    //private GameObject prameter;
 
     //固定数値
     private float invokeDelay = 0.05f;
@@ -76,12 +71,6 @@ public class DeckController : MonoBehaviour
 
         //手札整理
         Invoke("ArrangeCards", invokeDelay);
-    }
-
-    //使ったカードのリスト追加
-    public void DeckLogListAdd(GameObject deleteCard)
-    {
-        deckLogList.Add(deleteCard);
     }
     /*呼び出し用ここまで*/
 

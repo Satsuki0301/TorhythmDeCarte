@@ -28,7 +28,7 @@ RectTransform:
   m_GameObject: {fileID: 368377912966599515}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0}
-  m_LocalScale: {x: 5, y: 5, z: 0}
+  m_LocalScale: {x: 10, y: 10, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7886766665480958937}
@@ -130,7 +130,7 @@ RectTransform:
   m_GameObject: {fileID: 691009088153705881}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0}
-  m_LocalScale: {x: 5, y: 5, z: 0}
+  m_LocalScale: {x: 10, y: 10, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3025000571504057800}
@@ -238,8 +238,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 250, y: 50}
+  m_AnchoredPosition: {x: 450, y: 30}
+  m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1681159921657816102
 CanvasRenderer:
@@ -271,8 +271,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -355,7 +355,7 @@ GameObject:
   - component: {fileID: 6281175666413536177}
   - component: {fileID: 5195929006843033472}
   m_Layer: 3
-  m_Name: Enemy 1
+  m_Name: EnemyBoss
   m_TagString: enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -371,7 +371,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 10}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6155191825234361886}
@@ -453,27 +453,13 @@ MonoBehaviour:
   enemyHpText: {fileID: 3146288955730397629}
   nameRect: {fileID: 3025000571504057800}
   nameCanvas: {fileID: 5006712294933884013}
-  hpCanvas: {fileID: 6686997749007687247}
+  hpCanvas: {fileID: 0}
   offset: {x: 50, y: 50}
   enemyData: {fileID: 11400000, guid: 9365054940aeedb43afda57025acb541, type: 2}
   my: {fileID: 6038761947843195459}
   spriteList:
-  - {fileID: 21300000, guid: 00c53f83c59e2274b97ffed62a4e39f2, type: 3}
   - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: -6492007534750036604, guid: d6556747bd2f2db48ba058153d86b6c2, type: 3}
-  - {fileID: 7718619514398277530, guid: c0c620f52fab6a24e9560da70e09aa53, type: 3}
-  - {fileID: -3695428895892483098, guid: 2f1a373fdd027724f8a0081644a940c2, type: 3}
-  - {fileID: 878130953088834983, guid: 54099465ad7e3044d92bdb12149d63a9, type: 3}
-  - {fileID: -1695442985233684373, guid: 5be287e41f9e94f46a670dab0c3b71d7, type: 3}
-  - {fileID: -2209862079983438729, guid: f2d51f187d099d341b9f90662a98c776, type: 3}
   - {fileID: 21300000, guid: 833846921fc568449bdc2171a47ef6c8, type: 3}
-  - {fileID: -7363934559187621860, guid: dea8a108e98e15c4ca925178f54b6ea8, type: 3}
-  - {fileID: 1517583279373190723, guid: acd2624bc3dd90d43a5f778681c49d31, type: 3}
-  - {fileID: -5579647509159874697, guid: 8b1722a279168ff44b74e3f3d367f0be, type: 3}
-  - {fileID: -2625518701901932756, guid: b42ffcb5e26f86b45842763501477f49, type: 3}
-  - {fileID: -2142049996001098365, guid: a078be107de75d440b3b35dc9fd18918, type: 3}
-  - {fileID: 7860372747320685798, guid: 4cf92674fd70b984bad8e718a4cf832f, type: 3}
-  - {fileID: -6570962836782085936, guid: 0b7066a992fec03429837ad12f6f8023, type: 3}
   - {fileID: -1895484575642243014, guid: 9a17c7f7890706242aec9e0eba05c906, type: 3}
   enemyNameText: {fileID: 6567058030189990605}
   spriteName: Bslime
@@ -521,7 +507,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6, y: 12}
+  m_Size: {x: 18.82, y: 17.62}
   m_EdgeRadius: 0
 --- !u!50 &5195929006843033472
 Rigidbody2D:
@@ -586,7 +572,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 450, y: -60}
   m_SizeDelta: {x: 200, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7200849358980729889
@@ -707,8 +693,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: -160
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 188e7c5300ead2f458b1237384c86efa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

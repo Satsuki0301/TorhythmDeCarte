@@ -43,7 +43,6 @@ public class BattleContollre : MonoBehaviour
 
     //ターン終了ボタン
     [SerializeField] private Button turnButton;
-    [SerializeField] private Button deckLogButton;
     //敵の生成に必要な変数
     [SerializeField] private GameObject enemyObj;
     [SerializeField] private GameObject enemyArea;
@@ -133,6 +132,7 @@ public class BattleContollre : MonoBehaviour
         Stype.Add(SType);
         Atype.Add(AType);
         Debug.Log("ALLじゃない");
+        Debug.Log(useCardCount);
         attackEnemyList[useCardCount, 0] = enemyObj;
         for(int i = 1; i < enemyObjList.Count; i++)
         {
@@ -156,6 +156,8 @@ public class BattleContollre : MonoBehaviour
         Atype.Add(AType);
         for (int i = 0; i < enemyObjList.Count; i++)
         {
+            Debug.Log(i);
+            Debug.Log(useCardCount);
             attackEnemyList[useCardCount, i] = enemyObjList[i];
         }
         foreach(GameObject e in attackEnemyList)
@@ -199,9 +201,9 @@ public class BattleContollre : MonoBehaviour
     }
 
     //コストが足りているかの確認
-    public bool CostChack()
+    public bool CostChack(int cost)
     {
-        if (playerController.CostChack() <= 0)
+        if (playerController.CostChack() - cost < 0)
         {
             return false;
         }
@@ -346,9 +348,8 @@ public class BattleContollre : MonoBehaviour
         handController.TurnEnd();
         //Invoke("handController.TurnEnd", delaySpan);
 
-        delaySpan += 0.5f;
-        //PlayerAttack(useCardCount);
-        Invoke("PlayerAttack", delaySpan);
+        PlayerAttack();
+        //Invoke("PlayerAttack", delaySpan);
 
 
 
@@ -359,7 +360,7 @@ public class BattleContollre : MonoBehaviour
 
         //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
 
-        delaySpan += 0.5f;
+        delaySpan += 1f;
         Invoke("UseCardReset", delaySpan);
     }
 
@@ -422,6 +423,9 @@ public class BattleContollre : MonoBehaviour
         //防御リセット
         playerController.DefenseReset();
         delaySpan = 1f;
+
+        drawInt = 4;
+        deckController.TurnStartHand(drawInt);
     }
 
     //プレイヤーの攻撃または防御
@@ -430,12 +434,19 @@ public class BattleContollre : MonoBehaviour
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
+            Debug.Log(i);
             if (enemyControllers.Count > 0)
             {
+                Debug.Log(i + "一つ目のif");
                 if (Atype[i] == ATypeATK)
                 {
+                    Debug.Log(i + "2つ目のif");
                     if (Stype[i] == STypeAll)
                     {
+                        Debug.Log(i + "3つ目のif");
+                        Debug.Log(maxPowerCards[i]);
+                        Debug.Log(minPowerCards[i]);
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -450,6 +461,10 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeDouble)
                     {
+                        Debug.Log(i + "3つ目のif");
+                        Debug.Log(maxPowerCards[i]);
+                        Debug.Log(minPowerCards[i]);
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -463,6 +478,10 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeSingle)
                     {
+                        Debug.Log(i + "3つ目のif");
+                        Debug.Log(maxPowerCards[i]);
+                        Debug.Log(minPowerCards[i]);
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -495,9 +514,6 @@ public class BattleContollre : MonoBehaviour
                 //EnemyGenerate();
             }
         }
-
-        drawInt = 4;
-        deckController.TurnStartHand(drawInt);
 
     }
     /*自分用ここまで*/

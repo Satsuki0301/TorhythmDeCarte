@@ -143,7 +143,7 @@ public class EnemyController : MonoBehaviour
     //敵ステータスの初期化
     private void SetStart()
     {
-        int s = Random.Range(0, 17);
+        int s = Random.Range(0, 14);
         //名前
         this.enemyName = enemyData.dataArray[s].Enemyname;
         //HPMax
@@ -194,31 +194,32 @@ public class EnemyController : MonoBehaviour
         {
             case "Slime":
                 return spriteList[0];
-            case "BigSlime":
-                return spriteList[1];
             case "LivingArmor":
-                return spriteList[2];
+                return spriteList[1];
             case "WhiteCheese":
-                return spriteList[3];
+                return spriteList[2];
             case "BlueCheese":
-                return spriteList[4];
+                return spriteList[3];
             case "YellowCheese":
-                return spriteList[5];
+                return spriteList[4];
             case "CamenSoldier":
-                return spriteList[6];
+                return spriteList[5];
             case "ShadowLamp":
-                return spriteList[7];
-            case "StreetLight":
-                return spriteList[8];
+                return spriteList[6];
             case "ObserBule":
-                return spriteList[9];
+                return spriteList[7];
             case "skullFace":
+                return spriteList[8];
+            case "Sorne":
+                return spriteList[9];
+            case "Emrepolenter":
                 return spriteList[10];
-            case "pistol":
+            case "Connaisseur":
                 return spriteList[11];
-            case "Venus":
+            case "Roquepique":
                 return spriteList[12];
-
+            case "DieuSwing":
+                return spriteList[13];
             default:
                 Debug.Log(spriteName);
                 return null;
@@ -228,7 +229,7 @@ public class EnemyController : MonoBehaviour
     //ゴールドのドロップ
     private void GoldDrop()
     {
-        int i = Random.Range(1, 16);
+        int i = Random.Range(1, 15);
         battleContollre.GoldGet(i);
     }
 

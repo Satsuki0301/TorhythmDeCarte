@@ -15,7 +15,6 @@ public class HandController : MonoBehaviour
 
     //カードがある位置の保管リスト
     private List<GameObject> handList = new List<GameObject>();
-    private List<GameObject> deckLoghList = new List<GameObject>();
 
     //ハンドの親オブジェクト
     [SerializeField]private Transform parentObject;
@@ -49,12 +48,7 @@ public class HandController : MonoBehaviour
     {
         //使ったカード自身を手札リストから抜く
         int myIndex = handList.IndexOf(my);
-        //deckLogリストに入れてから抜く
-        //deckLoghList.Add(handList[myIndex]);
-        deckController.DeckLogListAdd(handList[myIndex]);
         handList.RemoveAt(myIndex);
-        //deckLogの更新
-        textController.DeckLog(deckLoghList.Count);
         //手札整理
         Invoke("ArrangeCards", delay);
     }
@@ -92,7 +86,6 @@ public class HandController : MonoBehaviour
         //handListからdeckLogListに移す
         for (int i = handList.Count-1; i >= 0; i--)
         {
-            deckLoghList.Add(handList[i]);
             handList.RemoveAt(i);
         }
 
