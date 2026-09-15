@@ -26,7 +26,6 @@ public class TextController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI playerHPText;
     [SerializeField] private TextMeshProUGUI playerDefenseText;
     [SerializeField] private TextMeshProUGUI costText;
-    [SerializeField] private TextMeshProUGUI deckLogText;
     [SerializeField] private TextMeshProUGUI useCardText;
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Canvas relicList;
@@ -41,7 +40,6 @@ public class TextController : MonoBehaviour
     private int playerHP = 0;　//プレイヤーのHP
     private int playerDefense = 0; //プレイヤーの防御力
     private int cost = 0;　//プレイヤーのコスト
-    private int deckLogNumber = 0; //使ったカードの枚数
     private int gold = 0;
 
     //テキストに表示する文字
@@ -108,10 +106,8 @@ public class TextController : MonoBehaviour
     }
 
     //使ったカード(捨てた)の枚数の更新
-    public void DeckLog(int deckLogNumber)
+    public void DeckLog()
     {
-        this.deckLogNumber = deckLogNumber;
-        deckLogText.text = deckLogNumber.ToString();
         //カードを使ったことを表示2秒後に空白にする
         cardMessage = useCardMessage;
         useCardText.text = cardMessage;

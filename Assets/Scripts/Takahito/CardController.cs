@@ -210,7 +210,7 @@ public class CardController : MonoBehaviour
     private bool CostCheck()
     {
         //コストが足りているか
-        return battleController.CostChack();
+        return battleController.CostChack(this.cost);
     }
 
     //コスト使用 カードの使用
