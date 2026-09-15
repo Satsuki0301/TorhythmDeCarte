@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9a34a60eba6ae51408c4130a6986d23e
+guid: 89571cae25bc88a4da783b4acc5aa806
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5933244520357854023
-    second: ChangeCard_push_0
+      213: 2094393731936133454
+    second: ChangeCard_Push 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ChangeCard_push_0
+      name: ChangeCard_Push 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9b4898e5b81e8ada0800000000000000
-      internalID: -5933244520357854023
+      spriteID: e41abdba008c01d10800000000000000
+      internalID: 2094393731936133454
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ChangeCard_push_0: -5933244520357854023
+      ChangeCard_Push 1_0: 2094393731936133454
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
