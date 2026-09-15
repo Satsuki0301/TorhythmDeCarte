@@ -48,6 +48,13 @@ public class PlayerController : MonoBehaviour
     {
         playerHp -= decreaseInt;
         textController.PlayerHp(playerHp);
+        try
+        {
+            //RunManagerのプレイヤーhpを更新する
+            RunManager.Instance.PlayerHp = playerHp;
+        }
+        catch
+        { }
     }
 
     //敵からの攻撃を防ぐ防御
@@ -144,6 +151,14 @@ public class PlayerController : MonoBehaviour
     {
         gold += gl;
         textController.GoldUp(gold);
+        try
+        {
+            //RunManagerのプレイヤーglを更新する
+            RunManager.Instance.PlayerGold = gl;
+        }
+        catch
+        {}
+       
     }
     /*BattleControllerが呼び出す関数
      * 呼び出し用ここまで*/

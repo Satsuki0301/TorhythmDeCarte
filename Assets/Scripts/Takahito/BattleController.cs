@@ -114,8 +114,16 @@ public class BattleContollre : MonoBehaviour
         }
         if (playerController.HpChack() <= 0)
         {
-            RunManager.Instance.InitializeRun();
-            SceneManager.LoadScene("TitleScene");
+            try
+            {
+                RunManager.Instance.InitializeRun();
+                SceneManager.LoadScene("TitleScene");
+            }
+            catch
+            {
+                SceneManager.LoadScene("TitleScene");
+            }
+           
         }
     }
 
