@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -24,7 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private BattleContollre battleController;
 
     //プレイヤーステータス
-    [SerializeField]private int playerHp = 200; //HP
+    [SerializeField]private int playerHp = 0; //HP
     [SerializeField]private int playerDefense = 0; //防御
     [SerializeField]private int cost = 8; //コスト
     [SerializeField] private int gold = 0;//ゴールド
@@ -38,7 +39,13 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-     textController.StartSetText(playerHp, playerDefense, cost, gold);   
+        //RunManagerのHpを更新する
+        playerHp = RunManager.Instance.PlayerHp;
+
+        //RunManagerのゴールドを更新する
+        gold = RunManager.Instance.PlayerGold;
+
+        textController.StartSetText(playerHp, playerDefense, cost, gold);   
     }
 
     /*呼び出し用*/
@@ -48,13 +55,13 @@ public class PlayerController : MonoBehaviour
     {
         playerHp -= decreaseInt;
         textController.PlayerHp(playerHp);
-        try
-        {
+        //try
+        //{
             //RunManagerのプレイヤーhpを更新する
             RunManager.Instance.PlayerHp = playerHp;
-        }
-        catch
-        { }
+        //}
+        //catch
+        //{ }
     }
 
     //敵からの攻撃を防ぐ防御
@@ -151,13 +158,13 @@ public class PlayerController : MonoBehaviour
     {
         gold += gl;
         textController.GoldUp(gold);
-        try
-        {
+        //try
+        //{
             //RunManagerのプレイヤーglを更新する
             RunManager.Instance.PlayerGold = gl;
-        }
-        catch
-        {}
+        //}
+        //catch
+        //{}
        
     }
     /*BattleControllerが呼び出す関数
