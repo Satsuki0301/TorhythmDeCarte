@@ -18,7 +18,10 @@ public class SceneController : MonoBehaviour
     {
         //タイトルボタンが押されたときは
         //新規ゲームの開始になるため、RunManager内のデータを初期化する
-        //RunManager.Instance.InitializeRun();
+        if (sceneName == "TitleScene")
+        {
+            RunManager.Instance.InitializeRun();
+        }
 
         //シーンの名称を利用してシーン遷移
         SceneManager.LoadScene(sceneName);

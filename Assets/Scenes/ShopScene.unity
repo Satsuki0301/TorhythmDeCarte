@@ -1061,7 +1061,7 @@ GameObject:
   - component: {fileID: 1204737769}
   - component: {fileID: 1204737768}
   m_Layer: 5
-  m_Name: ReturnTitleButton
+  m_Name: GiveUpButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1083,8 +1083,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -99.99988, y: 400}
-  m_SizeDelta: {x: 180, y: 90}
+  m_AnchoredPosition: {x: -100, y: 410}
+  m_SizeDelta: {x: 180, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1204737768
 MonoBehaviour:
@@ -1127,7 +1127,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 1141339532889810458, guid: d3b856a4a92b60d43bb048637316a58c, type: 3}
+    m_HighlightedSprite: {fileID: -7895882330811165929, guid: f96959adcbe1a9e4fa87aee82e7ee23e, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -1174,7 +1174,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2972562793236922318, guid: 10c4998d6e41e6143b839c73104b719f, type: 3}
+  m_Sprite: {fileID: 5977909681173559098, guid: aadcf3f6e3ab1fd49892b31993cf2e4f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

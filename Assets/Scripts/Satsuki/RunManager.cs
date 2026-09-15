@@ -8,11 +8,20 @@ public class RunManager : MonoBehaviour
 {
     public static RunManager Instance { get; private set; }
 
+    //現在のノード(初期値は0)
     public int CurrentNodeId = 0;
 
+    //マップのデータ(初期値はnull)
     public List<MapSceneController.NodeData> MapData = new();
 
+    //マップシーンで描画するプレイヤーの位置(初期値は(-300, 0))
     public Vector2 PlayerIconPosition = new Vector2(-300, 0);
+
+    //プレイヤーのHP(初期値は50)
+    public int PlayerHp = 50;
+
+    //プレイヤーが所持しているゴールド(初期値は0)
+    public int PlayerGold = 0;
 
     /// <summary>
     /// ゲーム起動時に発火
@@ -31,9 +40,8 @@ public class RunManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 新しくゲームを再開した時に発火する
+    /// クリアシーンを読み込んだ時、プレイヤーが死んだときに発火
     /// RunManagerに登録している変数等を初期化する
-    /// タイトルシーンを読み込んだ時に発火させたい(今後実装)
     /// </summary>
     public void InitializeRun()
     {
@@ -42,5 +50,7 @@ public class RunManager : MonoBehaviour
         CurrentNodeId = 0;
         MapData.Clear();
         PlayerIconPosition = new Vector2(-300, 0);
+        PlayerHp = 50;
+        PlayerGold = 0;
     }
 }
