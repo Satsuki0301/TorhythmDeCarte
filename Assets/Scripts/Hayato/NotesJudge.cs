@@ -82,11 +82,14 @@ public class NotesJudge : MonoBehaviour
             {
                 this.rhythmDelta = 0f;
 
-                // リストを投げ渡すのと　カメラの切り替えはたかひとのやつ
+                // リストを投げ渡すのと カメラの切り替えはたかひとのやつ
                 BC.GetList(percentList);
-                BC.BattleCameraActive();
-                percentList.Clear();
+
                 NG.Reset();
+
+                BC.BattleCameraActive();
+
+                percentList.Clear();
 
                 DB.DeleteCntReset();
                 click = 0;
@@ -98,6 +101,7 @@ public class NotesJudge : MonoBehaviour
                 NG.Flag();
 
                 i = 0;
+
 
             }
 
