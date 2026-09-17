@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// アタッチされたオブジェクトがクリックされた時に削除する
 /// </summary>
-public class ClickToDelete : MonoBehaviour
+public class ClickToBuy : MonoBehaviour
 {
     //シーン名称を受け取るための変数
     private string sceneName;
@@ -23,11 +23,14 @@ public class ClickToDelete : MonoBehaviour
     /// </summary>
     private void OnMouseDown()
     {
-        //現在シーンがショップなら
-        if (sceneName == "ShopScene")
+        //現在シーンがショップでゴールドが10以上なら
+        if (sceneName == "ShopScene" && RunManager.Instance.PlayerGold >= 10)
         {
+            //RunManagerのPlayerGoldを減らしたゴールドと同じにする
+            RunManager.Instance.PlayerGold -= 10;
+
             //アイテムを追加する処理
-            Debug.Log("カードを購入したような気がする");
+            Debug.Log("レリックを購入したような気がする");
 
             //このスクリプトがアタッチされたオブジェクトを削除
             Destroy(gameObject);
