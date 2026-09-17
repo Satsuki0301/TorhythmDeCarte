@@ -559,7 +559,7 @@ GameObject:
   - component: {fileID: 3477630600254546186}
   - component: {fileID: 6510969206501068805}
   m_Layer: 6
-  m_Name: CardTestv5
+  m_Name: Card
   m_TagString: card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
