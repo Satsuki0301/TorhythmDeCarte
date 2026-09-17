@@ -1,13 +1,7 @@
-using NUnit.Framework;
-using NUnit.Framework.Internal;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -35,6 +29,8 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Canvas nameCanvas;
     [SerializeField] private Canvas hpCanvas;
     [SerializeField] private Vector2 offset;
+    [SerializeField] private Image defense;
+    [SerializeField] private TextMeshProUGUI defenseInt;
 
     //敵のエクセルデータ
     [SerializeField] private Enemy enemyData;
@@ -56,7 +52,7 @@ public class EnemyController : MonoBehaviour
     private List<String> attackPatternList = new List<string>(); //攻撃パターンの種類
     private List<int> behaviorPatternrateList = new List<int>(); //攻撃パターンの確率
 
-    float test = 0;
+    private int nowDefense = 0;
 
 
 
@@ -65,11 +61,6 @@ public class EnemyController : MonoBehaviour
     {
         //Debug.Log(enemyHp);
         enemySpriteList.Add(new EnemySpriteList(enemyData.dataArray[0].Enemyname, spriteList[0] ));
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
     }
 
     void Awake()
@@ -88,57 +79,6 @@ public class EnemyController : MonoBehaviour
         my.sprite = SetSprite(spriteName);
     }
 
-
-    /*呼び出し用(public)*/
-    //バトルコントローラーの宣言
-    public void StartSet(BattleContollre battleContollre)
-    {
-        this.battleContollre = battleContollre;
-        Debug.Log(battleContollre);
-    }
-
-    //敵の攻撃
-    public void BehaviorPattern()
-    {
-        int s = Random.Range(1, 101);
-        for (int i = 0; i < attackPatterns; i++)
-        {
-            if (s < behaviorPatternrateList[i])
-            {
-                switch (attackPatternList[i])
-                {
-                    case "ATK":
-                        Attack();
-                        return;
-                    case "DEF":
-                        Defense();
-                        return;
-                    default:
-                        Debug.Log("エラー");
-                        return;
-                }
-            }
-        }
-        
-    }
-
-    //プレイヤーからの攻撃でHpを減少
-    public void HpDecrease(int damage)
-    {
-        this.enemyHp -= damage;
-        EnemyHp(enemyHp);
-        Debug.Log(enemyHp);
-        //HPが0以下のときは敵を削除
-        if (enemyHp <= 0)
-        {
-            battleContollre.EnemyDie(this);
-            GoldDrop();
-            Destroy(this.gameObject);
-        }
-    }
-    /*呼び出し用ここまで*/
-
-
     /*自分用*/
     //敵ステータスの初期化
     private void SetStart()
@@ -148,10 +88,8 @@ public class EnemyController : MonoBehaviour
         this.enemyName = enemyData.dataArray[s].Enemyname;
         //HPMax
         this.enemyMaxHp = enemyData.dataArray[s].Hp;
-        //this.enemyMaxHp = enemyData.dataArray[s].Hp * 10;
         //HP
         this.enemyHp = enemyData.dataArray[s].Hp;
-        //this.enemyHp = enemyData.dataArray[s].Hp * 10;
         //アタック
         this.enemyAttack = enemyData.dataArray[s].Attack;
         //ディフェンス
@@ -169,22 +107,6 @@ public class EnemyController : MonoBehaviour
             behaviorPatternrateList.Add((int)enemyData.dataArray[0].GetType().
                 GetProperty($"Attackpatternrate{i}").GetValue(enemyData.dataArray[s]));
         }
-    }
-
-    public void SetCanvasPosition(float pos)
-    {
-        nameCanvas.transform.localPosition = new Vector3(0, 10f, 0);
-        hpCanvas.transform.localPosition = new Vector3(0, -10f, 0);
-    }
-
-    //敵のHPの更新
-    private void EnemyHp(int enemyHp)
-    {
-        //HPの変数の更新
-        this.enemyHp = enemyHp;
-        enemyHpUI.value = enemyHp;
-        enemyHpText.text = enemyHp.ToString();
-        
     }
 
     //敵の画像の設定
@@ -226,10 +148,25 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+
+
+    //敵のHPの更新
+    private void EnemyHp(int enemyHp)
+    {
+        //HPの変数の更新
+        this.enemyHp = enemyHp;
+        enemyHpUI.value = enemyHp;
+        enemyHpText.text = enemyHp.ToString();
+        defenseInt.text = nowDefense.ToString();
+
+    }
+
+   
+
     //ゴールドのドロップ
     private void GoldDrop()
     {
-        int i = Random.Range(1, 15);
+        int i = Random.Range(5, 16);
         battleContollre.GoldGet(i);
     }
 
@@ -245,7 +182,78 @@ public class EnemyController : MonoBehaviour
 
     private void Defense()
     {
-        Debug.Log("防ぐ");
+        nowDefense += enemyDefense;
+        defenseInt.text = nowDefense.ToString();
     }
     /*自分用ここまで*/
+
+    /*呼び出し用(public)*/
+    //バトルコントローラーの宣言
+    public void StartSet(BattleContollre battleContollre)
+    {
+        this.battleContollre = battleContollre;
+        Debug.Log(battleContollre);
+    }
+
+    //敵の攻撃
+    public void BehaviorPattern()
+    {
+        nowDefense = 0;
+        defenseInt.text = nowDefense.ToString();
+        int s = Random.Range(1, 101);
+        for (int i = 0; i < attackPatterns; i++)
+        {
+            if (s < behaviorPatternrateList[i])
+            {
+                switch (attackPatternList[i])
+                {
+                    case "ATK":
+                        Attack();
+                        return;
+                    case "DEF":
+                        Defense();
+                        return;
+                    default:
+                        Debug.Log("エラー");
+                        return;
+                }
+            }
+        }
+        
+        
+
+    }
+
+    //プレイヤーからの攻撃でHpを減少
+    public void HpDecrease(int damage)
+    {
+        //防御してたら防した分だけ減らす
+        if (nowDefense > 0)
+        {
+            damage -= nowDefense;
+            if (damage < 0)
+            {
+                damage = 0;
+            }
+        }
+        //敵のHpを減らす
+        this.enemyHp -= damage;
+        EnemyHp(enemyHp);
+        Debug.Log(enemyHp);
+        //HPが0以下のときは敵を削除
+        if (enemyHp <= 0)
+        {
+            battleContollre.EnemyDie(this);
+            GoldDrop();
+            Destroy(this.gameObject);
+        }
+    }
+
+    public void SetCanvasPosition(float pos)
+    {
+        nameCanvas.transform.localPosition = new Vector3(0, 10f, 0);
+        hpCanvas.transform.localPosition = new Vector3(0, -10f, 0);
+        defense.transform.localPosition = new Vector3(-0.8f, 0, 0);
+    }
+    /*呼び出し用ここまで*/
 }
