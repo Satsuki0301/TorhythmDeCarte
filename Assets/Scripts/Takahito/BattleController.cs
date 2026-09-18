@@ -108,6 +108,9 @@ public class BattleContollre : MonoBehaviour
 
     private int step = 0;
 
+    //メトロノームのスクリプト
+    [SerializeField] private MetronomeSound metronomeSound;
+
     private void Awake()
     {
         tasks = new DelayTask[]
@@ -408,6 +411,9 @@ public class BattleContollre : MonoBehaviour
     //リズムゲームが終わったらカメラをバトルに戻す
     public void BattleCameraActive()
     {
+        //メトロノームを停止する
+        metronomeSound.StopMetronome();
+
         //サブカメラを消す
         rhythmCamera.SetActive(false);
         //メインカメラを表示
@@ -495,6 +501,9 @@ public class BattleContollre : MonoBehaviour
         battleCamera.SetActive(false);
         //サブカメラを表示
         rhythmCamera.SetActive(true);
+
+        //メトロノームを開始
+        metronomeSound.StartMetronome();
     }
 
 

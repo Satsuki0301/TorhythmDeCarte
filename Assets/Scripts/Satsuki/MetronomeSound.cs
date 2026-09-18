@@ -9,7 +9,7 @@ public class MetronomeSound : MonoBehaviour
     [SerializeField] private float bpm = 120f;
 
     //メトロノーム起動時から一拍目までの遅延
-    [SerializeField] private double startDelay = 0.1;
+    [SerializeField] private double startDelay = 0.5;
 
     //AudioSourceコンポーネント
     private AudioSource audioSource;
