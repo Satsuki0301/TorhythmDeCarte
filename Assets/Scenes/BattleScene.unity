@@ -741,7 +741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 158852151}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882073}
@@ -816,7 +816,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   BC: {fileID: 949847065}
 --- !u!4 &210882074
 Transform:
@@ -2460,7 +2460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_BattleContolre
   deckController: {fileID: 590686946}
   handController: {fileID: 2081920593}
-  enemyController: {fileID: 2402432481139952993, guid: 6a50250d5d2655a458d578fb09fb7227, type: 3}
+  enemyController: {fileID: 540022238744942548, guid: 4f92729594a01a14a9ca06a164242a7c, type: 3}
   playerController: {fileID: 144033421}
   changeCardController: {fileID: 766732278}
   relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
@@ -2468,7 +2468,7 @@ MonoBehaviour:
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   turnButton: {fileID: 438447689}
-  enemyObj: {fileID: 2542658486115843384, guid: 6a50250d5d2655a458d578fb09fb7227, type: 3}
+  enemyObj: {fileID: 4673019546662153151, guid: 4f92729594a01a14a9ca06a164242a7c, type: 3}
   enemyArea: {fileID: 517182164}
   enemyAreaMax: {fileID: 1964710800}
   enemyAreaMin: {fileID: 1043481747}
