@@ -1,9 +1,4 @@
-using Assets.Scripts;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-#if UNITY_EDITOR
-using UnityEditor.Tilemaps;
-#endif
 using UnityEngine;
 
 public class HSNotesGenerator : MonoBehaviour
@@ -79,7 +74,13 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                rhythm = (bool)notesData.dataArray[0].GetType().GetProperty($"Binary{rCount}").GetValue(notesData.dataArray[notesList[loop]]);
+                Debug.Log("loop" + loop + " rCount" + rCount);
+                Debug.Log("あああ　" + notesList[loop]);
+                rhythm = (bool)notesData
+                    .dataArray[0]
+                    .GetType()
+                    .GetProperty($"Binary{rCount}")
+                    .GetValue(notesData.dataArray[notesList[loop]]);
 
                 rCount--;
 
@@ -104,7 +105,7 @@ public class HSNotesGenerator : MonoBehaviour
         for (int i = 0; i < cardNum; i++)
         {
             // excelのデータ量に応じて Random.Range(1, ?) の値を変える
-            random = ((levelList[i] - 1) * 8)  + Random.Range(1, 9);
+            random = ((levelList[i] - 1) * 8)  + Random.Range(0, 8);
             notesList.Add(random);
         }
     }
