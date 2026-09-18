@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.XR;
 using Random = UnityEngine.Random;
 
 /*
@@ -27,6 +26,17 @@ using Random = UnityEngine.Random;
 
 public class BattleContollre : MonoBehaviour
 {
+    private class DelayTask
+    {
+        public float delay;
+        public Action action;
+
+        public DelayTask(float delay, Action action)
+        {
+            this.delay = delay;
+            this.action = action;
+        }
+    }
 
     //ほかのスクリプト呼び出し
     [SerializeField] private DeckController deckController;
@@ -80,9 +90,34 @@ public class BattleContollre : MonoBehaviour
 
 
     //テスト用
-    private int drawInt; 
+    private int drawInt;
+
+    private bool test1 = false;
+    private bool test2 = true;
+    private bool test3 = true;
+    private float delayA = 1f;
+    private float delayB = 2f;
+    private float delayC = 3f;
 
 
+    private Queue<DelayTask> taskQueue = new Queue<DelayTask>();
+    private DelayTask[] tasks;
+
+    private float timer;
+    private bool running;
+
+    private int step = 0;
+
+    private void Awake()
+    {
+        tasks = new DelayTask[]
+        {
+        
+        new DelayTask(delayA, PlayerAttack),
+        new DelayTask(delayB, EnemyAttack),
+        new DelayTask(delayC, UseCardReset),
+        };
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -92,10 +127,9 @@ public class BattleContollre : MonoBehaviour
 
         //敵を生成
         EnemyGenerate();
-
     }
 
-    // Update is called once per frame
+// Update is called once per frame
     void Update()
     {
         if (delayFlag)
@@ -126,20 +160,70 @@ public class BattleContollre : MonoBehaviour
 
         }
 
-        if(Time.timeScale == 0)
+        if (running)
         {
-            this.delayDelta += Time.unscaledDeltaTime;
+            return;
+        }
+            
+        timer -= Time.deltaTime;
 
-            if (this.delayDelta > this.delaySpan)
-            {
-                this.delayDelta = 0f;
+        if (timer > 0f)
+        {
+            return;
+        }
+        //Debug.Log("2秒経過");
+        //step += 1;
+        //delaySpan = 2f;
 
-                Time.timeScale = 1;
+        ExecuteNext();
+
+        //if(test1)
+        //{
+        //    this.delayDelta += Time.deltaTime;
+
+        //    if (this.delayDelta > this.delaySpan)
+        //    {
+        //        this.delayDelta = 0f;
+
+        //        Time.timeScale = 1;
 
 
-             }
+        //     }
+        //}
+    }
+
+    private void ExecuteNext()
+    {
+        if (taskQueue.Count == 0)
+        {
+            running = false;
+            return;
+        }
+
+        DelayTask task = taskQueue.Dequeue();
+
+        timer = task.delay;
+        running = true;
+
+        if (task.delay <= 0f)
+        {
+            task.action();
+            ExecuteNext();
         }
     }
+
+    public void StartSequence()
+    {
+        taskQueue.Clear();
+
+        foreach (var task in tasks)
+        {
+            taskQueue.Enqueue(task);
+        }
+
+        ExecuteNext();
+    }
+
 
     /*呼び出し用(public)*/
     /*CardControllerが呼び出す関数*/
@@ -364,27 +448,43 @@ public class BattleContollre : MonoBehaviour
     //戻るボタンが押されたとき
     private void Back()
     {
-        //Time.timeScale = 0;
-
-        Debug.Log("手札の破棄");
-        //手札破棄
+        //test1 = true;
+        ////Time.timeScale = 0;
+        //if(step == 0 && test1)
+        //{
+            Debug.Log("手札の破棄");
+        //    //手札破棄
         handController.TurnEnd();
+        //    //test1 = false;
+        //}
+
+
+        //if(step == 1 && test1)
+        //{
+        //    PlayerAttack();
+        //    test1 = false;
+        //    return;
+        //}
+
+        //Back();
+
+        StartSequence();
         //Invoke("handController.TurnEnd", delaySpan);
-        PlayerAttack();
+        //PlayerAttack();
         //Invoke("PlayerAttack", delaySpan);
 
-        
 
-        Debug.Log("相手の攻撃");
-        delaySpan += 0.5f;
-        test();
+
+
+        //delaySpan += 0.5f;
+        //EnemyAttack();
         //Invoke("test", delaySpan);
 
 
         //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
 
-        delaySpan += 1f;
-        UseCardReset();
+        //delaySpan += 1f;
+        //UseCardReset();
         //Invoke("UseCardReset", delaySpan);
     }
 
@@ -455,23 +555,16 @@ public class BattleContollre : MonoBehaviour
     //プレイヤーの攻撃または防御
     private void PlayerAttack()
     {
-        
+        Debug.Log("自分の攻撃");
         float power = 0;
         for (int i = 0; i < useCardCount; i++)
         {
-            Debug.Log(i);
             if (enemyControllers.Count > 0)
             {
-                Debug.Log(i + "一つ目のif");
                 if (Atype[i] == ATypeATK)
                 {
-                    Debug.Log(i + "2つ目のif");
                     if (Stype[i] == STypeAll)
                     {
-                        Debug.Log(i + "3つ目のif");
-                        Debug.Log(maxPowerCards[i]);
-                        Debug.Log(minPowerCards[i]);
-                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -486,10 +579,6 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeDouble)
                     {
-                        Debug.Log(i + "3つ目のif");
-                        Debug.Log(maxPowerCards[i]);
-                        Debug.Log(minPowerCards[i]);
-                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -503,10 +592,6 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeSingle)
                     {
-                        Debug.Log(i + "3つ目のif");
-                        Debug.Log(maxPowerCards[i]);
-                        Debug.Log(minPowerCards[i]);
-                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -544,8 +629,9 @@ public class BattleContollre : MonoBehaviour
     /*自分用ここまで*/
 
     //テスト用
-    private void test()
+    private void EnemyAttack()
     {
+        Debug.Log("相手の攻撃");
         //相手の攻撃テスト
         if (enemyControllers.Count <= 0)
         {
