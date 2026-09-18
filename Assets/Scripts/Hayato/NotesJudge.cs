@@ -9,6 +9,7 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.UI;
 
 public class NotesJudge : MonoBehaviour
 //public class HSJudge : HSNotesGenerator
@@ -32,6 +33,8 @@ public class NotesJudge : MonoBehaviour
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 0;
 
+    //[SerializeField] SpriteRenderer fireworks;
+
     private float rhythmSpan = 2.0f;    // リズムが終わってから余裕を持たせる
     private float rhythmDelta;        　// 時間カウント
 
@@ -52,6 +55,7 @@ public class NotesJudge : MonoBehaviour
         judge = GameObject.Find("judge2");
         COMBO.text = "<mark=#FFFFFF padding=\"30, 30, 1.5, 1.5\">";
         score = 0;
+        //fireworks.enabled = false;
     }
 
     void Update()
@@ -85,6 +89,7 @@ public class NotesJudge : MonoBehaviour
                 // リストを投げ渡すのと カメラの切り替えはたかひとのやつ
                 BC.GetList(percentList);
 
+                //fireworks.enabled = false;
                 NG.Reset();
 
                 BC.BattleCameraActive();
@@ -115,6 +120,7 @@ public class NotesJudge : MonoBehaviour
             {
                 this.PGBMDelta = 0f;
                 PGBM.text = "";
+                //fireworks.enabled = false;
             }
 
         }
@@ -172,13 +178,13 @@ public class NotesJudge : MonoBehaviour
                 case < 0.1f:
                     // 100%
                     PGBM.color = new Color(255, 255, 0); // yellow
-                    PGBM.text = "perfect";
+                    PGBM.text = "Perfect";
                     score += 1000;
                     break;
                 case < 0.2f:
                     // 75%
                     PGBM.color = new Color(0, 255, 0); // green
-                    PGBM.text = "great";
+                    PGBM.text = "Great";
                     score += 750;
                     break;
                 case < 0.3f:
@@ -190,17 +196,18 @@ public class NotesJudge : MonoBehaviour
                 case < 0.4f:
                     // 25%
                     PGBM.color = new Color(0, 0, 255); // blue
-                    PGBM.text = "bad";
+                    PGBM.text = "Bad";
                     score += 250;
                     break;
                 default:
                     // 0%
                     PGBM.color = new Color(255, 0, 0); // red
-                    PGBM.text = "miss";
+                    PGBM.text = "Miss";
                     break;
             }
 
             click++;
+            //fireworks.enabled = true;
 
             // 打ったノーツを消す
             Destroy(notes);

@@ -20,7 +20,7 @@ public class BarSetting : MonoBehaviour
         Destroy(notes.gameObject);
 
         PGBM.color = new Color(255, 0, 0); // red
-        PGBM.text = "miss";
+        PGBM.text = "Miss";
 
         deleteCnt++;
     }
