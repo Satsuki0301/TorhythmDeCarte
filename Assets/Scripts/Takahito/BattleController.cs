@@ -380,45 +380,8 @@ public class BattleContollre : MonoBehaviour
         seq.AppendCallback(() => EnemyAttack());
         seq.AppendInterval(1f);
         seq.AppendCallback(() => UseCardReset());
+
         seq.Play();
-        //test1 = true;
-        ////Time.timeScale = 0;
-        //if(step == 0 && test1)
-        //{
-        //Debug.Log("èD‚Ì”jŠü");
-        //èD”jŠü
-        //handController.TurnEnd();
-        //    //test1 = false;
-        //}
-
-
-        //if(step == 1 && test1)
-        //{
-        //    PlayerAttack();
-        //    test1 = false;
-        //    return;
-        //}
-
-        //Back();
-
-        //StartSequence();
-        //Invoke("handController.TurnEnd", delaySpan);
-        //PlayerAttack();
-        //Invoke("PlayerAttack", delaySpan);
-
-
-
-
-        //delaySpan += 0.5f;
-        //EnemyAttack();
-        //Invoke("test", delaySpan);
-
-
-        //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
-
-        //delaySpan += 1f;
-        //UseCardReset();
-        //Invoke("UseCardReset", delaySpan);
     }
 
     //ƒŠƒYƒ€ƒQ[ƒ€‚É‰æ–Ê•ÏX
