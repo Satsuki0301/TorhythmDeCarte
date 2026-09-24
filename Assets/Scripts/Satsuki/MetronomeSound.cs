@@ -6,7 +6,7 @@ using UnityEngine;
 public class MetronomeSound : MonoBehaviour
 {
     //メトロノームのBPM
-    [SerializeField] private float bpm = 120f;
+    [SerializeField] private float bpm = 119f;
 
     //メトロノーム起動時から一拍目までの遅延
     [SerializeField] private double startDelay = 0.5;
