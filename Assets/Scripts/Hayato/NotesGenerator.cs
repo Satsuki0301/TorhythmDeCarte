@@ -74,8 +74,8 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                Debug.Log("loop" + loop + " rCount" + rCount);
-                Debug.Log("Ç†Ç†Ç†Å@" + notesList[loop]);
+                //Debug.Log("loop" + loop + " rCount" + rCount);
+                //Debug.Log("Ç†Ç†Ç†Å@" + notesList[loop]);
                 rhythm = (bool)notesData
                     .dataArray[0]
                     .GetType()
