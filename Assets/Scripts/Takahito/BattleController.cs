@@ -163,36 +163,36 @@ public class BattleContollre : MonoBehaviour
 
         }
 
-        if (running)
-        {
-            return;
-        }
-            
-        timer -= Time.deltaTime;
-
-        if (timer > 0f)
-        {
-            return;
-        }
-        //Debug.Log("2•bŒo‰ß");
-        //step += 1;
-        //delaySpan = 2f;
-
-        ExecuteNext();
-
-        //if(test1)
+        //if (running)
         //{
-        //    this.delayDelta += Time.deltaTime;
-
-        //    if (this.delayDelta > this.delaySpan)
-        //    {
-        //        this.delayDelta = 0f;
-
-        //        Time.timeScale = 1;
-
-
-        //     }
+        //    return;
         //}
+            
+        //timer -= Time.deltaTime;
+
+        //if (timer > 0f)
+        //{
+        //    return;
+        //}
+        ////Debug.Log("2•bŒo‰ß");
+        ////step += 1;
+        ////delaySpan = 2f;
+
+        //ExecuteNext();
+
+        ////if(test1)
+        ////{
+        ////    this.delayDelta += Time.deltaTime;
+
+        ////    if (this.delayDelta > this.delaySpan)
+        ////    {
+        ////        this.delayDelta = 0f;
+
+        ////        Time.timeScale = 1;
+
+
+        ////     }
+        ////}
     }
 
     private void ExecuteNext()
@@ -474,23 +474,23 @@ public class BattleContollre : MonoBehaviour
 
         //Back();
 
-        StartSequence();
+        //StartSequence();
         //Invoke("handController.TurnEnd", delaySpan);
-        //PlayerAttack();
+        PlayerAttack();
         //Invoke("PlayerAttack", delaySpan);
 
 
 
 
         //delaySpan += 0.5f;
-        //EnemyAttack();
+        EnemyAttack();
         //Invoke("test", delaySpan);
 
 
         //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
 
         //delaySpan += 1f;
-        //UseCardReset();
+        UseCardReset();
         //Invoke("UseCardReset", delaySpan);
     }
 
