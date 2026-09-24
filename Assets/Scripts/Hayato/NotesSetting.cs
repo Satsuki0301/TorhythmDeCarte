@@ -23,7 +23,7 @@ public class NotesSetting : MonoBehaviour
     void Update()
     {
 
-        NG.Color();
+        //image.color = NG.Color();
 
         // ノーツを前方（-Z方向）に移動させる
         transform.position -= transform.right * Time.deltaTime * notesSpeed;

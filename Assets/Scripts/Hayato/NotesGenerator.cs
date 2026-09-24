@@ -48,7 +48,7 @@ public class HSNotesGenerator : MonoBehaviour
         CardRandom();
         flg = false;
 
-        //typeList = BC.RhythmAtype();
+        typeList = BC.RhythmAtype();
 
     }
 
@@ -71,14 +71,14 @@ public class HSNotesGenerator : MonoBehaviour
                 spawnCount = 0;
             }
 
-            if (typeList[loop] == "ATK")
-            {
-                color = red;
-            }
-            else
-            {
-                color = blue;
-            }
+            //if (typeList[loop] == "ATK")
+            //{
+            //    color = red;
+            //}
+            //else
+            //{
+            //    color = blue;
+            //}
 
             // ŽžŠÔƒJƒEƒ“ƒg
             this.delta += Time.deltaTime;
@@ -141,7 +141,7 @@ public class HSNotesGenerator : MonoBehaviour
         levelList.Clear();
         rCount = 16;
 
-        //typeList = BC.RhythmAtype();
+        typeList = BC.RhythmAtype();
     }
 
     public void ResetCardNum()
