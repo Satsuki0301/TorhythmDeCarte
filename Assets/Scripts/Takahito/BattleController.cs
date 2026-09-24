@@ -374,11 +374,12 @@ public class BattleContollre : MonoBehaviour
         seq = DOTween.Sequence();
         seq.AppendCallback(() => Debug.Log("ŽèŽD‚Ì”jŠü"));
         seq.AppendCallback(() => handController.TurnEnd());
-        seq.AppendInterval(1f);
+        seq.AppendInterval(3f);
         seq.AppendCallback(() => PlayerAttack());
-        seq.AppendInterval(1f);
+        seq.AppendInterval(3f);
         seq.AppendCallback(() => EnemyAttack());
-        seq.AppendInterval(1f);
+        seq.AppendInterval(3f);
+        seq.AppendCallback(() => Debug.Log("ƒŠƒZƒbƒg"));
         seq.AppendCallback(() => UseCardReset());
 
         seq.Play();
@@ -464,6 +465,7 @@ public class BattleContollre : MonoBehaviour
                 {
                     if (Stype[i] == STypeAll)
                     {
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -478,6 +480,7 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeDouble)
                     {
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
@@ -491,6 +494,7 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeSingle)
                     {
+                        Debug.Log(attackList[i]);
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
