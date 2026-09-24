@@ -741,7 +741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 158852151}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882073}
@@ -815,9 +815,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc55a6b5bfd3cb42b4460dd2909633b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
-  notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
-  notesB: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   BC: {fileID: 949847065}
 --- !u!4 &210882074
 Transform:
@@ -1051,8 +1050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSBar
   JU: {fileID: 158852154}
   PGBM: {fileID: 1036686777}
-  notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
-  notesB: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
+  notes: {fileID: 0}
 --- !u!1 &282953759
 GameObject:
   m_ObjectHideFlags: 0

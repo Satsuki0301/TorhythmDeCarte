@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1656876444298725359}
   - component: {fileID: -3398070995931442304}
   m_Layer: 0
-  m_Name: notesR
+  m_Name: notes
   m_TagString: notes
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7043369348167140267, guid: 35cb0389a55401742b13106c342803b4, type: 3}
+  m_Sprite: {fileID: -5240741044507839985, guid: efb7c5001913ddf4caf22e97a9dbd0f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

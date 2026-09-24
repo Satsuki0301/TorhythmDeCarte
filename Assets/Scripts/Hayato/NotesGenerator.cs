@@ -3,11 +3,13 @@ using UnityEngine;
 
 public class HSNotesGenerator : MonoBehaviour
 {
-    [SerializeField] protected GameObject notesR;
-    [SerializeField] protected GameObject notesB;
+    [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
     [SerializeField] private BattleContollre BC;
+
+    //[SerializeField] private SpriteRenderer image;
+
 
     private int random = 0;
 
@@ -63,13 +65,20 @@ public class HSNotesGenerator : MonoBehaviour
         if (loop < cardNum)
         {
 
-
-
             if (spawnCount >= measure)
             {
                 loop++;
                 spawnCount = 0;
             }
+
+            //if (typeList[loop] == "ATK")
+            //{
+            //    color = red;
+            //}
+            //else
+            //{
+            //    color = blue;
+            //}
 
             // 時間カウント
             this.delta += Time.deltaTime;
@@ -98,17 +107,8 @@ public class HSNotesGenerator : MonoBehaviour
                 if (rhythm == true)
                 {
                     // ここでノーツを生成する
-                    if (typeList[loop] == "ATK")
-                    {
-                        GameObject go = Instantiate(notesR);
-                        go.transform.position = new Vector3(10, 0, 0);
-                    }
-                    else
-                    {
-                        GameObject go = Instantiate(notesB);
-                        go.transform.position = new Vector3(10, 0, 0);
-                    }
-
+                    GameObject go = Instantiate(notes);
+                    go.transform.position = new Vector3(10, 0, 0);
                 } // if rhythm == true
 
             } // if delta > span
@@ -152,11 +152,6 @@ public class HSNotesGenerator : MonoBehaviour
     public List<int> Num()
     {
         return notesList;
-    }
-
-    public List<string> AAA()
-    {
-        return typeList;
     }
 
     public Color32 Color()

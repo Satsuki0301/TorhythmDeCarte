@@ -19,8 +19,7 @@ public class NotesJudge : MonoBehaviour
     private CircleCollider2D circleCollider2D;
     public GameObject judge;
 
-    [SerializeField] protected GameObject notesR;
-    [SerializeField] protected GameObject notesB;
+    [SerializeField] protected GameObject notes;
     [SerializeField] protected notes notesData;
 
     [SerializeField] private GameObject battleCamera;
@@ -61,8 +60,7 @@ public class NotesJudge : MonoBehaviour
 
     void Update()
     {
-        notesR = GameObject.Find("notesR(Clone)");
-        notesB = GameObject.Find("notesB(Clone)");
+        notes = GameObject.Find("notes(Clone)");
         try
         {
             maxSpawn = notesData.dataArray[NG.Num()[i]].Truenumber;
@@ -151,18 +149,10 @@ public class NotesJudge : MonoBehaviour
             try
             {
                 // "ノーツの判定位置とノーツの距離"を測る
-                float offset = Mathf.Abs(notesR.transform.position.x - judge.transform.position.x);
-                JudgementR(offset);
+                float offset = Mathf.Abs(notes.transform.position.x - judge.transform.position.x);
+                Judgement(offset);
             }
             catch{}
-
-            try
-            {
-                // "ノーツの判定位置とノーツの距離"を測る
-                float offset = Mathf.Abs(notesB.transform.position.x - judge.transform.position.x);
-                JudgementB(offset);
-            }
-            catch { }
         }
     }
 
@@ -178,7 +168,7 @@ public class NotesJudge : MonoBehaviour
 
     // ノーツをたたいた時にどれくらい離れているかを判定し
     // perfect great good bad miss を返す
-    void JudgementR(float offset)
+    void Judgement(float offset)
     {
         // "ノーツの判定位置とノーツの距離"が0.5f以内の場合のみ
         if (offset < 0.5f)
@@ -220,58 +210,7 @@ public class NotesJudge : MonoBehaviour
             //fireworks.enabled = true;
 
             // 打ったノーツを消す
-            Destroy(notesR);
-
-            // score ÷ maxSpawn でperfect率を出す。
-            // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
-            percent = Mathf.Round(score / maxSpawn / 10);
-
-        }
-    }
-
-    void JudgementB(float offset)
-    {
-        // "ノーツの判定位置とノーツの距離"が0.5f以内の場合のみ
-        if (offset < 0.5f)
-        {
-            switch (offset)
-            {
-                case < 0.15f:
-                    // 100%
-                    PGBM.color = new Color(255, 255, 0); // yellow
-                    PGBM.text = "Perfect";
-                    score += 1000;
-                    break;
-                case < 0.25f:
-                    // 75%
-                    PGBM.color = new Color(0, 255, 0); // green
-                    PGBM.text = "Great";
-                    score += 750;
-                    break;
-                case < 0.35f:
-                    // 50%
-                    PGBM.color = new Color(255, 0, 255); // purple
-                    PGBM.text = "Good";
-                    score += 500;
-                    break;
-                case < 0.45f:
-                    // 25%
-                    PGBM.color = new Color(0, 0, 255); // blue
-                    PGBM.text = "Bad";
-                    score += 250;
-                    break;
-                default:
-                    // 0%
-                    PGBM.color = new Color(255, 0, 0); // red
-                    PGBM.text = "Miss";
-                    break;
-            }
-
-            click++;
-            //fireworks.enabled = true;
-
-            // 打ったノーツを消す
-            Destroy(notesB);
+            Destroy(notes);
 
             // score ÷ maxSpawn でperfect率を出す。
             // それぞれ perfect:100 great:75 good:50 bad:25 miss:0 の score で計算
