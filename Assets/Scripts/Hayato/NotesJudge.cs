@@ -175,25 +175,25 @@ public class NotesJudge : MonoBehaviour
         { 
             switch (offset)
             {
-                case < 0.1f:
+                case < 0.15f:
                     // 100%
                     PGBM.color = new Color(255, 255, 0); // yellow
                     PGBM.text = "Perfect";
                     score += 1000;
                     break;
-                case < 0.2f:
+                case < 0.25f:
                     // 75%
                     PGBM.color = new Color(0, 255, 0); // green
                     PGBM.text = "Great";
                     score += 750;
                     break;
-                case < 0.3f:
+                case < 0.35f:
                     // 50%
                     PGBM.color = new Color(255, 0, 255); // purple
                     PGBM.text = "Good";
                     score += 500;
                     break;
-                case < 0.4f:
+                case < 0.45f:
                     // 25%
                     PGBM.color = new Color(0, 0, 255); // blue
                     PGBM.text = "Bad";
