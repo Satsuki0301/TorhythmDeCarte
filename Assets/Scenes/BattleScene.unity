@@ -487,7 +487,6 @@ MonoBehaviour:
   - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
   - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
-  _renderer: {fileID: 0}
 --- !u!50 &144033423
 Rigidbody2D:
   serializedVersion: 5
@@ -742,7 +741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 158852151}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 7b2c9e39ee4615f44967a97fc307bfe2, type: 2}
+  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882073}
@@ -816,14 +815,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbc55a6b5bfd3cb42b4460dd2909633b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
-<<<<<<< HEAD
   notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
   notesB: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
-=======
-  notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 7b2c9e39ee4615f44967a97fc307bfe2, type: 2}
->>>>>>> origin/takahito
   BC: {fileID: 949847065}
 --- !u!4 &210882074
 Transform:

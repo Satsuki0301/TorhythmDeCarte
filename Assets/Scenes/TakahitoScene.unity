@@ -1176,7 +1176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSJudge
   judge: {fileID: 0}
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 7b2c9e39ee4615f44967a97fc307bfe2, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   battleCamera: {fileID: 1271453509}
   rhythmCamera: {fileID: 1514646679}
   NG: {fileID: 1154164452}
@@ -2070,7 +2070,6 @@ MonoBehaviour:
   - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
   - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
-  _renderer: {fileID: 0}
 --- !u!1 &1150802524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2177,7 +2176,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 7b2c9e39ee4615f44967a97fc307bfe2, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   BC: {fileID: 1245013445}
 --- !u!58 &1154164453
 CircleCollider2D:
@@ -2528,7 +2527,6 @@ MonoBehaviour:
   enemyAreaMax: {fileID: 294426884}
   enemyAreaMin: {fileID: 124084829}
   useCardCount: 0
-  metronomeSound: {fileID: 0}
 --- !u!4 &1245013446
 Transform:
   m_ObjectHideFlags: 0
