@@ -818,6 +818,7 @@ MonoBehaviour:
   notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
   notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   BC: {fileID: 949847065}
+  sprite: {fileID: -5240741044507839985, guid: efb7c5001913ddf4caf22e97a9dbd0f7, type: 3}
 --- !u!4 &210882074
 Transform:
   m_ObjectHideFlags: 0

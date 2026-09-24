@@ -8,6 +8,9 @@ public class HSNotesGenerator : MonoBehaviour
 
     [SerializeField] private BattleContollre BC;
 
+    //[SerializeField] private SpriteRenderer image;
+
+
     private int random = 0;
 
     private float span = 0.125f;    // 生成速度
@@ -21,6 +24,11 @@ public class HSNotesGenerator : MonoBehaviour
     private int cardNum;    // カードを何枚使ったかを入れる
     private List<int> levelList = new List<int>();  // 使用したカードのレベルの配列
     private List<int> notesList = new List<int>();  // 流れてくるノーツの配列
+
+    private List<string> typeList = new List<string>(); // 使ったカードが攻撃か防御かの配列
+    private Color32 color; // 色
+    private Color32 red = new(255, 0, 0, 255); // 攻撃の色
+    private Color32 blue = new(0, 0, 255, 255); // 防御の色
 
     private bool rhythm;
     private int rCount = 16;
@@ -39,10 +47,14 @@ public class HSNotesGenerator : MonoBehaviour
         rCount = 16;
         CardRandom();
         flg = false;
+
+        //typeList = BC.RhythmAtype();
+
     }
 
     void Update()
     {
+
         if (flg == true)
         {
             CardRandom();
@@ -52,10 +64,20 @@ public class HSNotesGenerator : MonoBehaviour
         // cardNum に応じて処理の回数を変更
         if (loop < cardNum)
         {
+
             if (spawnCount >= measure)
             {
                 loop++;
                 spawnCount = 0;
+            }
+
+            if (typeList[loop] == "ATK")
+            {
+                color = red;
+            }
+            else
+            {
+                color = blue;
             }
 
             // 時間カウント
@@ -74,8 +96,6 @@ public class HSNotesGenerator : MonoBehaviour
                     rCount = 16;
                 }
 
-                //Debug.Log("loop" + loop + " rCount" + rCount);
-                //Debug.Log("あああ　" + notesList[loop]);
                 rhythm = (bool)notesData
                     .dataArray[0]
                     .GetType()
@@ -108,6 +128,7 @@ public class HSNotesGenerator : MonoBehaviour
             random = ((levelList[i] - 1) * 8)  + Random.Range(0, 8);
             notesList.Add(random);
         }
+
     }
 
     public void Reset()
@@ -119,6 +140,8 @@ public class HSNotesGenerator : MonoBehaviour
         notesList.Clear();
         levelList.Clear();
         rCount = 16;
+
+        //typeList = BC.RhythmAtype();
     }
 
     public void ResetCardNum()
@@ -129,6 +152,11 @@ public class HSNotesGenerator : MonoBehaviour
     public List<int> Num()
     {
         return notesList;
+    }
+
+    public Color32 Color()
+    {
+        return color;
     }
 
     public int LoopNum()
