@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,23 +7,18 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
-/*
-        private float ”CˆÓ‚Ì–¼‘Ospan = ’x‚ç‚¹‚½‚¢ŠÔ;
-        private float ”CˆÓ‚Ì–¼‘Odelta;
-        
-        if (’x‚ç‚¹‚½‚¢ˆ—‚É“ü‚éğŒ)
-        {
-             this.”CˆÓ‚Ì–¼‘Odelta += Time.deltaTime;
-             
-             if (this.”CˆÓ‚Ì–¼‘Odelta > this.”CˆÓ‚Ì–¼‘Ospan)
-             {
-                 this.”CˆÓ‚Ì–¼‘Odelta = 0f;
-                 
-                 [ˆ—]
-                 
-             }
-        }
-         */
+//ƒfƒBƒŒƒC
+//seq?.Kill();
+//seq = DOTween.Sequence();
+//seq.AppendCallback(() => Debug.Log("èD‚Ì”jŠü"));
+//seq.AppendCallback(() => handController.TurnEnd());
+//seq.AppendInterval(10f);
+//seq.AppendCallback(() => PlayerAttack());
+//seq.AppendInterval(10f);
+//seq.AppendCallback(() => EnemyAttack());
+//seq.AppendInterval(10f);
+//seq.AppendCallback(() => UseCardReset());
+//seq.Play();
 
 public class BattleContollre : MonoBehaviour
 {
@@ -91,35 +87,13 @@ public class BattleContollre : MonoBehaviour
 
     //ƒeƒXƒg—p
     private int drawInt;
-
-    private bool test1 = false;
-    private bool test2 = true;
-    private bool test3 = true;
-    private float delayA = 1f;
-    private float delayB = 2f;
-    private float delayC = 3f;
-
-
-    private Queue<DelayTask> taskQueue = new Queue<DelayTask>();
-    private DelayTask[] tasks;
-
-    private float timer;
-    private bool running;
-
-    private int step = 0;
+    private Sequence seq;
 
     //ƒƒgƒƒm[ƒ€‚ÌƒXƒNƒŠƒvƒg
     [SerializeField] private MetronomeSound metronomeSound;
 
     private void Awake()
     {
-        tasks = new DelayTask[]
-        {
-        
-        new DelayTask(delayA, PlayerAttack),
-        new DelayTask(delayB, EnemyAttack),
-        new DelayTask(delayC, UseCardReset),
-        };
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -162,71 +136,7 @@ public class BattleContollre : MonoBehaviour
             }
 
         }
-
-        //if (running)
-        //{
-        //    return;
-        //}
-            
-        //timer -= Time.deltaTime;
-
-        //if (timer > 0f)
-        //{
-        //    return;
-        //}
-        ////Debug.Log("2•bŒo‰ß");
-        ////step += 1;
-        ////delaySpan = 2f;
-
-        //ExecuteNext();
-
-        ////if(test1)
-        ////{
-        ////    this.delayDelta += Time.deltaTime;
-
-        ////    if (this.delayDelta > this.delaySpan)
-        ////    {
-        ////        this.delayDelta = 0f;
-
-        ////        Time.timeScale = 1;
-
-
-        ////     }
-        ////}
     }
-
-    private void ExecuteNext()
-    {
-        if (taskQueue.Count == 0)
-        {
-            running = false;
-            return;
-        }
-
-        DelayTask task = taskQueue.Dequeue();
-
-        timer = task.delay;
-        running = true;
-
-        if (task.delay <= 0f)
-        {
-            task.action();
-            ExecuteNext();
-        }
-    }
-
-    public void StartSequence()
-    {
-        taskQueue.Clear();
-
-        foreach (var task in tasks)
-        {
-            taskQueue.Enqueue(task);
-        }
-
-        ExecuteNext();
-    }
-
 
     /*ŒÄ‚Ño‚µ—p(public)*/
     /*CardController‚ªŒÄ‚Ño‚·ŠÖ”*/
@@ -398,6 +308,11 @@ public class BattleContollre : MonoBehaviour
         return useCardCount;
     }
 
+    public List<string> RhythmAtype()
+    {
+        return Atype;
+    }
+
     //rhythmƒQ[ƒ€‚Ì¬Œ÷—¦‚ğƒŠƒXƒg‚Åó‚¯æ‚é
     public void GetList(List<int> getAttackList)
     {
@@ -454,13 +369,25 @@ public class BattleContollre : MonoBehaviour
     //–ß‚éƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚Æ‚«
     private void Back()
     {
+
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendCallback(() => Debug.Log("èD‚Ì”jŠü"));
+        seq.AppendCallback(() => handController.TurnEnd());
+        seq.AppendInterval(1f);
+        seq.AppendCallback(() => PlayerAttack());
+        seq.AppendInterval(1f);
+        seq.AppendCallback(() => EnemyAttack());
+        seq.AppendInterval(1f);
+        seq.AppendCallback(() => UseCardReset());
+        seq.Play();
         //test1 = true;
         ////Time.timeScale = 0;
         //if(step == 0 && test1)
         //{
-            Debug.Log("èD‚Ì”jŠü");
-        //    //èD”jŠü
-        handController.TurnEnd();
+        //Debug.Log("èD‚Ì”jŠü");
+        //èD”jŠü
+        //handController.TurnEnd();
         //    //test1 = false;
         //}
 
@@ -476,21 +403,21 @@ public class BattleContollre : MonoBehaviour
 
         //StartSequence();
         //Invoke("handController.TurnEnd", delaySpan);
-        PlayerAttack();
+        //PlayerAttack();
         //Invoke("PlayerAttack", delaySpan);
 
 
 
 
         //delaySpan += 0.5f;
-        EnemyAttack();
+        //EnemyAttack();
         //Invoke("test", delaySpan);
 
 
         //Invoke("deckController.TurnStartHand(drawInt)", delaySpan);
 
         //delaySpan += 1f;
-        UseCardReset();
+        //UseCardReset();
         //Invoke("UseCardReset", delaySpan);
     }
 

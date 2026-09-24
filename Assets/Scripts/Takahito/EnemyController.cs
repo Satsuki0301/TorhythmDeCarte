@@ -1,5 +1,7 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,8 +65,10 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Image attackSetImage;
     [SerializeField] private TextMeshProUGUI attackSetText;
 
+    [SerializeField]
+    private Renderer _renderer;
 
-
+    private Sequence seq;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -246,6 +250,15 @@ public class EnemyController : MonoBehaviour
     //ƒvƒŒƒCƒ„[‚©‚ç‚ÌUŒ‚‚ÅHp‚ðŒ¸­
     public void HpDecrease(int damage)
     {
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(0.07f);
+        seq.AppendCallback(() => _renderer.enabled = true);
+        seq.AppendInterval(0.07f);
+        seq.SetLoops(2);
+        seq.Play();
+
         //–hŒä‚µ‚Ä‚½‚ç–h‚µ‚½•ª‚¾‚¯Œ¸‚ç‚·
         if (nowDefense > 0)
         {
