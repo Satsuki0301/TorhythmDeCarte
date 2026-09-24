@@ -765,7 +765,7 @@ MonoBehaviour:
   - {fileID: 7441861488978599509, guid: be74a6c33398fe34c8e1471e0938c499, type: 3}
   substrateSprite:
   - {fileID: 8574915176529702039, guid: 2255022f01429db4e9e55b43a8f4e17f, type: 3}
-  - {fileID: 2033583524629229619, guid: 501dc3e90a4a2e141ba723f1c34c1222, type: 3}
+  - {fileID: -4973404695210688271, guid: 972b3f357f3f84147bfddd878f871ea8, type: 3}
   costSR: {fileID: 6936093131253694262}
   damageMaxOneSR: {fileID: 8420534376241470775}
   damageMaxTenSR: {fileID: 5902213311342040336}
