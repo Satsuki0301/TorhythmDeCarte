@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesScripts
   image: {fileID: 8792547554579346119}
+  NG: {fileID: 0}
 --- !u!58 &-3398070995931442304
 CircleCollider2D:
   m_ObjectHideFlags: 0
