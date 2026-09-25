@@ -9,16 +9,16 @@ public class BarSetting : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI PGBM;
 
-    [SerializeField] protected GameObject notes;
+    [SerializeField] protected GameObject notesR;
+    [SerializeField] protected GameObject notesB;
     private int deleteCnt = 0;
 
     // deleteBarÇ…êGÇÍÇΩÇÁ notes Çè¡ñ≈Ç≥ÇπÇÈ
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        rigid2D = GetComponent<Rigidbody2D>();
-        notes = GameObject.Find("notes(Clone)");
-        Destroy(notes.gameObject);
 
+        Destroy(collision.gameObject);
+                
         PGBM.color = new Color(255, 0, 0); // red
         PGBM.text = "Miss";
 

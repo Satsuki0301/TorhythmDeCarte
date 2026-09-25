@@ -1,2 +1,15 @@
 fileFormatVersion: 2
-guid: 724194a622956b349bdd123ee6707631
+guid: 32e70e0697190b2488406e1568fdc408
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - JU: {instanceID: 0}
+  - PGBM: {instanceID: 0}
+  - notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
+  - notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

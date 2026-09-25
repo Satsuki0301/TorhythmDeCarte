@@ -644,8 +644,8 @@ GameObject:
   m_Component:
   - component: {fileID: 158852152}
   - component: {fileID: 158852153}
-  - component: {fileID: 158852154}
   - component: {fileID: 158852155}
+  - component: {fileID: 158852156}
   m_Layer: 2
   m_Name: judge2
   m_TagString: Untagged
@@ -727,28 +727,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &158852154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 158852151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 560c2257711abbd47b7aa8e1793c0911, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HSJudge
-  judge: {fileID: 158852151}
-  notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
-  battleCamera: {fileID: 1186892998}
-  rhythmCamera: {fileID: 282953759}
-  NG: {fileID: 210882073}
-  DB: {fileID: 247052488}
-  BC: {fileID: 949847065}
-  PGBM: {fileID: 1036686777}
-  COMBO: {fileID: 131257549}
 --- !u!58 &158852155
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -785,6 +763,29 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &158852156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 158852151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c58716e7b501aa548b9105f781dcc727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NotesJudge
+  judge: {fileID: 158852151}
+  notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
+  notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
+  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  battleCamera: {fileID: 1186892998}
+  rhythmCamera: {fileID: 282953759}
+  NG: {fileID: 210882076}
+  DB: {fileID: 247052489}
+  BC: {fileID: 949847065}
+  PGBM: {fileID: 1036686777}
+  COMBO: {fileID: 131257549}
 --- !u!1 &210882072
 GameObject:
   m_ObjectHideFlags: 0
@@ -794,8 +795,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 210882074}
-  - component: {fileID: 210882073}
   - component: {fileID: 210882075}
+  - component: {fileID: 210882076}
   m_Layer: 0
   m_Name: notes
   m_TagString: Untagged
@@ -803,21 +804,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &210882073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 210882072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbc55a6b5bfd3cb42b4460dd2909633b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
-  notes: {fileID: 6949406329707998875, guid: 433d13d7c6f86c3429dd61250d55a58a, type: 3}
-  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
-  BC: {fileID: 949847065}
 --- !u!4 &210882074
 Transform:
   m_ObjectHideFlags: 0
@@ -869,6 +855,22 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &210882076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210882072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4190f348874bc3940865bc040bbddc5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
+  notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
+  notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
+  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  BC: {fileID: 949847065}
 --- !u!1 &247052483
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,7 +883,7 @@ GameObject:
   - component: {fileID: 247052484}
   - component: {fileID: 247052486}
   - component: {fileID: 247052487}
-  - component: {fileID: 247052488}
+  - component: {fileID: 247052489}
   m_Layer: 0
   m_Name: deleteBar
   m_TagString: delete
@@ -1036,7 +1038,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &247052488
+--- !u!114 &247052489
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1045,12 +1047,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 247052483}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 724194a622956b349bdd123ee6707631, type: 3}
+  m_Script: {fileID: 11500000, guid: 32e70e0697190b2488406e1568fdc408, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HSBar
-  JU: {fileID: 158852154}
+  m_EditorClassIdentifier: Assembly-CSharp::BarSetting
+  JU: {fileID: 158852156}
   PGBM: {fileID: 1036686777}
-  notes: {fileID: 0}
+  notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
+  notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
 --- !u!1 &282953759
 GameObject:
   m_ObjectHideFlags: 0
