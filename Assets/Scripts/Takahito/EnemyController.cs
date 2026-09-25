@@ -66,6 +66,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI attackSetText;
 
     [SerializeField]private Renderer _renderer;
+    [SerializeField]private Renderer _renderer2;
     private Sequence seq;
 
 
@@ -248,15 +249,6 @@ public class EnemyController : MonoBehaviour
     //ƒvƒŒƒCƒ„[‚©‚ç‚ÌUŒ‚‚ÅHp‚ğŒ¸­
     public void HpDecrease(int damage)
     {
-        seq?.Kill();
-        seq = DOTween.Sequence();
-        seq.AppendCallback(() => _renderer.enabled = false);
-        seq.AppendInterval(0.07f);
-        seq.AppendCallback(() => _renderer.enabled = true);
-        seq.AppendInterval(0.07f);
-        seq.SetLoops(2);
-        seq.Play();
-
         //–hŒä‚µ‚Ä‚½‚ç–h‚µ‚½•ª‚¾‚¯Œ¸‚ç‚·
         if (nowDefense > 0)
         {
@@ -276,7 +268,18 @@ public class EnemyController : MonoBehaviour
             battleContollre.EnemyDie(this);
             GoldDrop();
             Destroy(this.gameObject);
+            return;
         }
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        //seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendCallback(() => _renderer2.enabled = true);
+        seq.AppendInterval(0.1f);
+        //seq.AppendCallback(() => _renderer.enabled = true);
+        seq.AppendCallback(() => _renderer2.enabled = false);
+        seq.AppendInterval(0.1f);
+        seq.SetLoops(3);
+        seq.Play();
     }
 
     //“G‚ÌUŒ‚

@@ -1,4 +1,5 @@
 using DG.Tweening;
+using NUnit.Framework.Internal;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -369,19 +370,19 @@ public class BattleContollre : MonoBehaviour
     //ñﬂÇÈÉ{É^ÉìÇ™âüÇ≥ÇÍÇΩÇ∆Ç´
     private void Back()
     {
-
+        Debug.Log(attackList[0]);
+        handController.TurnEnd();
+        PlayerAttack();
         seq?.Kill();
         seq = DOTween.Sequence();
-        seq.AppendCallback(() => Debug.Log("éËéDÇÃîjä¸"));
-        seq.AppendCallback(() => handController.TurnEnd());
-        seq.AppendInterval(1f);
-        seq.AppendCallback(() => PlayerAttack());
         seq.AppendInterval(1f);
         seq.AppendCallback(() => EnemyAttack());
         seq.AppendInterval(1f);
         seq.AppendCallback(() => UseCardReset());
 
         seq.Play();
+
+        
     }
 
     //ÉäÉYÉÄÉQÅ[ÉÄÇ…âÊñ ïœçX
@@ -464,13 +465,15 @@ public class BattleContollre : MonoBehaviour
                 {
                     if (Stype[i] == STypeAll)
                     {
-                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        int test = i;
+                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
                         power = MathF.Round(power / 100);
-                        power += minPowerCards[i];
+                        power += minPowerCards[test];
                         Debug.Log(power);
                         int s = enemyObjList.Count;
                         for (int j = 0; j < s; j++)
                         {
+                            //int test2 = j;
                             EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
                             controller.HpDecrease((int)power);
                         }
@@ -478,7 +481,9 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeDouble)
                     {
-                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        int test = i;
+                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
+                        //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
 
@@ -491,7 +496,9 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeSingle)
                     {
-                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        int test = i;
+                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
+                        //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
                         Debug.Log(power);
@@ -505,9 +512,15 @@ public class BattleContollre : MonoBehaviour
                 }
                 else if (Atype[i] == ATypeDEF)
                 {
-                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                    Debug.Log(attackList.Count);
+                    int test = i;
+                    Debug.Log(maxPowerCards[test]);
+                    Debug.Log(minPowerCards[test]);
+                    Debug.Log(attackList[test]);
+                    power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
+                    //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                     power = MathF.Round(power / 100);
-                    power += minPowerCards[i];
+                    power += minPowerCards[test];
                     Debug.Log(power);
                     playerController.DefenseUp((int)power);
                 }
@@ -539,6 +552,7 @@ public class BattleContollre : MonoBehaviour
         }
         else
         {
+            Debug.Log(enemyControllers.Count);
 
             foreach (EnemyController controller in enemyControllers)
             {

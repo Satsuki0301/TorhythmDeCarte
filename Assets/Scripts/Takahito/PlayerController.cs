@@ -36,6 +36,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Sprite[] relicSpriteList = new Sprite[0];
     private List<RelicList> relicList = new List<RelicList>();
 
+    //ダメージエフェクト
+    private float interval = 0.07f;
     [SerializeField] private Renderer _renderer;
     private Sequence seq;
 
@@ -60,10 +62,10 @@ public class PlayerController : MonoBehaviour
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendCallback(() => _renderer.enabled = false);
-        seq.AppendInterval(0.07f);
+        seq.AppendInterval(interval);
         seq.AppendCallback(() => _renderer.enabled = true);
-        seq.AppendInterval(0.07f);
-        seq.SetLoops(2);
+        seq.AppendInterval(interval);
+        seq.SetLoops(3);
         seq.Play();
         try
         {
