@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using TMPro;
 
 /// <summary>
 /// ショップシーンをコントロールする
@@ -17,9 +18,16 @@ public class ShopSceneController : MonoBehaviour
     //開発するアイテム量の想定が軽量なためインスペクター指定のほうがよさそう
     [SerializeField] private Sprite[] allItemsSprites;
 
+    //所持しているゴールドを表示するテキスト
+    [SerializeField] private TextMeshProUGUI goldText;
+
     //ショップシーンが読み込まれたときに動作する
     private void Start()
     {
+        //所持しているゴールドの枚数をテキスト表示する
+        goldText.text = RunManager.Instance.PlayerGold.ToString();
+
+        //ランダムな3種類のアイテムをスポーンさせる
         RandomItemSpawn();
     }
 

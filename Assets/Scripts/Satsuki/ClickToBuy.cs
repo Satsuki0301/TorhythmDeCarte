@@ -9,6 +9,9 @@ public class ClickToBuy : MonoBehaviour
     //シーン名称を受け取るための変数
     private string sceneName;
 
+    //テキスト表示スクリプト
+    [SerializeField] private DisplayTextController displayTextController;
+
     /// <summary>
     /// シーン読み込み時に動作
     /// </summary>
@@ -32,12 +35,13 @@ public class ClickToBuy : MonoBehaviour
             //アイテムを追加する処理
             Debug.Log("レリックを購入したような気がする");
 
-            //クリックされたオブジェクトを削除
+            //クリック時に、アタッチされたオブジェクトを削除
             Destroy(gameObject);
         }
         else
         {
-            //ゴールドが足りなければ購入できないため、
+            //ゴールドが足りないことを表示する
+            displayTextController.TextDisplay("ゴールドが足りません！");
         }
     }
 }

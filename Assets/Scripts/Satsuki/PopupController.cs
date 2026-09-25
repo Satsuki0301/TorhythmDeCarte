@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,8 +16,11 @@ public class PopupController : MonoBehaviour
     //オブジェクトをクリックした時に貼り付けるポップアップの宣言
     [SerializeField] private GameObject imagePopup;
 
-    //
-    [SerializeField] private string cardEffect;
+    //TextUIに記述する文章
+    [SerializeField] private string text;
+    
+    //テキスト表示スクリプト
+    [SerializeField] private DisplayTextController displayTextController;
 
     /// <summary>
     /// オブジェクトの画像をクリックしたときに拡大した画像を表示する
@@ -28,6 +32,9 @@ public class PopupController : MonoBehaviour
         {
             //画像を変更
             targetImage.sprite = newSprite;
+
+            //カード効果のテキストを表示する
+            displayTextController.TextDisplay(text);
 
             //ポップアップを表示
             imagePopup.SetActive(true);

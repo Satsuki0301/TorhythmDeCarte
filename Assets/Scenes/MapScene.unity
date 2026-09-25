@@ -529,7 +529,7 @@ MonoBehaviour:
   floorCount: 6
   minNodesPerFloor: 2
   maxNodesPerFloor: 3
-  debugTextController: {fileID: 1717375903}
+  displayTextController: {fileID: 1717375903}
 --- !u!1 &1026667731
 GameObject:
   m_ObjectHideFlags: 0
@@ -652,7 +652,7 @@ GameObject:
   - component: {fileID: 1655708535}
   - component: {fileID: 1655708534}
   m_Layer: 5
-  m_Name: DebugText
+  m_Name: DisplayText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -788,7 +788,7 @@ GameObject:
   - component: {fileID: 1717375902}
   - component: {fileID: 1717375903}
   m_Layer: 0
-  m_Name: DebugTextController
+  m_Name: DisplayTextController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -822,7 +822,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DebugTextController
   textUI: {fileID: 1655708534}
-  debugText: "\u305D\u306E\u30D5\u30ED\u30A2\u306F\u79FB\u52D5\u3067\u304D\u307E\u305B\u3093\uFF01"
 --- !u!1001 &1787326915
 PrefabInstance:
   m_ObjectHideFlags: 0
