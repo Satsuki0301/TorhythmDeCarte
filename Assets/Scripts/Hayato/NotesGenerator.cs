@@ -25,8 +25,6 @@ public class HSNotesGenerator : MonoBehaviour
 
     private List<string> typeList = new List<string>(); // 使ったカードが攻撃か防御かの配列
     private Color32 color; // 色
-    private Color32 red = new(255, 0, 0, 255); // 攻撃の色
-    private Color32 blue = new(0, 0, 255, 255); // 防御の色
 
     private bool rhythm;
     private int rCount = 16;
@@ -159,10 +157,10 @@ public class HSNotesGenerator : MonoBehaviour
         return typeList;
     }
 
-    public Color32 Color()
-    {
-        return color;
-    }
+    //public Color32 Color()
+    //{
+    //    return color;
+    //}
 
     public int LoopNum()
     {
