@@ -20,8 +20,17 @@ public class RunManager : MonoBehaviour
     //プレイヤーのHP(初期値は50)
     public int PlayerHp = 50;
 
+    //プレイヤーの基礎攻撃力(初期値は0)
+    public int PlayerAttackReset = 0;
+
+    //プレイヤーの基礎防御力(初期値は0)
+    public int PlayerDefenseReset = 0;
+
     //プレイヤーが所持しているゴールド(初期値は0)
     public int PlayerGold = 0;
+
+    //プレイヤーの基礎コスト(初期値は8)
+    public int CostReset = 8;
 
     /// <summary>
     /// ゲーム起動時に発火
@@ -51,6 +60,9 @@ public class RunManager : MonoBehaviour
         MapData.Clear();
         PlayerIconPosition = new Vector2(-300, 0);
         PlayerHp = 50;
+        PlayerAttackReset = 0;
+        PlayerDefenseReset = 0;
         PlayerGold = 0;
+        CostReset = 8;
     }
 }

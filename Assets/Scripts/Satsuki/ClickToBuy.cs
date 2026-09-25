@@ -32,8 +32,12 @@ public class ClickToBuy : MonoBehaviour
             //アイテムを追加する処理
             Debug.Log("レリックを購入したような気がする");
 
-            //このスクリプトがアタッチされたオブジェクトを削除
+            //クリックされたオブジェクトを削除
             Destroy(gameObject);
+        }
+        else
+        {
+            //ゴールドが足りなければ購入できないため、
         }
     }
 }

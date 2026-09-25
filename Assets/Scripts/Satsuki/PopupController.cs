@@ -15,6 +15,9 @@ public class PopupController : MonoBehaviour
     //オブジェクトをクリックした時に貼り付けるポップアップの宣言
     [SerializeField] private GameObject imagePopup;
 
+    //
+    [SerializeField] private string cardEffect;
+
     /// <summary>
     /// オブジェクトの画像をクリックしたときに拡大した画像を表示する
     /// </summary>

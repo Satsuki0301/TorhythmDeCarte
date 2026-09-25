@@ -35,6 +35,9 @@ public class MapSceneController : MonoBehaviour
     [SerializeField] private int minNodesPerFloor;
     [SerializeField] private int maxNodesPerFloor;
 
+    //移動不可時のテキスト表示スクリプト
+    [SerializeField] private DebugTextController debugTextController;
+
     //ノードの分類
     public enum NodeType
     {
@@ -394,7 +397,8 @@ public class MapSceneController : MonoBehaviour
         }
         else
         {
-            Debug.Log("移動できませんでした");
+            //移動不可であることを表示する
+            debugTextController.ShowText_Map();
         }
     }
 }
