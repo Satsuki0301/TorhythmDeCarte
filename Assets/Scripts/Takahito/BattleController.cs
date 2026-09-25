@@ -465,15 +465,13 @@ public class BattleContollre : MonoBehaviour
                 {
                     if (Stype[i] == STypeAll)
                     {
-                        int test = i;
-                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
-                        power += minPowerCards[test];
+                        power += minPowerCards[i];
                         Debug.Log(power);
                         int s = enemyObjList.Count;
                         for (int j = 0; j < s; j++)
                         {
-                            //int test2 = j;
                             EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
                             controller.HpDecrease((int)power);
                         }
@@ -481,9 +479,7 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeDouble)
                     {
-                        int test = i;
-                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
-                        //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                         power = MathF.Round(power / 100);
                         power += minPowerCards[i];
 
@@ -496,10 +492,7 @@ public class BattleContollre : MonoBehaviour
                     }
                     else if (Stype[i] == STypeSingle)
                     {
-                        int test = i;
-                        power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
-                        //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                        power = MathF.Round(power / 100);
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];                        power = MathF.Round(power / 100);
                         power += minPowerCards[i];
                         Debug.Log(power);
                         EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
@@ -512,15 +505,9 @@ public class BattleContollre : MonoBehaviour
                 }
                 else if (Atype[i] == ATypeDEF)
                 {
-                    Debug.Log(attackList.Count);
-                    int test = i;
-                    Debug.Log(maxPowerCards[test]);
-                    Debug.Log(minPowerCards[test]);
-                    Debug.Log(attackList[test]);
-                    power = (maxPowerCards[test] - minPowerCards[test]) * attackList[test];
-                    //power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
                     power = MathF.Round(power / 100);
-                    power += minPowerCards[test];
+                    power += minPowerCards[i];
                     Debug.Log(power);
                     playerController.DefenseUp((int)power);
                 }

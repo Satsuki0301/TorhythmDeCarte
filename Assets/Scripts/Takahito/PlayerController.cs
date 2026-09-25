@@ -37,8 +37,10 @@ public class PlayerController : MonoBehaviour
     private List<RelicList> relicList = new List<RelicList>();
 
     //ダメージエフェクト
-    private float interval = 0.07f;
-    [SerializeField] private Renderer _renderer;
+    private float interval = 0.1f;
+    private int loop = 3;
+    [SerializeField] private Sprite[] damageEffectSprites = new Sprite[0];
+    [SerializeField] private SpriteRenderer _renderer;
     private Sequence seq;
 
     private void Awake()
@@ -59,13 +61,14 @@ public class PlayerController : MonoBehaviour
     {
         playerHp -= decreaseInt;
         textController.PlayerHp(playerHp);
+        _renderer.sprite = damageEffectSprites[0];
         seq?.Kill();
         seq = DOTween.Sequence();
-        seq.AppendCallback(() => _renderer.enabled = false);
-        seq.AppendInterval(interval);
         seq.AppendCallback(() => _renderer.enabled = true);
         seq.AppendInterval(interval);
-        seq.SetLoops(3);
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(interval);
+        seq.SetLoops(loop);
         seq.Play();
         try
         {
@@ -84,6 +87,7 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("防いだ");
             playerDefense -= decreaseInt;
+            _renderer.sprite = damageEffectSprites[1];
         }
         else
         {
@@ -91,14 +95,15 @@ public class PlayerController : MonoBehaviour
             decreaseInt -= playerDefense;
             playerDefense = 0;
             playerHp -= decreaseInt;
+            _renderer.sprite = damageEffectSprites[2];
         }
         seq?.Kill();
         seq = DOTween.Sequence();
-        seq.AppendCallback(() => _renderer.enabled = false);
-        seq.AppendInterval(0.07f);
         seq.AppendCallback(() => _renderer.enabled = true);
-        seq.AppendInterval(0.07f);
-        seq.SetLoops(2);
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(interval);
+        seq.SetLoops(loop);
         seq.Play();
         return;
     }
