@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -35,6 +36,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Sprite[] relicSpriteList = new Sprite[0];
     private List<RelicList> relicList = new List<RelicList>();
 
+    [SerializeField] private Renderer _renderer;
+    private Sequence seq;
+
     private void Awake()
     {
         //RunManagerのHpを更新する
@@ -53,6 +57,14 @@ public class PlayerController : MonoBehaviour
     {
         playerHp -= decreaseInt;
         textController.PlayerHp(playerHp);
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(0.07f);
+        seq.AppendCallback(() => _renderer.enabled = true);
+        seq.AppendInterval(0.07f);
+        seq.SetLoops(2);
+        seq.Play();
         try
         {
             //RunManagerのプレイヤーhpを更新する
@@ -70,7 +82,6 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("防いだ");
             playerDefense -= decreaseInt;
-            return;
         }
         else
         {
@@ -78,8 +89,16 @@ public class PlayerController : MonoBehaviour
             decreaseInt -= playerDefense;
             playerDefense = 0;
             playerHp -= decreaseInt;
-            return;
         }
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(0.07f);
+        seq.AppendCallback(() => _renderer.enabled = true);
+        seq.AppendInterval(0.07f);
+        seq.SetLoops(2);
+        seq.Play();
+        return;
     }
 
     public void GetRelic(int relicNum)

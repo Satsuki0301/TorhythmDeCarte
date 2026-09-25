@@ -65,9 +65,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Image attackSetImage;
     [SerializeField] private TextMeshProUGUI attackSetText;
 
-    [SerializeField]
-    private Renderer _renderer;
-
+    [SerializeField]private Renderer _renderer;
     private Sequence seq;
 
 

@@ -487,6 +487,7 @@ MonoBehaviour:
   - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
   - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
+  _renderer: {fileID: 144033425}
 --- !u!50 &144033423
 Rigidbody2D:
   serializedVersion: 5
