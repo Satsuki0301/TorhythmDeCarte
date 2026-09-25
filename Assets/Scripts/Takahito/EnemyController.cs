@@ -65,8 +65,10 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Image attackSetImage;
     [SerializeField] private TextMeshProUGUI attackSetText;
 
+    //ダメージエフェクト
+    private float interval = 0.1f;
+    private int loop = 3;
     [SerializeField]private Renderer _renderer;
-    [SerializeField]private Renderer _renderer2;
     private Sequence seq;
 
 
@@ -263,23 +265,23 @@ public class EnemyController : MonoBehaviour
         EnemyHp(enemyHp);
         Debug.Log(enemyHp);
         //HPが0以下のときは敵を削除
-        if (enemyHp <= 0)
-        {
-            battleContollre.EnemyDie(this);
-            GoldDrop();
-            Destroy(this.gameObject);
-            return;
-        }
         seq?.Kill();
         seq = DOTween.Sequence();
-        //seq.AppendCallback(() => _renderer.enabled = false);
-        seq.AppendCallback(() => _renderer2.enabled = true);
-        seq.AppendInterval(0.1f);
-        //seq.AppendCallback(() => _renderer.enabled = true);
-        seq.AppendCallback(() => _renderer2.enabled = false);
-        seq.AppendInterval(0.1f);
-        seq.SetLoops(3);
+        seq.AppendCallback(() => _renderer.enabled = true);
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => _renderer.enabled = false);
+        seq.AppendInterval(interval);
+        seq.SetLoops(loop);
+        if (enemyHp <= 0)
+        {
+            seq.Kill();
+            seq = DOTween.Sequence();
+            seq.AppendCallback(() => battleContollre.EnemyDie(this));
+            seq.AppendCallback(() => GoldDrop());
+            seq.AppendCallback(() => Destroy(this.gameObject));
+        }
         seq.Play();
+
     }
 
     //敵の攻撃
