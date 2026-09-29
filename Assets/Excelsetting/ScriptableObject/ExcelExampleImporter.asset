@@ -10,27 +10,39 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80e14a72067f1ad408ec8d661bc560ce, type: 3}
-  m_Name: New Import Setting
-  m_EditorClassIdentifier: Assembly-CSharp-Editor::UnityQuickSheet.ExcelMachine
+  m_Name: ExcelExampleImporter
+  m_EditorClassIdentifier: 
   templatePath: QuickSheet/ExcelPlugin/Templates
-  scriptFilePath: Data/Runtime
-  editorScriptFilePath: Data/Editor
-  sheetName: Relic.xlsx
-  workSheetName: Relic
+  scriptFilePath: QuickSheet/Example/Data/Runtime
+  editorScriptFilePath: QuickSheet/Example/Data/Editor
+  sheetName: EnemyGallery.xlsx
+  workSheetName: EnemyGalery
   columnHeaderList:
+  - type: 1
+    name: EnemyId
+    isEnable: 0
+    isArray: 0
+  - type: 1
+    name: EnemyName
+    isEnable: 0
+    isArray: 0
   - type: 3
-    name: RelicInt
+    name: Hp
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: Attack
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: Defense
     isEnable: 0
     isArray: 0
   - type: 1
-    name: RelicName
+    name: Image
     isEnable: 0
     isArray: 0
-  - type: 1
-    name: RelicEffect
-    isEnable: 0
-    isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/Relic.xlsx
+  excelFilePath: Assets/Excelsetting/Excel/EnemyGallery.xlsx
   SheetNames:
-  - Relic
+  - EnemyGalery
   currentSelectedSheet: 0
