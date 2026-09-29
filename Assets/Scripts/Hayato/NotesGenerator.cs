@@ -24,7 +24,6 @@ public class HSNotesGenerator : MonoBehaviour
     private List<int> notesList = new List<int>();  // 流れてくるノーツの配列
 
     private List<string> typeList = new List<string>(); // 使ったカードが攻撃か防御かの配列
-    private Color32 color; // 色
 
     private bool rhythm;
     private int rCount = 16;
@@ -60,8 +59,6 @@ public class HSNotesGenerator : MonoBehaviour
         // cardNum に応じて処理の回数を変更
         if (loop < cardNum)
         {
-
-
 
             if (spawnCount >= measure)
             {
@@ -156,11 +153,6 @@ public class HSNotesGenerator : MonoBehaviour
     {
         return typeList;
     }
-
-    //public Color32 Color()
-    //{
-    //    return color;
-    //}
 
     public int LoopNum()
     {

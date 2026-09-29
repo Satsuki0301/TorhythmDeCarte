@@ -784,7 +784,7 @@ MonoBehaviour:
   judge: {fileID: 158852151}
   notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
   notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
-  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
+  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882076}
@@ -875,7 +875,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
   notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
-  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
+  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
   BC: {fileID: 949847065}
 --- !u!1 &247052483
 GameObject:
@@ -3831,9 +3831,9 @@ Transform:
   - {fileID: 566264429}
   - {fileID: 1000046533}
   - {fileID: 158852152}
+  - {fileID: 247052485}
   - {fileID: 1459208320}
   - {fileID: 210882074}
-  - {fileID: 247052485}
   - {fileID: 6421759824274314949}
   m_Father: {fileID: 282953762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
