@@ -15,42 +15,22 @@ MonoBehaviour:
   templatePath: QuickSheet/ExcelPlugin/Templates
   scriptFilePath: Data/Runtime
   editorScriptFilePath: Data/Editor
-  sheetName: Card.xlsx
-  workSheetName: Card
+  sheetName: Relic.xlsx
+  workSheetName: Relic
   columnHeaderList:
   - type: 3
-    name: CardId
+    name: RelicInt
     isEnable: 0
     isArray: 0
   - type: 1
-    name: CardType
+    name: RelicName
     isEnable: 0
     isArray: 0
   - type: 1
-    name: SubType
+    name: RelicEffect
     isEnable: 0
     isArray: 0
-  - type: 3
-    name: RhythmLevel
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: MaxAttack
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: MinAttack
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: Cost
-    isEnable: 0
-    isArray: 0
-  - type: 1
-    name: Rarity
-    isEnable: 0
-    isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/Card.xlsx
+  excelFilePath: Assets/Excelsetting/Excel/Relic.xlsx
   SheetNames:
-  - Card
+  - Relic
   currentSelectedSheet: 0

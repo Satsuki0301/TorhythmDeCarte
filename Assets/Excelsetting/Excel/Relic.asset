@@ -15,15 +15,15 @@ MonoBehaviour:
   SheetName: Assets/Excelsetting/Excel/Relic.xlsx
   WorksheetName: Relic
   dataArray:
-  - relicid: 1
+  - relicint: 5
     relicname: Bonjur
     reliceffect: AttackUp
-  - relicid: 2
+  - relicint: 5
     relicname: "Canel\xE9"
     reliceffect: HpUp
-  - relicid: 3
+  - relicint: 10
     relicname: Foiegras
     reliceffect: HpUp
-  - relicid: 4
+  - relicint: 10
     relicname: Perfume
     reliceffect: AttackUp

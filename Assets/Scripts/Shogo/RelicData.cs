@@ -2,7 +2,7 @@ namespace Assets.Scripts
 {
     public enum RelicData
     {
-       RelicId,
+       RelicInt,
        RelicName,
        RelicEffect,
 

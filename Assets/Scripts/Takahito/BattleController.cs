@@ -370,7 +370,6 @@ public class BattleContollre : MonoBehaviour
     //–ß‚éƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚Æ‚«
     private void Back()
     {
-        Debug.Log(attackList[0]);
         handController.TurnEnd();
         PlayerAttack();
         seq?.Kill();
