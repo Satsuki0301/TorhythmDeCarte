@@ -15,42 +15,34 @@ MonoBehaviour:
   templatePath: QuickSheet/ExcelPlugin/Templates
   scriptFilePath: Data/Runtime
   editorScriptFilePath: Data/Editor
-  sheetName: Card.xlsx
-  workSheetName: Card
+  sheetName: EnemyGallery.xlsx
+  workSheetName: EnemyGalery
   columnHeaderList:
-  - type: 3
-    name: CardId
+  - type: 1
+    name: EnemyId
     isEnable: 0
     isArray: 0
   - type: 1
-    name: CardType
+    name: EnemyName
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: Hp
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: Attack
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: Defense
     isEnable: 0
     isArray: 0
   - type: 1
-    name: SubType
+    name: Image
     isEnable: 0
     isArray: 0
-  - type: 3
-    name: RhythmLevel
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: MaxAttack
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: MinAttack
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: Cost
-    isEnable: 0
-    isArray: 0
-  - type: 1
-    name: Rarity
-    isEnable: 0
-    isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/Card.xlsx
+  excelFilePath: Assets/Excelsetting/Excel/EnemyGallery.xlsx
   SheetNames:
-  - Card
+  - EnemyGalery
   currentSelectedSheet: 0

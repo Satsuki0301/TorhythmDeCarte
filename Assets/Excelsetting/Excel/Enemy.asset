@@ -19,7 +19,7 @@ MonoBehaviour:
     enemyname: Slime
     hp: 20
     attack: 5
-    debuff: 15
+    debuff: 10
     image: Slime
     attackpatterns: 2
     attackpattern1: ATK
@@ -29,13 +29,13 @@ MonoBehaviour:
     test: 1
   - enemyid: E002
     enemyname: LivingArmor
-    hp: 120
+    hp: 125
     attack: 17
-    debuff: 40
+    debuff: 35
     image: LivingArmor
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 65
+    attackpatternrate1: 80
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
@@ -43,7 +43,7 @@ MonoBehaviour:
     enemyname: WhiteCheese
     hp: 35
     attack: 10
-    debuff: 10
+    debuff: 9
     image: WhiteCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -55,7 +55,7 @@ MonoBehaviour:
     enemyname: BlueCheese
     hp: 45
     attack: 12
-    debuff: 10
+    debuff: 5
     image: BlueCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -67,7 +67,7 @@ MonoBehaviour:
     enemyname: YellowCheese
     hp: 58
     attack: 8
-    debuff: 25
+    debuff: 15
     image: YellowCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -91,7 +91,7 @@ MonoBehaviour:
     enemyname: ShadowLamp
     hp: 88
     attack: 20
-    debuff: 30
+    debuff: 22
     image: ShadowLamp
     attackpatterns: 2
     attackpattern1: ATK
@@ -103,11 +103,11 @@ MonoBehaviour:
     enemyname: ObserBule
     hp: 30
     attack: 20
-    debuff: 75
+    debuff: 50
     image: ObserBule
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 50
+    attackpatternrate1: 70
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
     enemyname: skullFace
     hp: 99
     attack: 19
-    debuff: 33
+    debuff: 12
     image: skullFace
     attackpatterns: 2
     attackpattern1: ATK
@@ -139,19 +139,19 @@ MonoBehaviour:
     enemyname: Emrepolenter
     hp: 136
     attack: 30
-    debuff: 20
+    debuff: 17
     image: Emrepolenter
     attackpatterns: 2
     attackpattern1: ATK
-    attackpatternrate1: 55
+    attackpatternrate1: 60
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
   - enemyid: E012
     enemyname: Connaisseur
     hp: 120
-    attack: 22
-    debuff: 50
+    attack: 15
+    debuff: 30
     image: Connaisseur
     attackpatterns: 2
     attackpattern1: ATK
@@ -163,7 +163,7 @@ MonoBehaviour:
     enemyname: Roquepique
     hp: 90
     attack: 13
-    debuff: 15
+    debuff: 13
     image: Roquepique
     attackpatterns: 2
     attackpattern1: ATK
@@ -173,9 +173,9 @@ MonoBehaviour:
     test: 1
   - enemyid: E014
     enemyname: DieuSwing
-    hp: 150
+    hp: 156
     attack: 20
-    debuff: 25
+    debuff: 28
     image: DieuSwing
     attackpatterns: 2
     attackpattern1: ATK
@@ -195,18 +195,30 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-  - enemyid: 
-    enemyname: 
-    hp: 0
-    attack: 0
-    debuff: 0
-    image: 
-    attackpatterns: 0
-    attackpattern1: 
-    attackpatternrate1: 0
-    attackpattern2: 
-    attackpatternrate2: 0
-    test: 0
+  - enemyid: E016
+    enemyname: Mona Wisp
+    hp: 55
+    attack: 12
+    debuff: 10
+    image: Mona Wisp
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 85
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E017
+    enemyname: ChiMerre
+    hp: 215
+    attack: 15
+    debuff: 35
+    image: ChiMerre
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 75
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
   - enemyid: 
     enemyname: 
     hp: 0
