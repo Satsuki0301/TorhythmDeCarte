@@ -34,8 +34,6 @@ public class NotesJudge : MonoBehaviour
     [SerializeField] TextMeshProUGUI COMBO;
     int i = 0;
 
-    //[SerializeField] SpriteRenderer fireworks;
-
     private float rhythmSpan = 2.0f;    // リズムが終わってから余裕を持たせる
     private float rhythmDelta;        　// 時間カウント
 
@@ -56,7 +54,6 @@ public class NotesJudge : MonoBehaviour
         judge = GameObject.Find("judge2");
         COMBO.text = "<mark=#FFFFFF padding=\"30, 30, 1.5, 1.5\">";
         score = 0;
-        //fireworks.enabled = false;
     }
 
     void Update()
