@@ -9,8 +9,8 @@ using System.Collections;
 public class RelicData
 {
   [SerializeField]
-  int relicid;
-  public int Relicid { get {return relicid; } set { this.relicid = value;} }
+  int relicint;
+  public int Relicint { get {return relicint; } set { this.relicint = value;} }
   
   [SerializeField]
   string relicname;

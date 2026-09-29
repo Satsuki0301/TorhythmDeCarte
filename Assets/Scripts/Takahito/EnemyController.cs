@@ -71,14 +71,6 @@ public class EnemyController : MonoBehaviour
     [SerializeField]private Renderer _renderer;
     private Sequence seq;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        //Debug.Log(enemyHp);
-        //enemySpriteList.Add(new EnemySpriteList(enemyData.dataArray[0].Enemyname, spriteList[0] ));
-    }
-
     void Awake()
     {
         //敵ステータスの初期化
@@ -264,7 +256,7 @@ public class EnemyController : MonoBehaviour
         this.enemyHp -= damage;
         EnemyHp(enemyHp);
         Debug.Log(enemyHp);
-        //HPが0以下のときは敵を削除
+        //ダメージエフェクト
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendCallback(() => _renderer.enabled = true);
@@ -274,6 +266,7 @@ public class EnemyController : MonoBehaviour
         seq.SetLoops(loop);
         if (enemyHp <= 0)
         {
+            //HPが0以下のときは敵を削除
             seq.Kill();
             seq = DOTween.Sequence();
             seq.AppendCallback(() => battleContollre.EnemyDie(this));

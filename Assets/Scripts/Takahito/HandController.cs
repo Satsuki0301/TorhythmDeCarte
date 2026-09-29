@@ -57,6 +57,11 @@ public class HandController : MonoBehaviour
         HandDiscard();
     }
 
+    public List<GameObject> HandList()
+    {
+        return handList;
+    }
+
     /*©•ª—p(private)*/
     //èD‚Ì®—
     private void ArrangeCards()

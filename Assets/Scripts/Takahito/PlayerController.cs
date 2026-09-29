@@ -6,13 +6,14 @@ public class PlayerController : MonoBehaviour
 {
     private class RelicList
     {
-        public int relicId {  get; } 
+        public int relicInt {  get; } 
         public string relicName { get; }
         public Sprite sprite { get; }
         public string relicEffect {  get; }
 
-        public RelicList(int relicId, string relicName, Sprite sprite, string relicEffect)
+        public RelicList(int relicInt, string relicName, Sprite sprite, string relicEffect)
         {
+            this.relicInt = relicInt;
             this.relicName = relicName;
             this.sprite = sprite;
             this.relicEffect = relicEffect;
@@ -28,10 +29,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField]private int playerDefense = 0; //防御
     [SerializeField]private int cost = 8; //コスト
     [SerializeField] private int gold = 0;//ゴールド
+    [SerializeField] private int plusATK = 0;//追加ダメージ
 
+    //ステータスリセット
     private int costReset = 8; //コストリセット用
     private int playerDefenseReset = 0; //防御リセット用
 
+    //レリックに関するデータ
     [SerializeField] private Relic relicData;
     [SerializeField] private Sprite[] relicSpriteList = new Sprite[0];
     private List<RelicList> relicList = new List<RelicList>();
@@ -45,13 +49,41 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        //RunManagerのHpを更新する
-        playerHp = RunManager.Instance.PlayerHp;
+        relicList.Add(new RelicList
+        (relicData.dataArray[0].Relicint,
+        relicData.dataArray[0].Relicname,
+        relicSpriteList[0],
+        relicData.dataArray[0].Reliceffect));
 
-        //RunManagerのゴールドを更新する
+        //RunManager
+        //Hpを更新する
+        playerHp = RunManager.Instance.PlayerHp;
+        //ゴールドを更新する
         gold = RunManager.Instance.PlayerGold;
 
-        textController.StartSetText(playerHp, playerDefense, cost, gold);   
+        //戦闘開始時
+        //プレイヤーのステータスを表示
+        textController.StartSetText(playerHp, playerDefense, cost, gold);
+        //レリックの表示
+        if (relicList != null)
+        {
+            Debug.Log("レリック持ってる");
+            for (int i = 0; i < relicList.Count; i++)
+            {
+                textController.GetRelic(
+                    relicList[i].sprite
+                        , relicList[i].relicName
+                        , relicList[i].relicEffect
+                        , relicList.Count
+                        , battleController
+                        );
+            }
+        }
+        else
+        {
+            Debug.Log("レリック持ってない");
+
+        }
     }
 
     /*呼び出し用*/
@@ -110,17 +142,11 @@ public class PlayerController : MonoBehaviour
 
     public void GetRelic(int relicNum)
     {
-        relicList.Add(new RelicList(relicData.dataArray[relicNum].Relicid,
+        relicList.Add(new RelicList
+            (relicData.dataArray[relicNum].Relicint,
             relicData.dataArray[relicNum].Relicname,
             relicSpriteList[relicNum],
             relicData.dataArray[relicNum].Reliceffect));
-
-        textController.GetRelic(relicList[relicList.Count - 1].sprite
-                                ,relicList[relicList.Count - 1].relicName
-                                ,relicList[relicList.Count - 1].relicEffect
-                                ,relicList.Count
-                                ,battleController
-                                );
 
 
         //SendMessage(relicData.dataArray[relicNum].Reliceffect, null, SendMessageOptions.DontRequireReceiver);
@@ -185,7 +211,7 @@ public class PlayerController : MonoBehaviour
         try
         {
             //RunManagerのプレイヤーglを更新する
-            RunManager.Instance.PlayerGold = gl;
+            RunManager.Instance.PlayerGold = gold;
     }
         catch
         {}
