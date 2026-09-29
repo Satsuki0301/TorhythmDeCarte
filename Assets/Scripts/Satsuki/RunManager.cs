@@ -32,6 +32,9 @@ public class RunManager : MonoBehaviour
     //プレイヤーの基礎コスト(初期値は8)
     public int CostReset = 8;
 
+    //レリックのリスト
+    //public List<>
+
     /// <summary>
     /// ゲーム起動時に発火
     /// このスクリプトがアタッチされたオブジェクトを保存する

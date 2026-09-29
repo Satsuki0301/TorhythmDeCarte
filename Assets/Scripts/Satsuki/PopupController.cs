@@ -16,11 +16,11 @@ public class PopupController : MonoBehaviour
     //オブジェクトをクリックした時に貼り付けるポップアップの宣言
     [SerializeField] private GameObject imagePopup;
 
-    //TextUIに記述する文章
-    [SerializeField] private string text;
-    
-    //テキスト表示スクリプト
-    [SerializeField] private DisplayTextController displayTextController;
+    //クリック時に表示するためのテキストUI
+    [SerializeField] private TextMeshProUGUI popupTextUI;
+
+    //テキストUIの内容
+    [SerializeField] private string popupText;
 
     /// <summary>
     /// オブジェクトの画像をクリックしたときに拡大した画像を表示する
@@ -33,8 +33,8 @@ public class PopupController : MonoBehaviour
             //画像を変更
             targetImage.sprite = newSprite;
 
-            //カード効果のテキストを表示する
-            displayTextController.TextDisplay(text);
+            //テキストを表示する
+            popupTextUI.text = popupText;
 
             //ポップアップを表示
             imagePopup.SetActive(true);
@@ -46,6 +46,9 @@ public class PopupController : MonoBehaviour
     /// </summary>
     public void ClosePopupButton()
     {
+        //テキストを初期化
+        popupTextUI.text = "";
+
         //ポップアップを非表示
         imagePopup.SetActive(false);
     }

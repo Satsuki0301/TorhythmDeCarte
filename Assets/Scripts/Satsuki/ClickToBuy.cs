@@ -1,36 +1,27 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-/// <summary>
-/// アタッチされたオブジェクトがクリックされた時に削除する
-/// </summary>
 public class ClickToBuy : MonoBehaviour
 {
-    //シーン名称を受け取るための変数
-    private string sceneName;
+    //所持しているゴールドを表示するテキスト
+    [SerializeField] private TextMeshProUGUI goldText;
 
-    //テキスト表示スクリプト
-    [SerializeField] private DisplayTextController displayTextController;
-
-    /// <summary>
-    /// シーン読み込み時に動作
-    /// </summary>
-    private void Start()
-    {
-        //現在のシーン名称の取得
-        sceneName = SceneManager.GetActiveScene().name;
-    }
+    //プレイヤーに向けた通知用テキスト
+    [SerializeField] private TextMeshProUGUI displayText;
 
     /// <summary>
     /// クリックしたらこのスクリプトがアタッチされたオブジェクトを削除
     /// </summary>
     private void OnMouseDown()
     {
-        //現在シーンがショップでゴールドが10以上なら
-        if (sceneName == "ShopScene" && RunManager.Instance.PlayerGold >= 10)
+        //ゴールドが10以上の場合
+        if (RunManager.Instance.PlayerGold >= 10)
         {
-            //RunManagerのPlayerGoldを減らしたゴールドと同じにする
+            //RunManagerのPlayerGoldを10消費する
             RunManager.Instance.PlayerGold -= 10;
+
+            //購入後のゴールドを表示する処理
+            goldText.text = RunManager.Instance.PlayerGold.ToString();
 
             //アイテムを追加する処理
             Debug.Log("レリックを購入したような気がする");
@@ -41,7 +32,7 @@ public class ClickToBuy : MonoBehaviour
         else
         {
             //ゴールドが足りないことを表示する
-            displayTextController.TextDisplay("ゴールドが足りません！");
+            displayText.text = "ゴールドが足りません！";
         }
     }
 }

@@ -301,8 +301,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: 6142206649291291321, guid: a5153b96b2f2ee940a8783567209c129, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u5358\u4F53\u653B\u6483"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u653B\u6483"
 --- !u!114 &217388033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1170,8 +1170,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: -2747490054400404741, guid: d8c072656a6afad4ca8f9033b4695241, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u4E8C\u56DE\u653B\u6483"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u5358\u4F53\u4E8C\u56DE\u653B\u6483"
 --- !u!114 &858082439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1377,8 +1377,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: 731549718805973223, guid: 0166ecb216835f7449cb43a59ac31e2f, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u9632\u5FA1"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u9632\u5FA1"
 --- !u!114 &916357029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1621,8 +1621,8 @@ MonoBehaviour:
   targetImage: {fileID: 0}
   newSprite: {fileID: 0}
   imagePopup: {fileID: 79677941}
-  text: 
-  displayTextController: {fileID: 0}
+  popupTextUI: {fileID: 735348672}
+  popupText: 
 --- !u!1 &1148372228
 GameObject:
   m_ObjectHideFlags: 0
@@ -1872,8 +1872,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: 2194646293365694792, guid: 3f0953fd1c11cda4e995027d21c2f324, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u4E8C\u500D\u9632\u5FA1"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u4E8C\u500D\u9632\u5FA1"
 --- !u!114 &1285511977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2344,8 +2344,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: -6762056836984227280, guid: 87eea502027b836428b4676330d894cc, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u5168\u4F53\u653B\u6483"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u5168\u4F53\u653B\u6483"
 --- !u!1 &1534241151
 GameObject:
   m_ObjectHideFlags: 0
@@ -2804,8 +2804,8 @@ MonoBehaviour:
   targetImage: {fileID: 411765215}
   newSprite: {fileID: -6733890272560303636, guid: ce38e0f9a0c23bb46b6eb9789605ae9b, type: 3}
   imagePopup: {fileID: 79677941}
-  text: "\u5168\u4F53\u9632\u5FA1"
-  displayTextController: {fileID: 740890432}
+  popupTextUI: {fileID: 735348672}
+  popupText: "\u6575\u306E\u6570\xD7\u9632\u5FA1"
 --- !u!114 &1979930160
 MonoBehaviour:
   m_ObjectHideFlags: 0

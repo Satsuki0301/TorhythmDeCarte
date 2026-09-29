@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using TMPro;
+
 #if UNITY_EDITOR
 using UnityEditor.U2D.Aseprite;
 #endif
@@ -35,8 +37,8 @@ public class MapSceneController : MonoBehaviour
     [SerializeField] private int minNodesPerFloor;
     [SerializeField] private int maxNodesPerFloor;
 
-    //テキスト表示スクリプト
-    [SerializeField] private DisplayTextController displayTextController;
+    //移動可否を通知するテキストUI
+    [SerializeField] private TextMeshProUGUI isMoveText;
 
     //ノードの分類
     public enum NodeType
@@ -44,7 +46,7 @@ public class MapSceneController : MonoBehaviour
         Title,
         Battle,
         Shop,
-        Elite,
+        Boss,
         Clear
     }
 
@@ -116,6 +118,11 @@ public class MapSceneController : MonoBehaviour
 
             //スタート地点
             if (floor == 0)
+            {
+                nodeCount = 1;
+            }
+            //ボス戦
+            else if (floor == floorCount - 2)
             {
                 nodeCount = 1;
             }
@@ -197,6 +204,18 @@ public class MapSceneController : MonoBehaviour
             return NodeType.Title;
         }
 
+        //スタート直後は通常戦闘
+        if (floor == 1)
+        {
+            return NodeType.Battle;
+        }
+
+        //ボス戦
+        if (floor == floorCount - 2)
+        {
+            return NodeType.Boss;
+        }
+
         //ゴール
         if (floor == floorCount - 1)
         {
@@ -206,20 +225,15 @@ public class MapSceneController : MonoBehaviour
         //各イベントの発生確率
         int random = Random.Range(0, 100);
 
-        //戦闘
-        if (random < 60)
+        //戦闘(8割)
+        if (random < 80)
         {
             return NodeType.Battle;
         }
-        //ショップ
-        else if (random < 80)
-        {
-            return NodeType.Shop;
-        }
-        //エリート
+        //ショップ(2割)
         else
         {
-            return NodeType.Elite;
+            return NodeType.Shop;
         }
     }
 
@@ -369,9 +383,9 @@ public class MapSceneController : MonoBehaviour
         //現在のノードのデータを取得
         NodeData currentNode = mapData[currentNodeId];
 
-        //sceneNameがEliteSceneならBattleSceneに変更する
+        //sceneNameがBossSceneならBattleSceneに変更する
         //この処理は後で変更する
-        if (sceneName == "EliteScene")
+        if (sceneName == "BossScene")
         {
             sceneName = "BattleScene";
         }
@@ -398,7 +412,7 @@ public class MapSceneController : MonoBehaviour
         else
         {
             //移動不可であることを表示する
-            displayTextController.TextDisplay("そのマスには移動できません！");
+            isMoveText.text = "そのマスには移動できません！";
         }
     }
 }

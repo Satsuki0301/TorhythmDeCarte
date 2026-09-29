@@ -21,7 +21,7 @@ public class Node : MonoBehaviour
     [SerializeField] private Sprite titleSprite;
     [SerializeField] private Sprite battleSprite;
     [SerializeField] private Sprite shopSprite;
-    [SerializeField] private Sprite eliteSprite;
+    [SerializeField] private Sprite bossSprite;
     [SerializeField] private Sprite clearSprite;
 
     /// <summary>
@@ -83,8 +83,8 @@ public class Node : MonoBehaviour
                 break;
 
             //エリート
-            case MapSceneController.NodeType.Elite:
-                nodeImage.sprite = eliteSprite;
+            case MapSceneController.NodeType.Boss:
+                nodeImage.sprite = bossSprite;
                 break;
 
             //クリア

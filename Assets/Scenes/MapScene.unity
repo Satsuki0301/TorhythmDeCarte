@@ -526,10 +526,10 @@ MonoBehaviour:
   playerIcon: {fileID: 1445270466}
   linePrefab: {fileID: 5312263919952738587, guid: 8aceaf3271547cc4dbc924fee8258228, type: 3}
   lineParent: {fileID: 1026667732}
-  floorCount: 6
+  floorCount: 7
   minNodesPerFloor: 2
   maxNodesPerFloor: 3
-  displayTextController: {fileID: 1717375903}
+  isMoveText: {fileID: 1655708534}
 --- !u!1 &1026667731
 GameObject:
   m_ObjectHideFlags: 0
@@ -652,7 +652,7 @@ GameObject:
   - component: {fileID: 1655708535}
   - component: {fileID: 1655708534}
   m_Layer: 5
-  m_Name: DisplayText
+  m_Name: IsMoveText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -777,51 +777,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1655708532}
   m_CullTransparentMesh: 1
---- !u!1 &1717375901
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1717375902}
-  - component: {fileID: 1717375903}
-  m_Layer: 0
-  m_Name: DisplayTextController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1717375902
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1717375901}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1717375903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1717375901}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df260c076e6a35e49b6a88a9394056fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebugTextController
-  textUI: {fileID: 1655708534}
 --- !u!1001 &1787326915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1260,6 +1215,5 @@ SceneRoots:
   - {fileID: 541806224}
   - {fileID: 1935100358}
   - {fileID: 1787326915}
-  - {fileID: 1717375902}
   - {fileID: 987542613}
   - {fileID: 371492633}
