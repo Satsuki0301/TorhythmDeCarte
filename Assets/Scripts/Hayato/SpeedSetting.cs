@@ -10,7 +10,6 @@ public class SpeedSetting : MonoBehaviour
     private float delta;        // ŠÔƒJƒEƒ“ƒg‚Ì‰Šú‰»
 
     public float notesSpeed;
-    //[SerializeField] TextMeshProUGUI speed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

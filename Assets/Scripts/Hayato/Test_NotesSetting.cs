@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class Test_NotesSetting : MonoBehaviour
 {
-    //private Test_SpeedSetting TSS;
 
-    private float changeSpeed = 10.0f;
+    [SerializeField] private Test_SpeedSetting TSS;
+
+    private float changeSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        TSS = FindFirstObjectByType<Test_SpeedSetting>();
+
         // フレームレートは120
         Application.targetFrameRate = 120;
     }
@@ -16,12 +20,7 @@ public class Test_NotesSetting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.anyKey)
-        {
-            //changeSpeed = TSS.Speed();
-            changeSpeed = 5.0f;
-        }
-
+        changeSpeed = TSS.Speed();
         transform.position -= transform.right * Time.deltaTime * changeSpeed;
     }
 }
