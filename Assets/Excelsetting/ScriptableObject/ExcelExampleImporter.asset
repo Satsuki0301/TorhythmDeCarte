@@ -15,58 +15,58 @@ MonoBehaviour:
   templatePath: QuickSheet/ExcelPlugin/Templates
   scriptFilePath: QuickSheet/Example/Data/Runtime
   editorScriptFilePath: QuickSheet/Example/Data/Editor
-  sheetName: Enemy2.xlsx
-  workSheetName: Enemy2
+  sheetName: EnemyGallery.xlsx
+  workSheetName: EnemyGalery
   columnHeaderList:
-  - type: 1
+  - type: 0
     name: EnemyId
     isEnable: 0
     isArray: 0
-  - type: 1
+  - type: 0
     name: EnemyName
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: Hp
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: Attack
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: Guard
     isEnable: 0
     isArray: 0
-  - type: 1
+  - type: 0
     name: Image
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: AttackPatterns
     isEnable: 0
     isArray: 0
-  - type: 1
+  - type: 0
     name: AttackPattern1
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: AttackPatternRate1
     isEnable: 0
     isArray: 0
-  - type: 1
+  - type: 0
     name: AttackPattern2
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: AttackPatternRate2
     isEnable: 0
     isArray: 0
-  - type: 3
+  - type: 0
     name: test
     isEnable: 0
     isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/Enemy2.xlsx
+  excelFilePath: Assets/Excelsetting/Excel/EnemyGallery.xlsx
   SheetNames:
-  - Enemy2
+  - EnemyGalery
   currentSelectedSheet: 0
