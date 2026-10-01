@@ -511,7 +511,7 @@ MonoBehaviour:
   textController: {fileID: 2059143280}
   battleController: {fileID: 1245013445}
   playerHp: 100
-  playerDefense: 0
+  playerGuard: 0
   cost: 8
   gold: 0
   plusATK: 0
@@ -2720,7 +2720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Takahito_BattleContolre
   deckController: {fileID: 1349330883}
   handController: {fileID: 464773884}
-  enemyController: {fileID: 540022238744942548, guid: 4f92729594a01a14a9ca06a164242a7c, type: 3}
+  enemyController: {fileID: 3185613005071785034, guid: 4f92729594a01a14a9ca06a164242a7c, type: 3}
   playerController: {fileID: 362961016}
   changeCardController: {fileID: 579440815}
   relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
@@ -3169,9 +3169,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 689663b1130b0b34b82014fbabd3d021, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckController
-  enemyController: {fileID: 2402432481139952993, guid: cbe5326909ff5794aaea9502c763c0a2, type: 3}
+  enemyController: {fileID: 3185613005071785034, guid: 4f92729594a01a14a9ca06a164242a7c, type: 3}
   handController: {fileID: 464773884}
-  playerController: {fileID: 0}
+  playerController: {fileID: 362961016}
   battleController: {fileID: 1245013445}
   cardObj: {fileID: 5681522210696552664, guid: 370aa34221e2948409d8d2ad4a97831c, type: 3}
   hand: {fileID: 464773882}

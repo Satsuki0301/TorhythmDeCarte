@@ -26,14 +26,14 @@ public class PlayerController : MonoBehaviour
 
     //プレイヤーステータス
     [SerializeField]private int playerHp = 100; //HP
-    [SerializeField]private int playerDefense = 0; //防御
+    [SerializeField]private int playerGuard = 0; //防御
     [SerializeField]private int cost = 8; //コスト
     [SerializeField] private int gold = 0;//ゴールド
     [SerializeField] private int plusATK = 0;//追加ダメージ
 
     //ステータスリセット
     private int costReset = 8; //コストリセット用
-    private int playerDefenseReset = 0; //防御リセット用
+    private int playerGuardReset = 0; //防御リセット用
 
     //レリックに関するデータ
     [SerializeField] private Relic relicData;
@@ -63,7 +63,7 @@ public class PlayerController : MonoBehaviour
 
         //戦闘開始時
         //プレイヤーのステータスを表示
-        textController.StartSetText(playerHp, playerDefense, cost, gold);
+        textController.StartSetText(playerHp, playerGuard, cost, gold);
         //レリックの表示
         if (relicList != null)
         {
@@ -115,17 +115,16 @@ public class PlayerController : MonoBehaviour
     public void DefenseDecrease(int enemyAttack)
     {
         //防御力が攻撃力より高いときは防御力を減らすだけ
-        if (enemyAttack < playerDefense)
+        if (enemyAttack < playerGuard)
         {
             Debug.Log("防いだ");
-            playerDefense -= enemyAttack;
+            playerGuard -= enemyAttack;
             _renderer.sprite = damageEffectSprites[1];
         }
         else
         {
             Debug.Log("受けた");
-            enemyAttack -= playerDefense;
-            //playerDefense = 0;
+            enemyAttack -= playerGuard;
             playerHp -= enemyAttack;
             _renderer.sprite = damageEffectSprites[2];
         }
@@ -164,10 +163,16 @@ public class PlayerController : MonoBehaviour
 
     /*BattleControllerが呼び出す関数*/
     //防御力をあげる
-    public void DefenseUp(int defense)
+    public void DefenseUp(int guard)
     {
-        playerDefense += defense;
-        textController.PlayerDefense(playerDefense);
+        guard = guard / 2;
+        playerGuard += guard;
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendCallback(() => textController.PlayerDefense(playerGuard));
+        seq.AppendInterval(interval);
+        seq.Play();
+        //textController.PlayerDefense(playerGuard);
     }
 
     //カードを使用した時のコスト減少
@@ -176,12 +181,13 @@ public class PlayerController : MonoBehaviour
         cost -= useCost;
         textController.PlayerCost(cost);
     }
+
     /* ターン終了呼び出し*/
     //防御のリセット
     public void DefenseReset()
     {
-        playerDefense = playerDefenseReset;
-        textController.PlayerDefense(playerDefense);
+        playerGuard = playerGuardReset;
+        textController.PlayerDefense(playerGuard);
     }
 
     //コストのリセット
@@ -202,7 +208,7 @@ public class PlayerController : MonoBehaviour
     //防御チェック
     public int DefenseChack()
     {
-        return playerDefense;
+        return playerGuard;
     }
 
     //コストチェック
@@ -230,20 +236,5 @@ public class PlayerController : MonoBehaviour
      * 呼び出し用ここまで*/
 
     /*自分用(private)*/
-    private void HpUpdeta()
-    {
-
-    }
-
-    private void HpUp()
-    {
-        playerHp += 10;
-        textController.PlayerHp(playerHp);
-    }
-
-    private void AttackUp()
-    {
-        Debug.Log("攻撃力があがった気がする");
-    }
     /*自分用ここまで(private)*/
 }
