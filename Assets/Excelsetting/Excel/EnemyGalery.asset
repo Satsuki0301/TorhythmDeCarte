@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21a3dd1ff4eb2f84fab15797fd9a6ac0, type: 3}
+  m_Script: {fileID: 11500000, guid: a5c06f32d79939b4384849e475b2fe0c, type: 3}
   m_Name: EnemyGalery
   m_EditorClassIdentifier: Assembly-CSharp::EnemyGalery
   SheetName: Assets/Excelsetting/Excel/EnemyGallery.xlsx
@@ -27,6 +27,10 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
+=======
+    description: "\u30B9\u30E9\u30A4\u30E0"
+>>>>>>> origin/shogo0787
   - enemyid: Enemy02
     enemyname: LivingArmor
     hp: 125
@@ -39,6 +43,10 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
+=======
+    description: "\u30EA\u30D3\u30F3\u30B0\u30A2\u30FC\u30DE\u30FC"
+>>>>>>> origin/shogo0787
   - enemyid: Enemy03
     enemyname: WhiteCheese
     hp: 35
@@ -51,6 +59,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Enemy04
     enemyname: BlueCheese
     hp: 45
@@ -76,6 +85,10 @@ MonoBehaviour:
     attackpatternrate2: 100
     test: 1
   - enemyid: Enemy06
+=======
+    description: "\u767D\u30C1\u30FC\u30BA"
+  - enemyid: Enemy04
+>>>>>>> origin/shogo0787
     enemyname: CamenSoldier
     hp: 100
     attack: 16
@@ -87,6 +100,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Enemy07
     enemyname: ShadowLamp
     hp: 88
@@ -129,12 +143,22 @@ MonoBehaviour:
     attack: 30
     guard: 5
     image: Sorne
+=======
+    description: "\u767D\u30C1\u30FC\u30BA\u5175"
+  - enemyid: Enemy05
+    enemyname: BlueCheese
+    hp: 45
+    attack: 12
+    guard: 5
+    image: BlueCheese
+>>>>>>> origin/shogo0787
     attackpatterns: 2
     attackpattern1: ATK
     attackpatternrate1: 50
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Enemy11
     enemyname: Emrepolenter
     hp: 136
@@ -160,6 +184,10 @@ MonoBehaviour:
     attackpatternrate2: 100
     test: 1
   - enemyid: Enemy13
+=======
+    description: "\u9752\u30C1\u30FC\u30BA"
+  - enemyid: Enemy06
+>>>>>>> origin/shogo0787
     enemyname: Roquepique
     hp: 90
     attack: 13
@@ -171,6 +199,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Enemy14
     enemyname: DieuSwing
     hp: 156
@@ -183,6 +212,113 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+=======
+    description: "\u9752\u30C1\u30FC\u30BA\u5175"
+  - enemyid: Enemy07
+    enemyname: YellowCheese
+    hp: 58
+    attack: 8
+    guard: 15
+    image: YellowCheese
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 70
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u9EC4\u30C1\u30FC\u30BA"
+  - enemyid: Enemy08
+    enemyname: Connaisseur
+    hp: 120
+    attack: 15
+    guard: 30
+    image: Connaisseur
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 45
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u9EC4\u30C1\u30FC\u30BA\u5175"
+  - enemyid: Enemy09
+    enemyname: ShadowLamp
+    hp: 88
+    attack: 20
+    guard: 22
+    image: ShadowLamp
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 55
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u30E9\u30F3\u30D7"
+  - enemyid: Enemy10
+    enemyname: skullFace
+    hp: 99
+    attack: 19
+    guard: 12
+    image: skullFace
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 60
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u9AA8"
+  - enemyid: Enemy11
+    enemyname: Sorne
+    hp: 50
+    attack: 30
+    guard: 5
+    image: Sorne
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u9283\u5263"
+  - enemyid: Enemy12
+    enemyname: Emrepolenter
+    hp: 136
+    attack: 30
+    guard: 17
+    image: Emrepolenter
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 60
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u9283\u5263\u30D3\u30FC\u30CA\u30B9\u50CF"
+  - enemyid: Enemy13
+    enemyname: ObserBule
+    hp: 30
+    attack: 20
+    guard: 50
+    image: ObserBule
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 70
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u4EBA\u4F53\u6E2C\u5B9A"
+  - enemyid: Enemy14
+    enemyname: Mona Wisp
+    hp: 55
+    attack: 12
+    guard: 10
+    image: Mona Wisp
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 85
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u30E2\u30CA\u30EA\u30B6"
+>>>>>>> origin/shogo0787
   - enemyid: Enemy15
     enemyname: Peintre Noir
     hp: 74
@@ -195,6 +331,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Enemy16
     enemyname: Mona Wisp
     hp: 55
@@ -207,6 +344,22 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+=======
+    description: "\u753B\u5BB6\u306E\u4EA1\u970A"
+  - enemyid: Enemy16
+    enemyname: DieuSwing
+    hp: 156
+    attack: 20
+    guard: 28
+    image: DieuSwing
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 46
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u91CE\u7403\u9078\u624B"
+>>>>>>> origin/shogo0787
   - enemyid: Enemy17
     enemyname: ChiMerre
     hp: 215
@@ -219,6 +372,10 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
+=======
+    description: "\u30AC\u30FC\u30B4\u30A4\u30EB"
+>>>>>>> origin/shogo0787
   - enemyid: Boss01
     enemyname: BigSlime
     hp: 200
@@ -231,6 +388,10 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
+=======
+    description: "\u5927\u304D\u3044\u30B9\u30E9\u30A4\u30E0"
+>>>>>>> origin/shogo0787
   - enemyid: Boss02
     enemyname: StreetNighter
     hp: 452
@@ -243,6 +404,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: Boss03
     enemyname: "Emrepolenter\u03A3"
     hp: 999
@@ -256,6 +418,10 @@ MonoBehaviour:
     attackpatternrate2: 100
     test: 1
   - enemyid: Boss04
+=======
+    description: "\u5916\u706F"
+  - enemyid: Boss03
+>>>>>>> origin/shogo0787
     enemyname: Le Roi du Palais
     hp: 565
     attack: 33
@@ -267,6 +433,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
+<<<<<<< HEAD
   - enemyid: 
     enemyname: 
     hp: 0
@@ -279,3 +446,19 @@ MonoBehaviour:
     attackpattern2: 
     attackpatternrate2: 0
     test: 0
+=======
+    description: "\u738B\u69D8"
+  - enemyid: Boss04
+    enemyname: "Emrepolenter\u03A3"
+    hp: 999
+    attack: 50
+    guard: 25
+    image: "Emrepolenter\u03A3"
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 33
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+    description: "\u3053\u306E\u4E16\u754C\u306B\u8FF7\u3044\u8FBC\u307E\u305B\u305F\u672C\u4EBA"
+>>>>>>> origin/shogo0787

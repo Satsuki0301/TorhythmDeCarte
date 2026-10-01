@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   templatePath: QuickSheet/ExcelPlugin/Templates
 <<<<<<< HEAD
+<<<<<<< HEAD
   scriptFilePath: QuickSheet/Example/Data/Runtime
   editorScriptFilePath: QuickSheet/Example/Data/Editor
   sheetName: Relic.xlsx
@@ -37,6 +38,8 @@ MonoBehaviour:
     isArray: 0
   excelFilePath: Assets/Excelsetting/Excel/Relic.xlsx
 =======
+=======
+>>>>>>> origin/shogo0787
   scriptFilePath: QuickSheet/ExcelPlugin/Data/Runtime
   editorScriptFilePath: QuickSheet/ExcelPlugin/Data/Editor
   sheetName: EnemyGallery.xlsx
