@@ -1170,7 +1170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5e11693dcafe4d4e9dda7973b1f344d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChangeCard
-  handController: {fileID: 0}
+  handController: {fileID: 464773884}
   changeCardButton: {fileID: 579440811}
   canvas: {fileID: 249753422}
 --- !u!1 &596575505

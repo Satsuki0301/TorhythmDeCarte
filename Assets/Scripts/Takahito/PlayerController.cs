@@ -112,21 +112,21 @@ public class PlayerController : MonoBehaviour
     }
 
     //“G‚©‚ç‚ÌUŒ‚‚ğ–h‚®–hŒä
-    public void DefenseDecrease(int decreaseInt)
+    public void DefenseDecrease(int enemyAttack)
     {
         //–hŒä—Í‚ªUŒ‚—Í‚æ‚è‚‚¢‚Æ‚«‚Í–hŒä—Í‚ğŒ¸‚ç‚·‚¾‚¯
-        if (decreaseInt < playerDefense)
+        if (enemyAttack < playerDefense)
         {
             Debug.Log("–h‚¢‚¾");
-            playerDefense -= decreaseInt;
+            playerDefense -= enemyAttack;
             _renderer.sprite = damageEffectSprites[1];
         }
         else
         {
             Debug.Log("ó‚¯‚½");
-            decreaseInt -= playerDefense;
-            playerDefense = 0;
-            playerHp -= decreaseInt;
+            enemyAttack -= playerDefense;
+            //playerDefense = 0;
+            playerHp -= enemyAttack;
             _renderer.sprite = damageEffectSprites[2];
         }
         seq?.Kill();
@@ -137,6 +137,15 @@ public class PlayerController : MonoBehaviour
         seq.AppendInterval(interval);
         seq.SetLoops(loop);
         seq.Play();
+
+        textController.PlayerHp(playerHp);
+        try
+        {
+            //RunManager‚ÌƒvƒŒƒCƒ„[hp‚ğXV‚·‚é
+            RunManager.Instance.PlayerHp = playerHp;
+        }
+        catch
+        { }
         return;
     }
 
