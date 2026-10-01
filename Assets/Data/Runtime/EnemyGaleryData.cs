@@ -56,4 +56,8 @@ public class EnemyGaleryData
   int test;
   public int Test { get {return test; } set { this.test = value;} }
   
+  [SerializeField]
+  string description;
+  public string Description { get {return description; } set { this.description = value;} }
+  
 }
