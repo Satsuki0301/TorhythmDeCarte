@@ -9,21 +9,29 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8428dc7c2e82e6448f96214fa9164c5, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a4ace05de0aa9247946511177b494d5, type: 3}
   m_Name: Relic
   m_EditorClassIdentifier: Assembly-CSharp::Relic
   SheetName: Assets/Excelsetting/Excel/Relic.xlsx
   WorksheetName: Relic
   dataArray:
-  - relicint: 5
+  - relicid: 0
     relicname: Bonjur
-    reliceffect: AttackUp
-  - relicint: 5
+    reliceffect: CostUp
+    relicint: 1
+  - relicid: 1
     relicname: "Canel\xE9"
     reliceffect: HpUp
-  - relicint: 10
+    relicint: 5
+  - relicid: 2
     relicname: Foiegras
     reliceffect: HpUp
-  - relicint: 10
-    relicname: Perfume
+    relicint: 10
+  - relicid: 3
+    relicname: Wine
     reliceffect: AttackUp
+    relicint: 5
+  - relicid: 4
+    relicname: Perfume
+    reliceffect: GuardUp
+    relicint: 5

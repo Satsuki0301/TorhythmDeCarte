@@ -9,6 +9,9 @@ public class ClickToBuy : MonoBehaviour
     //プレイヤーに向けた通知用テキスト
     [SerializeField] private TextMeshProUGUI displayText;
 
+    //ショップシーン管理スクリプト
+    [SerializeField] private ShopSceneController shopSceneController;
+
     /// <summary>
     /// クリックしたらこのスクリプトがアタッチされたオブジェクトを削除
     /// </summary>
@@ -24,7 +27,8 @@ public class ClickToBuy : MonoBehaviour
             goldText.text = RunManager.Instance.PlayerGold.ToString();
 
             //アイテムを追加する処理
-            Debug.Log("レリックを購入したような気がする");
+            //RunManagerのHaveRelicDataにShopSceneControllerのShopRelicListを追加する処理が必要
+            
 
             //クリック時に、アタッチされたオブジェクトを削除
             Destroy(gameObject);

@@ -210,51 +210,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &38448559
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 38448560}
-  - component: {fileID: 38448561}
-  m_Layer: 0
-  m_Name: DisplayTextController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &38448560
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 38448559}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &38448561
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 38448559}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df260c076e6a35e49b6a88a9394056fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DebugTextController
-  textUI: {fileID: 1811791151}
 --- !u!1 &317994521
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,6 +363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClickToBuy
   goldText: {fileID: 1551503419}
   displayText: {fileID: 1811791151}
+  shopSceneController: {fileID: 640136258}
 --- !u!1 &375054552
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,6 +517,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClickToBuy
   goldText: {fileID: 1551503419}
   displayText: {fileID: 1811791151}
+  shopSceneController: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -853,7 +810,22 @@ MonoBehaviour:
   - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
   - {fileID: -8926274809034289949, guid: 3dc8875a9789a8144b4b920cec791433, type: 3}
   - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
+  relicListManager: {fileID: 1303726991}
+  shopRelicList:
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
   goldText: {fileID: 1551503419}
+  relic: {fileID: 11400000, guid: a2811212d18276c4bba34cab70c3a071, type: 2}
 --- !u!1001 &695554046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1143,6 +1115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClickToBuy
   goldText: {fileID: 1551503419}
   displayText: {fileID: 1811791151}
+  shopSceneController: {fileID: 0}
 --- !u!1 &1094965780
 GameObject:
   m_ObjectHideFlags: 0
@@ -1531,6 +1504,71 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1204737766}
   m_CullTransparentMesh: 1
+--- !u!1 &1303726989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1303726990}
+  - component: {fileID: 1303726991}
+  m_Layer: 0
+  m_Name: RelicListManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1303726990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303726989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960, y: 59.99998, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1303726991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303726989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac5c3d2cdb05a1b42804a3d4350a35e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RelicListManager
+  relicList:
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
+  - RelicInt: 0
+    RelicName: 
+    RelicSprite: {fileID: 0}
+    RelicEffect: 
 --- !u!1 &1551503417
 GameObject:
   m_ObjectHideFlags: 0
@@ -1964,4 +2002,4 @@ SceneRoots:
   - {fileID: 317994523}
   - {fileID: 25117833}
   - {fileID: 695554046}
-  - {fileID: 38448560}
+  - {fileID: 1303726990}

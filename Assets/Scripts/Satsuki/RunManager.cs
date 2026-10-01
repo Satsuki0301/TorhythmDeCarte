@@ -24,7 +24,7 @@ public class RunManager : MonoBehaviour
     public int PlayerAttackReset = 0;
 
     //プレイヤーの基礎防御力(初期値は0)
-    public int PlayerDefenseReset = 0;
+    public int PlayerGuardReset = 0;
 
     //プレイヤーが所持しているゴールド(初期値は0)
     public int PlayerGold = 0;
@@ -32,8 +32,11 @@ public class RunManager : MonoBehaviour
     //プレイヤーの基礎コスト(初期値は8)
     public int CostReset = 8;
 
+    //レリックリストの番号
+    public int RelicListNum = 0;
+
     //レリックのリスト
-    //public List<>
+    public List<RelicListData> HaveRelicData = new List<RelicListData>(9);
 
     /// <summary>
     /// ゲーム起動時に発火
@@ -64,8 +67,10 @@ public class RunManager : MonoBehaviour
         PlayerIconPosition = new Vector2(-300, 0);
         PlayerHp = 50;
         PlayerAttackReset = 0;
-        PlayerDefenseReset = 0;
+        PlayerGuardReset = 0;
         PlayerGold = 0;
         CostReset = 8;
+        RelicListNum = 0;
+        HaveRelicData = new List<RelicListData>(9);
     }
 }

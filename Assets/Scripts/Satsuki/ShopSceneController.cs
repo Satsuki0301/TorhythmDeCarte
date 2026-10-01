@@ -18,8 +18,17 @@ public class ShopSceneController : MonoBehaviour
     //開発するアイテム量の想定が軽量なためインスペクター指定のほうがよさそう
     [SerializeField] private Sprite[] allItemsSprites;
 
+    //レリックのリスト管理用スクリプト
+    [SerializeField] private RelicListManager relicListManager;
+
+    //ショップシーン用のレリックリストを作成する
+    [SerializeField] public List<RelicListData> shopRelicList = new List<RelicListData>();
+
     //所持しているゴールドを表示するテキスト
     [SerializeField] private TextMeshProUGUI goldText;
+
+    //列挙型で与えられた変数をエクセルからデータ取得して格納
+    [SerializeField] private Relic relic;
 
     //ショップシーンが読み込まれたときに動作する
     private void Start()
@@ -27,23 +36,63 @@ public class ShopSceneController : MonoBehaviour
         //所持しているゴールドの枚数をテキスト表示する
         goldText.text = RunManager.Instance.PlayerGold.ToString();
 
-        //ランダムな3種類のアイテムをスポーンさせる
-        RandomItemSpawn();
+        //ランダムな3種類のアイテムを画像出力させ、
+        //出現させたレリックのデータをリストに登録する
+        RandomItemSpawn(RandomRelicSet());
     }
 
     /// <summary>
     /// インスペクターで指定したアイテムをランダムで３種類指定する
     /// </summary>
-    private void RandomItemSpawn()
+    private void RandomItemSpawn(int[] selectNumbers)
     {
-        //重複を排除、ランダムにシャッフルして、指定枚数だけ取り出してリスト化
-        List<Sprite> selectedSprites = allItemsSprites.Distinct().OrderBy(x => System.Guid.NewGuid()).Take(itemsQuantity).ToList();
-
         //変更されるカードの画像枚数分
         for (int i = 0; i < itemsQuantity; i++)
         {
             // 画像を変更する
-            targetSprites[i].sprite = selectedSprites[i];
+            targetSprites[i].sprite = allItemsSprites[selectNumbers[i]];
         }
+    }
+
+    /// <summary>
+    /// 指定した個数分のランダムな重複しない番号を生成する
+    /// </summary>
+    private int[] RandomRelicSet()
+    {
+        //レリックの個数分のIDを作り、配列に格納
+        int[] idNumbers = { 0, 1, 2, 3, 4 };
+
+        //配列をシャッフルする
+        for (int i = 0; i < idNumbers.Length - 1; i++)
+        {
+            //配列内のランダムな数字を取得する
+            int randomNum = Random.Range(0, i + 1);
+
+            //確認中の要素の中身とランダムな要素の中身を交換する
+            int temp = idNumbers[i];
+            idNumbers[i] = idNumbers[randomNum];
+            idNumbers[randomNum] = temp;
+        }
+
+        //最初の3つのIDを取得
+        int[] resultId = {idNumbers[0], idNumbers[1], idNumbers[2]};
+
+        //resultId配列のrelicIdを利用して、レリックのデータを取得して格納する
+        for (int i = 0; i < resultId.Length; i++)
+        {
+            //ステータス増加数のデータ取得
+            shopRelicList[i].RelicInt = relic.dataArray[resultId[i]].Relicint;
+
+            //レリック名のデータ取得
+            shopRelicList[i].RelicName = relic.dataArray[resultId[i]].Relicname;
+
+            //レリックの画像を取得
+            shopRelicList[i].RelicSprite = allItemsSprites[resultId[i]];
+
+            //レリックの効果のデータ取得
+            shopRelicList[i].RelicEffect = relic.dataArray[resultId[i]].Reliceffect;
+        }
+
+        return resultId;
     }
 }
