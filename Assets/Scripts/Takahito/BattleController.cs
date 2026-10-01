@@ -142,6 +142,7 @@ public class BattleContollre : MonoBehaviour
     /*呼び出し用(public)*/
     /*CardControllerが呼び出す関数*/
     //このターンに使ったカードの情報をリストに保存
+    //使った全体攻撃カードを変数とリストに登録
     public void CardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject enemyObj ,GameObject cardObj)
     {
         
@@ -165,6 +166,7 @@ public class BattleContollre : MonoBehaviour
     }
 
     //オーバーライド
+    //使った全体攻撃カード以外の攻撃カードを変数とリストに登録
     public void CardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject cardObj)
     {
         
@@ -189,6 +191,7 @@ public class BattleContollre : MonoBehaviour
 
     }
 
+    //使った防御カードを変数とリストに登録
     public void BuffCardUse(int cost, int maxPower, int minPower, int level, string SType, string AType, GameObject cardObj)
     {
 
@@ -339,11 +342,11 @@ public class BattleContollre : MonoBehaviour
     }
     /*ここまでrhythmゲームが呼ぶ関数*/
 
-    /*playerControllerが呼び出す関数*/
-    public void SetRelic(string relicName, string relicEffect)
-    {
+    ///*playerControllerが呼び出す関数*/
+    //public void SetRelic(string relicName, string relicEffect)
+    //{
         
-    }
+    //}
 
     /*呼び出し用ここまで*/
 
@@ -367,6 +370,18 @@ public class BattleContollre : MonoBehaviour
        
     }
 
+    //リズムゲームに画面変更
+    private void RhythmCameraActive()
+    {
+        //メインカメラを消す
+        battleCamera.SetActive(false);
+        //サブカメラを表示
+        rhythmCamera.SetActive(true);
+
+        //メトロノームを開始
+        metronomeSound.StartMetronome();
+    }
+
     //戻るボタンが押されたとき
     private void Back()
     {
@@ -384,17 +399,7 @@ public class BattleContollre : MonoBehaviour
         
     }
 
-    //リズムゲームに画面変更
-    private void RhythmCameraActive()
-    {
-        //メインカメラを消す
-        battleCamera.SetActive(false);
-        //サブカメラを表示
-        rhythmCamera.SetActive(true);
-
-        //メトロノームを開始
-        metronomeSound.StartMetronome();
-    }
+    
 
 
     private void GameEnd()
@@ -456,16 +461,23 @@ public class BattleContollre : MonoBehaviour
     {
         Debug.Log("自分の攻撃");
         float power = 0;
+        //使ったカードの枚数繰り返す
         for (int i = 0; i < useCardCount; i++)
         {
+            //敵がいるか確認
+            //いないならエラー
             if (enemyControllers.Count > 0)
             {
+                //カードが攻撃タイプか防御タイプか確認して分岐
+                //攻撃カードを使用
                 if (Atype[i] == ATypeATK)
                 {
+                    //全体攻撃か二回攻撃か単体攻撃か確認して分岐
+                    //全体攻撃
                     if (Stype[i] == STypeAll)
                     {
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                        power = MathF.Round(power / 100);
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
                         power += minPowerCards[i];
                         Debug.Log(power);
                         int s = enemyObjList.Count;
@@ -476,10 +488,11 @@ public class BattleContollre : MonoBehaviour
                         }
 
                     }
+                    //二回攻撃
                     else if (Stype[i] == STypeDouble)
                     {
                         power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                        power = MathF.Round(power / 100);
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
                         power += minPowerCards[i];
 
                         for (int j = 0; j < 2; j++)
@@ -489,27 +502,68 @@ public class BattleContollre : MonoBehaviour
                             controller.HpDecrease((int)power);
                         }
                     }
+                    //単体攻撃
                     else if (Stype[i] == STypeSingle)
                     {
-                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];                        power = MathF.Round(power / 100);
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
                         power += minPowerCards[i];
                         Debug.Log(power);
                         EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
                         controller.HpDecrease((int)power);
                     }
+                    //エラー確認
                     else
                     {
                         Debug.Log("エラー");
                     }
                 }
+                //防御カードを使用
                 else if (Atype[i] == ATypeDEF)
                 {
-                    power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
-                    power = MathF.Round(power / 100);
-                    power += minPowerCards[i];
-                    Debug.Log(power);
-                    playerController.DefenseUp((int)power);
+                    //全体防御
+                    if (Stype[i] == STypeAll)
+                    {
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
+                        power += minPowerCards[i];
+                        Debug.Log(power);
+                        int s = enemyObjList.Count;
+                        for (int j = 0; j < s; j++)
+                        {
+                            playerController.DefenseUp((int)power);
+                        }
+
+                    }
+                    //二回防御
+                    else if (Stype[i] == STypeDouble)
+                    {
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
+                        power += minPowerCards[i];
+
+                        for (int j = 0; j < 2; j++)
+                        {
+                            Debug.Log(power);
+                            playerController.DefenseUp((int)power);
+                        }
+                    }
+                    //単体防御
+                    else if (Stype[i] == STypeSingle)
+                    {
+                        power = (maxPowerCards[i] - minPowerCards[i]) * attackList[i];
+                        power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
+                        power += minPowerCards[i];
+                        Debug.Log(power);
+                        playerController.DefenseUp((int)power);
+                    }
+                    //エラー確認
+                    else
+                    {
+                        Debug.Log("エラー");
+                    }
                 }
+                //エラー確認
                 else
                 {
                     Debug.Log("エラー");
@@ -517,8 +571,10 @@ public class BattleContollre : MonoBehaviour
                 
                 
             }
+            //エラー確認
             else
             {
+                Debug.Log("エラー");
                 //EnemyGenerate();
             }
         }
