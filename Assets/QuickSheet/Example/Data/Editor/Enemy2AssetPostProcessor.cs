@@ -7,11 +7,11 @@ using UnityQuickSheet;
 ///
 /// !!! Machine generated code !!!
 ///
-public class EnemyAssetPostprocessor : AssetPostprocessor 
+public class Enemy2AssetPostprocessor : AssetPostprocessor 
 {
-    private static readonly string filePath = "Assets/Excelsetting/Excel/EnemyGallery.xlsx";
-    private static readonly string assetFilePath = "Assets/Excelsetting/Excel/Enemy.asset";
-    private static readonly string sheetName = "Enemy";
+    private static readonly string filePath = "Assets/Excelsetting/Excel/Enemy2.xlsx";
+    private static readonly string assetFilePath = "Assets/Excelsetting/Excel/Enemy2.asset";
+    private static readonly string sheetName = "Enemy2";
     
     static void OnPostprocessAllAssets (string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
     {
@@ -20,16 +20,16 @@ public class EnemyAssetPostprocessor : AssetPostprocessor
             if (!filePath.Equals (asset))
                 continue;
                 
-            Enemy data = (Enemy)AssetDatabase.LoadAssetAtPath (assetFilePath, typeof(Enemy));
+            Enemy2 data = (Enemy2)AssetDatabase.LoadAssetAtPath (assetFilePath, typeof(Enemy2));
             if (data == null) {
-                data = ScriptableObject.CreateInstance<Enemy> ();
+                data = ScriptableObject.CreateInstance<Enemy2> ();
                 data.SheetName = filePath;
                 data.WorksheetName = sheetName;
                 AssetDatabase.CreateAsset ((ScriptableObject)data, assetFilePath);
                 //data.hideFlags = HideFlags.NotEditable;
             }
             
-            //data.dataArray = new ExcelQuery(filePath, sheetName).Deserialize<EnemyData>().ToArray();		
+            //data.dataArray = new ExcelQuery(filePath, sheetName).Deserialize<Enemy2Data>().ToArray();		
 
             //ScriptableObject obj = AssetDatabase.LoadAssetAtPath (assetFilePath, typeof(ScriptableObject)) as ScriptableObject;
             //EditorUtility.SetDirty (obj);
@@ -37,7 +37,7 @@ public class EnemyAssetPostprocessor : AssetPostprocessor
             ExcelQuery query = new ExcelQuery(filePath, sheetName);
             if (query != null && query.IsValid())
             {
-                data.dataArray = query.Deserialize<EnemyData>().ToArray();
+                data.dataArray = query.Deserialize<Enemy2Data>().ToArray();
                 ScriptableObject obj = AssetDatabase.LoadAssetAtPath (assetFilePath, typeof(ScriptableObject)) as ScriptableObject;
                 EditorUtility.SetDirty (obj);
             }

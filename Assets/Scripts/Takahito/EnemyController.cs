@@ -36,7 +36,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI defenseInt;
 
     //敵のエクセルデータ
-    [SerializeField] private Enemy enemyData;
+    [SerializeField] private Enemy2 enemyData;
 
     //敵の画像
     [SerializeField] private SpriteRenderer my;
@@ -104,7 +104,7 @@ public class EnemyController : MonoBehaviour
         //アタック
         this.enemyAttack = enemyData.dataArray[s].Attack;
         //ディフェンス
-        this.enemyDefense = enemyData.dataArray[s].Debuff;
+        this.enemyDefense = enemyData.dataArray[s].Guard;
         //画像
         this.spriteName = enemyData.dataArray[s].Image;
         //アタックパターン

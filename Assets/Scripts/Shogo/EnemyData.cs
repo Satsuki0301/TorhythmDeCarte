@@ -6,7 +6,7 @@ namespace Assets.Scripts
             EnemyName,
             Hp,
             Attack,
-            Debuff,
+            Guard,
             AttackPatterns,
             AttackPattern1,
             AttackPatternRate1,

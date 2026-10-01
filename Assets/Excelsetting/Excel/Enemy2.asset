@@ -9,17 +9,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6801a2b1c4f0c94aa24172fc6efab20, type: 3}
-  m_Name: Enemy
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  m_Script: {fileID: 11500000, guid: 57269c3d135453e4a96ada7052d859ea, type: 3}
+  m_Name: Enemy2
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy2
   SheetName: Assets/Excelsetting/Excel/Enemy2.xlsx
-  WorksheetName: Enemy
+  WorksheetName: Enemy2
   dataArray:
   - enemyid: E001
     enemyname: Slime
     hp: 20
     attack: 5
-    debuff: 10
+    guard: 10
     image: Slime
     attackpatterns: 2
     attackpattern1: ATK
@@ -31,7 +31,7 @@ MonoBehaviour:
     enemyname: LivingArmor
     hp: 125
     attack: 17
-    debuff: 35
+    guard: 35
     image: LivingArmor
     attackpatterns: 2
     attackpattern1: ATK
@@ -43,7 +43,7 @@ MonoBehaviour:
     enemyname: WhiteCheese
     hp: 35
     attack: 10
-    debuff: 9
+    guard: 9
     image: WhiteCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -55,7 +55,7 @@ MonoBehaviour:
     enemyname: BlueCheese
     hp: 45
     attack: 12
-    debuff: 5
+    guard: 5
     image: BlueCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -67,7 +67,7 @@ MonoBehaviour:
     enemyname: YellowCheese
     hp: 58
     attack: 8
-    debuff: 15
+    guard: 15
     image: YellowCheese
     attackpatterns: 2
     attackpattern1: ATK
@@ -79,7 +79,7 @@ MonoBehaviour:
     enemyname: CamenSoldier
     hp: 100
     attack: 16
-    debuff: 25
+    guard: 25
     image: CamenSoldier
     attackpatterns: 2
     attackpattern1: ATK
@@ -91,7 +91,7 @@ MonoBehaviour:
     enemyname: ShadowLamp
     hp: 88
     attack: 20
-    debuff: 22
+    guard: 22
     image: ShadowLamp
     attackpatterns: 2
     attackpattern1: ATK
@@ -103,7 +103,7 @@ MonoBehaviour:
     enemyname: ObserBule
     hp: 30
     attack: 20
-    debuff: 50
+    guard: 50
     image: ObserBule
     attackpatterns: 2
     attackpattern1: ATK
@@ -115,7 +115,7 @@ MonoBehaviour:
     enemyname: skullFace
     hp: 99
     attack: 19
-    debuff: 12
+    guard: 12
     image: skullFace
     attackpatterns: 2
     attackpattern1: ATK
@@ -127,7 +127,7 @@ MonoBehaviour:
     enemyname: Sorne
     hp: 50
     attack: 30
-    debuff: 5
+    guard: 5
     image: Sorne
     attackpatterns: 2
     attackpattern1: ATK
@@ -139,7 +139,7 @@ MonoBehaviour:
     enemyname: Emrepolenter
     hp: 136
     attack: 30
-    debuff: 17
+    guard: 17
     image: Emrepolenter
     attackpatterns: 2
     attackpattern1: ATK
@@ -151,7 +151,7 @@ MonoBehaviour:
     enemyname: Connaisseur
     hp: 120
     attack: 15
-    debuff: 30
+    guard: 30
     image: Connaisseur
     attackpatterns: 2
     attackpattern1: ATK
@@ -163,7 +163,7 @@ MonoBehaviour:
     enemyname: Roquepique
     hp: 90
     attack: 13
-    debuff: 13
+    guard: 13
     image: Roquepique
     attackpatterns: 2
     attackpattern1: ATK
@@ -175,7 +175,7 @@ MonoBehaviour:
     enemyname: DieuSwing
     hp: 156
     attack: 20
-    debuff: 28
+    guard: 28
     image: DieuSwing
     attackpatterns: 2
     attackpattern1: ATK
@@ -187,7 +187,7 @@ MonoBehaviour:
     enemyname: Peintre Noir
     hp: 74
     attack: 20
-    debuff: 20
+    guard: 20
     image: Peintre Noir
     attackpatterns: 2
     attackpattern1: ATK
@@ -199,7 +199,7 @@ MonoBehaviour:
     enemyname: Mona Wisp
     hp: 55
     attack: 12
-    debuff: 10
+    guard: 10
     image: Mona Wisp
     attackpatterns: 2
     attackpattern1: ATK
@@ -211,7 +211,7 @@ MonoBehaviour:
     enemyname: ChiMerre
     hp: 215
     attack: 15
-    debuff: 35
+    guard: 35
     image: ChiMerre
     attackpatterns: 2
     attackpattern1: ATK
@@ -223,7 +223,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
@@ -235,7 +235,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
@@ -247,7 +247,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
@@ -259,7 +259,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
@@ -271,7 +271,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
@@ -283,7 +283,7 @@ MonoBehaviour:
     enemyname: 
     hp: 0
     attack: 0
-    debuff: 0
+    guard: 0
     image: 
     attackpatterns: 0
     attackpattern1: 
