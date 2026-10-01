@@ -19,7 +19,7 @@ public class Test_Generator : MonoBehaviour
             this.delta = 0f;
 
             GameObject go = Instantiate(testNotes);
-            go.transform.position = new Vector3(10, 3, 0);
+            go.transform.position = new Vector3(10, 2, 0);
         }
     }
 }
