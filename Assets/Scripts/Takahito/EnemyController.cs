@@ -264,6 +264,7 @@ public class EnemyController : MonoBehaviour
         seq.AppendCallback(() => _renderer.enabled = false);
         seq.AppendInterval(interval);
         seq.SetLoops(loop);
+        //“G‚ÌHp‚ª0‚©‚Ç‚¤‚©Šm”F
         if (enemyHp <= 0)
         {
             //HP‚ª0ˆÈ‰º‚Ì‚Æ‚«‚Í“G‚ðíœ

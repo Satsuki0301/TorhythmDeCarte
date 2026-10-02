@@ -179,7 +179,7 @@ public class PlayerController : MonoBehaviour
         playerGuard += guard;
         seq?.Kill();
         seq = DOTween.Sequence();
-        seq.AppendCallback(() => textController.PlayerDefense(playerGuard));
+        seq.AppendCallback(() => textController.PlayerGurad(playerGuard));
         seq.AppendInterval(guardInterval);
         seq.Play();
         //textController.PlayerDefense(playerGuard);
@@ -197,7 +197,7 @@ public class PlayerController : MonoBehaviour
     public void DefenseReset()
     {
         playerGuard = playerGuardReset;
-        textController.PlayerDefense(playerGuard);
+        textController.PlayerGurad(playerGuard);
     }
 
     //コストのリセット
@@ -232,7 +232,7 @@ public class PlayerController : MonoBehaviour
     public void GetGold(int gl)
     {
         gold += gl;
-        textController.GoldUp(gold);
+        textController.GoldUpdete(gold);
         try
         {
             //RunManagerのプレイヤーglを更新する

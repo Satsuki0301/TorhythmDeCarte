@@ -11,7 +11,7 @@ public class ChangeCard : MonoBehaviour
 
     [SerializeField] private Canvas canvas;
     //[SerializeField] private GameObject menu;
-    //[SerializeField] private Renderer renderer;
+    [SerializeField] private Renderer _renderer;
 
     private bool isChange = false;
 
@@ -23,28 +23,28 @@ public class ChangeCard : MonoBehaviour
 
     private void OnChangeCard()
     {
-        //Canvas‚Ìƒ{ƒ^ƒ“‚ğƒŠƒXƒg‚Åæ“¾
+        //Canvaså†…ã®ãƒœã‚¿ãƒ³ã‚’å–å¾—
         Button[] buttons = canvas.GetComponentsInChildren<Button>(true);
         Debug.Log(buttons.Length);
         if (isChange)
         {
             isChange = false;
             //menu.SetActive(false);
-            //renderer.enabled = false;
-            Debug.Log("ƒJ[ƒh‚ğ•ÏX‚µ‚È‚¢");
-            //ƒ{ƒ^ƒ“‚ğG‚ê‚é
+           _renderer.enabled = false;
+            Debug.Log("ãƒã‚§ãƒ³ã‚¸ã‚«ãƒ¼ãƒ‰çµ‚äº†");
+            //ãƒœã‚¿ãƒ³ã‚’è§¦ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹
             OnButton(buttons);
             return;
         }
         isChange = true;
         //menu.SetActive(true);
-        //renderer.enabled = true;
-        Debug.Log("ƒJ[ƒh‚ğ•ÏX‚·‚é");
-        //ƒ{ƒ^ƒ“‚ğG‚ê‚È‚¢
+        _renderer.enabled = true;
+        Debug.Log("ãƒã‚§ãƒ³ã‚¸ã‚«ãƒ¼ãƒ‰é–‹å§‹");
+        //ãƒœã‚¿ãƒ³ã‚’è§¦ã‚Œãªãã™ã‚‹
         IsButton(buttons);
     }
 
-    //ƒ{ƒ^ƒ“‚ğG‚ê‚È‚¢
+    //ãƒœã‚¿ãƒ³ã‚’è§¦ã‚Œãªãã™ã‚‹
     private void IsButton(Button[] buttons)
     {
        foreach (Button button in buttons)
@@ -53,26 +53,26 @@ public class ChangeCard : MonoBehaviour
        }
     }
 
-    //ƒ{ƒ^ƒ“‚ğG‚ê‚é
+    //ãƒœã‚¿ãƒ³ã‚’è§¦ã‚Œã‚‹ã‚ˆã†ã«ã™ã‚‹
     private void OnButton(Button[] buttons)
     {
-        //ƒŠƒXƒg‚Ìƒ{ƒ^ƒ“‚ğG‚ê‚é‚æ‚¤‚É‚·‚é
         foreach (Button button in buttons)
         {
             button.interactable = true;
         }
     }
 
-
+    //ãƒã‚§ãƒ³ã‚¸ã‚«ãƒ¼ãƒ‰çŠ¶æ…‹ã‹ç¢ºèª
     public bool IsChangeCard()
     {
         return isChange;
     }
 
+    //ãƒã‚§ãƒ³ã‚¸ã‚«ãƒ¼ãƒ‰ã‚’çµ‚äº†
     public void BackChangeCard()
     {
         isChange = false;
-        //Canvas‚Ìƒ{ƒ^ƒ“‚ğæ“¾‚µ‚ÄG‚ê‚é‚æ‚¤‚É‚·‚é
+        //Canvasï¿½Ìƒ{ï¿½^ï¿½ï¿½ï¿½ï¿½ï¿½æ“¾ï¿½ï¿½ï¿½ÄGï¿½ï¿½ï¿½æ‚¤ï¿½É‚ï¿½ï¿½ï¿½
         Button[] buttons = canvas.GetComponentsInChildren<Button>(true);
         OnButton(buttons);
     }
