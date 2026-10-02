@@ -280,7 +280,7 @@ public class BattleContollre : MonoBehaviour
                         int s = enemyObjList.Count;
                         for (int j = 0; j < s; j++)
                         {
-                            playerController.DefenseUp((int)power);
+                            playerController.GuardUp((int)power);
                         }
 
                     }
@@ -294,7 +294,7 @@ public class BattleContollre : MonoBehaviour
                         for (int j = 0; j < 2; j++)
                         {
                             Debug.Log(power);
-                            playerController.DefenseUp((int)power);
+                            playerController.GuardUp((int)power);
                         }
                     }
                     //単体防御
@@ -304,7 +304,7 @@ public class BattleContollre : MonoBehaviour
                         power = MathF.Round(power / 100, MidpointRounding.AwayFromZero);
                         Debug.Log(power);
                         power += minPowerCards[i];
-                        playerController.DefenseUp((int)power);
+                        playerController.GuardUp((int)power);
                     }
                     //エラー確認
                     else
