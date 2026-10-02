@@ -1358,7 +1358,7 @@ GameObject:
   - component: {fileID: 790446679}
   - component: {fileID: 790446678}
   m_Layer: 5
-  m_Name: GameSceneMsg
+  m_Name: BattleSceneMsg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1403,7 +1403,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30B2\u30FC\u30E0\u753B\u9762"
+  m_text: "\u6226\u95D8\u753B\u9762"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
@@ -1497,7 +1497,7 @@ GameObject:
   - component: {fileID: 966905664}
   - component: {fileID: 966905667}
   m_Layer: 5
-  m_Name: GameSceneTutorial
+  m_Name: BattleSceneTutorial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1599,7 +1599,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4957990065002489981, guid: ed0621f2d503cab43b8017dcf217a396, type: 3}
+  m_Sprite: {fileID: 1975196906576075124, guid: 464a0d1ea5f5a8142aa83a71318cfcff, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1630,7 +1630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: 4957990065002489981, guid: ed0621f2d503cab43b8017dcf217a396, type: 3}
+  newSprite: {fileID: 4154591762798100473, guid: c6b5018fb4fc892469d5e36acb721ff4, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 

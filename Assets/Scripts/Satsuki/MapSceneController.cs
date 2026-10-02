@@ -379,13 +379,6 @@ public class MapSceneController : MonoBehaviour
         //現在のノードのデータを取得
         NodeData currentNode = mapData[currentNodeId];
 
-        //sceneNameがBossSceneならBattleSceneに変更する
-        //この処理は後で変更する
-        if (sceneName == "BossScene")
-        {
-            sceneName = "BattleScene";
-        }
-
         //現在のノードのデータから、次のノードのIDを取得
         //Nodeスクリプトが持つIDと等しいなら移動可能
         if (currentNode.nextNodeIds.Contains(node.id))
