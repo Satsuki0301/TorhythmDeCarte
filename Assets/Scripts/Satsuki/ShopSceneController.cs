@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using NUnit.Framework.Interfaces;
 
 /// <summary>
 /// ショップシーンをコントロールする
@@ -34,7 +33,7 @@ public class ShopSceneController : MonoBehaviour
     private void Awake()
     {
         //所持しているゴールドの枚数をテキスト表示する
-        goldText.text = RunManager.Instance.PlayerGold.ToString();
+        goldText.text = RunManager.Instance.PlayerGold.ToString() + "Gold";
 
         //ランダムな3種類のアイテムを画像出力させ、
         //出現させたレリックのデータをリストに登録する
@@ -94,7 +93,6 @@ public class ShopSceneController : MonoBehaviour
 
             Debug.Log(shopRelicList[i].RelicInt);
             Debug.Log(shopRelicList[i].RelicName);
-            Debug.Log(shopRelicList[i].RelicSprite);
             Debug.Log(shopRelicList[i].RelicEffect);
         }
 

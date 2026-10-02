@@ -178,8 +178,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B7\u30E7\u30C3\u30D7\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -452,8 +452,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30DE\u30C3\u30D7\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -831,8 +831,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30AE\u30E3\u30E9\u30EA\u30FC\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -968,8 +968,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u8A2D\u5B9A\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1405,8 +1405,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30B2\u30FC\u30E0\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1687,7 +1687,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: 5981688655686770706, guid: eef1b74d9a763e349824970fbd4035c3, type: 3}
+  newSprite: {fileID: 6081509041917865306, guid: 4113aabcc13dc774cb8a735c03678e68, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 
@@ -1838,7 +1838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: 9221603636561755916, guid: b2ad26b50262f904f85992687f715f47, type: 3}
+  newSprite: {fileID: 2467826506639312918, guid: 4dacdef6a571a4c48a26aabdb5f61036, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 
@@ -1976,8 +1976,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2126,7 +2126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: 8923839922911964927, guid: f148b6f093b3b6b4bafa9424032685e4, type: 3}
+  newSprite: {fileID: -8315334995986391338, guid: 8c1b757ed9997bb499c6334195c4e502, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 
@@ -2422,7 +2422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: -6061821274783390215, guid: 3efc530817735cb4f9765b5c959f761f, type: 3}
+  newSprite: {fileID: 3667604495460943762, guid: 431e90350ce08b84a81141686e08baa6, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 
@@ -2683,7 +2683,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PopupController
   targetImage: {fileID: 234093401}
-  newSprite: {fileID: 7108239578536581748, guid: d440688d95e3cf04cb1ccdc88970751f, type: 3}
+  newSprite: {fileID: -4259477316205835313, guid: 0add8de2afcdb514d9a9161ae3ad2d03, type: 3}
   imagePopup: {fileID: 234093397}
   popupTextUI: {fileID: 101618195}
   popupText: 
@@ -2840,8 +2840,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u30EA\u30BA\u30E0\u753B\u9762"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

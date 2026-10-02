@@ -27,7 +27,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u30B9\u30E9\u30A4\u30E0"
+    description: "\u30B9\u30E9\u30A4\u30E0\u3060\u3002"
   - enemyid: Enemy02
     enemyname: LivingArmor
     hp: 125
@@ -40,7 +40,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u30EA\u30D3\u30F3\u30B0\u30A2\u30FC\u30DE\u30FC"
+    description: "\u30EA\u30D3\u30F3\u30B0\u30A2\u30FC\u30DE\u30FC\u3060\u3002\u305A\u3063\u3068\u52D5\u3044\u3066\u308B\u3002"
   - enemyid: Enemy03
     enemyname: WhiteCheese
     hp: 35
@@ -53,7 +53,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u767D\u30C1\u30FC\u30BA"
+    description: "\u767D\u30C1\u30FC\u30BA\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy04
     enemyname: CamenSoldier
     hp: 100
@@ -66,7 +66,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u767D\u30C1\u30FC\u30BA\u5175"
+    description: "\u767D\u30C1\u30FC\u30BA\u5175\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy05
     enemyname: BlueCheese
     hp: 45
@@ -79,7 +79,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9752\u30C1\u30FC\u30BA"
+    description: "\u9752\u30C1\u30FC\u30BA\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy06
     enemyname: Roquepique
     hp: 90
@@ -92,7 +92,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9752\u30C1\u30FC\u30BA\u5175"
+    description: "\u9752\u30C1\u30FC\u30BA\u5175\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy07
     enemyname: YellowCheese
     hp: 58
@@ -105,7 +105,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9EC4\u30C1\u30FC\u30BA"
+    description: "\u9EC4\u30C1\u30FC\u30BA\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy08
     enemyname: Connaisseur
     hp: 120
@@ -118,7 +118,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9EC4\u30C1\u30FC\u30BA\u5175"
+    description: "\u9EC4\u30C1\u30FC\u30BA\u5175\u3060\u3002\u3061\u3087\u3063\u3068\u81ED\u3046\u3002"
   - enemyid: Enemy09
     enemyname: ShadowLamp
     hp: 88
@@ -131,7 +131,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u30E9\u30F3\u30D7"
+    description: "\u30E9\u30F3\u30D7\u3060\uFF01"
   - enemyid: Enemy10
     enemyname: skullFace
     hp: 99
@@ -144,7 +144,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9AA8"
+    description: "\u982D\u84CB\u9AA8\u3060\u3002\u9996\u304B\u3089\u4E0B\u306F\u4F55\u51E6\u3002"
   - enemyid: Enemy11
     enemyname: Sorne
     hp: 50
@@ -157,7 +157,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9283\u5263"
+    description: "\u9283\u5263\u307F\u305F\u3044\u3060\u3051\u3069\u751F\u304D\u3066\u308B\u3002"
   - enemyid: Enemy12
     enemyname: Emrepolenter
     hp: 136
@@ -170,7 +170,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u9283\u5263\u30D3\u30FC\u30CA\u30B9\u50CF"
+    description: "\u3053\u306E\u50CF\u304B\u3089\u6BBA\u610F\u304C\u611F\u3058\u3089\u308C\u306A\u3044\u3002"
   - enemyid: Enemy13
     enemyname: ObserBule
     hp: 30
@@ -183,7 +183,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u4EBA\u4F53\u6E2C\u5B9A"
+    description: "\u9752\u3044\u3002"
   - enemyid: Enemy14
     enemyname: Mona Wisp
     hp: 55
@@ -196,7 +196,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u30E2\u30CA\u30EA\u30B6"
+    description: "\u6709\u540D\u306A\u7D75\u753B\u3060\u3002"
   - enemyid: Enemy15
     enemyname: Peintre Noir
     hp: 74
@@ -209,7 +209,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u753B\u5BB6\u306E\u4EA1\u970A"
+    description: "\u4EA1\u970A\u3060\u3002\u753B\u5BB6\u306A\u306E\u304B\u306A\u3002"
   - enemyid: Enemy16
     enemyname: DieuSwing
     hp: 156
@@ -222,7 +222,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u91CE\u7403\u9078\u624B"
+    description: "\u91CE\u7403\u9078\u624B\u3060\u3002\u5CA9\u304C\u672C\u4F53\u3060\u308D\u3046\u3002"
   - enemyid: Enemy17
     enemyname: ChiMerre
     hp: 215
@@ -235,7 +235,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u30AC\u30FC\u30B4\u30A4\u30EB"
+    description: "\u30AC\u30FC\u30B4\u30A4\u30EB\u306E\u898B\u305F\u76EE\u3092\u3057\u3066\u3044\u308B\u3002"
   - enemyid: Boss01
     enemyname: BigSlime
     hp: 200
@@ -248,7 +248,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u5927\u304D\u3044\u30B9\u30E9\u30A4\u30E0"
+    description: "\u30B9\u30E9\u30A4\u30E0\u306E\u89AA\u7389\u3060\u3002"
   - enemyid: Boss02
     enemyname: StreetNighter
     hp: 452
@@ -261,7 +261,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u5916\u706F"
+    description: "\u30E9\u30F3\u30D7\u306E\u89AA\u7389\u3060\u3002"
   - enemyid: Boss03
     enemyname: Le Roi du Palais
     hp: 565
@@ -274,7 +274,7 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u738B\u69D8"
+    description: "\u738B\u69D8\u306E\u59FF\u3092\u3057\u305F\u60AA\u9B54\u3060\u3002"
   - enemyid: Boss04
     enemyname: "Emrepolenter\u03A3"
     hp: 999
@@ -287,4 +287,4 @@ MonoBehaviour:
     attackpattern2: DEF
     attackpatternrate2: 100
     test: 1
-    description: "\u3053\u306E\u4E16\u754C\u306B\u8FF7\u3044\u8FBC\u307E\u305B\u305F\u672C\u4EBA"
+    description: "\u3042\u306A\u305F\u3092\u3053\u306E\u4E16\u754C\u306B\u8FF7\u3044\u8FBC\u307E\u305B\u305F\u3002"
