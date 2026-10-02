@@ -1,26 +1,14 @@
 using DG.Tweening;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public class EnemyController : MonoBehaviour
 {
-    //private class EnemySpriteList
-    //{
-    //    public string spriteName { get; }
-    //    public Sprite sprite { get; }
-
-    //    public EnemySpriteList(string spriteName, Sprite sprite)
-    //    {
-    //        this.spriteName = spriteName;
-    //        this.sprite = sprite;
-    //    }
-    //}
-
     //ほかのスクリプト呼び出し
     private BattleContollre battleContollre;
 
@@ -37,10 +25,12 @@ public class EnemyController : MonoBehaviour
 
     //敵のエクセルデータ
     [SerializeField] private Enemy2 enemyData;
+    [SerializeField] private EnemyBoss enemyBossData;
 
     //敵の画像
     [SerializeField] private SpriteRenderer my;
-    [SerializeField] private Sprite[] spriteList = new Sprite[14];
+    [SerializeField] private Sprite[] enemySpriteList = new Sprite[14];
+    [SerializeField] private Sprite[] bossSpriteList = new Sprite[14];
     //private List<EnemySpriteList> enemySpriteList = new List<EnemySpriteList>();
     [SerializeField] private TextMeshProUGUI enemyNameText;
     [SerializeField] private string spriteName; //画像
@@ -71,10 +61,27 @@ public class EnemyController : MonoBehaviour
     [SerializeField]private Renderer _renderer;
     private Sequence seq;
 
+    private string nowScene;
+    string battleSceneName = "BattleScene";
+    string bossSceneName = "BossScene";
+
     void Awake()
     {
         //敵ステータスの初期化
-        SetStart();
+        if (SceneManager.GetActiveScene().name == battleSceneName)
+        {
+            EnemySetStart();
+        }
+        else if (SceneManager.GetActiveScene().name == bossSceneName)
+        {
+            EnemyBossSetStart();
+        }
+        else
+        {
+            Debug.Log("era");
+            EnemySetStart();
+        }
+        
         //HPバーの設定
         enemyHpUI.maxValue = enemyMaxHp;
         enemyHpUI.value = enemyHp;
@@ -82,9 +89,22 @@ public class EnemyController : MonoBehaviour
         
         //名前の表示
         enemyNameText.text = enemyName;
-        
+
         //敵の画像の設定
-        my.sprite = SetSprite(spriteName);
+        if (SceneManager.GetActiveScene().name == battleSceneName)
+        {
+            my.sprite = EnemySetSprite(spriteName);
+        }
+        else if (SceneManager.GetActiveScene().name == bossSceneName)
+        {
+            my.sprite = BossSetSprite(spriteName);
+        }
+        else
+        {
+            Debug.Log("era");
+            EnemySetStart();
+        }
+        
 
         //敵の攻撃設定
         AttackSet();
@@ -92,9 +112,9 @@ public class EnemyController : MonoBehaviour
 
     /*自分用*/
     //敵ステータスの初期化
-    private void SetStart()
+    private void EnemySetStart()
     {
-        int s = Random.Range(0, 14);
+        int s = Random.Range(0, 17);
         //名前
         this.enemyName = enemyData.dataArray[s].Enemyname;
         //HPMax
@@ -120,39 +140,91 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+
+    private void EnemyBossSetStart()
+    {
+        int s = Random.Range(0, 4);
+        //名前
+        this.enemyName = enemyBossData.dataArray[s].Enemyname;
+        //HPMax
+        this.enemyMaxHp = enemyBossData.dataArray[s].Hp;
+        //HP
+        this.enemyHp = enemyBossData.dataArray[s].Hp;
+        //アタック
+        this.enemyAttack = enemyBossData.dataArray[s].Attack;
+        //ディフェンス
+        this.enemyDefense = enemyBossData.dataArray[s].Guard;
+        //画像
+        this.spriteName = enemyBossData.dataArray[s].Image;
+        //アタックパターン
+        this.attackPatterns = enemyBossData.dataArray[s].Attackpatterns;
+
+        //アタックパターンを設定
+        for (int i = 1; i <= attackPatterns; i++)
+        {
+            attackPatternList.Add((string)enemyBossData.dataArray[0].GetType().
+                GetProperty($"Attackpattern{i}").GetValue(enemyBossData.dataArray[s]));
+            behaviorPatternrateList.Add((int)enemyBossData.dataArray[0].GetType().
+                GetProperty($"Attackpatternrate{i}").GetValue(enemyBossData.dataArray[s]));
+        }
+    }
     //敵の画像の設定
-    private Sprite SetSprite(string spriteName)
+    private Sprite EnemySetSprite(string spriteName)
     {
         switch (spriteName)
         {
             case "Slime":
-                return spriteList[0];
+                return enemySpriteList[0];
             case "LivingArmor":
-                return spriteList[1];
+                return enemySpriteList[1];
             case "WhiteCheese":
-                return spriteList[2];
+                return enemySpriteList[2];
             case "BlueCheese":
-                return spriteList[3];
+                return enemySpriteList[3];
             case "YellowCheese":
-                return spriteList[4];
+                return enemySpriteList[4];
             case "CamenSoldier":
-                return spriteList[5];
+                return enemySpriteList[5];
             case "ShadowLamp":
-                return spriteList[6];
+                return enemySpriteList[6];
             case "ObserBule":
-                return spriteList[7];
+                return enemySpriteList[7];
             case "skullFace":
-                return spriteList[8];
+                return enemySpriteList[8];
             case "Sorne":
-                return spriteList[9];
+                return enemySpriteList[9];
             case "Emrepolenter":
-                return spriteList[10];
+                return enemySpriteList[10];
             case "Connaisseur":
-                return spriteList[11];
+                return enemySpriteList[11];
             case "Roquepique":
-                return spriteList[12];
+                return enemySpriteList[12];
             case "DieuSwing":
-                return spriteList[13];
+                return enemySpriteList[13];
+            case "Peintre Noir":
+                return enemySpriteList[14];
+            case "Mona Wisp":
+                return enemySpriteList[15];
+            case "ChiMerre":
+                return enemySpriteList[16];
+            default:
+                Debug.Log(spriteName);
+                return null;
+        }
+    }
+
+    private Sprite BossSetSprite(string spriteName)
+    {
+        switch (spriteName)
+        {
+            case "BigSlime":
+                return enemySpriteList[0];
+            case "StreetNighter":
+                return enemySpriteList[1];
+            case "EmrepolenterΣ":
+                return enemySpriteList[2];
+            case "Le Roi du Palais":
+                return enemySpriteList[3];
             default:
                 Debug.Log(spriteName);
                 return null;
