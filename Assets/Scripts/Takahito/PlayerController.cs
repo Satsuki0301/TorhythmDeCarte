@@ -4,21 +4,6 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    //private class RelicList
-    //{
-    //    public int relicInt {  get; } 
-    //    public string relicName { get; }
-    //    public Sprite sprite { get; }
-    //    public string relicEffect {  get; }
-
-    //    public RelicList(int relicInt, string relicName, Sprite sprite, string relicEffect)
-    //    {
-    //        this.relicInt = relicInt;
-    //        this.relicName = relicName;
-    //        this.sprite = sprite;
-    //        this.relicEffect = relicEffect;
-    //    }
-    //}
 
     //ほかのスクリプト呼び出し
     [SerializeField] private TextController textController;
@@ -29,7 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField]private int playerGuard = 0; //防御
     [SerializeField]private int cost = 8; //コスト
     [SerializeField] private int gold = 0;//ゴールド
-    [SerializeField] private int plusATK = 0;//追加ダメージ
+    [SerializeField] private int playerAttack = 0;//追加ダメージ
 
     //ステータスリセット
     private int costReset = 8; //コストリセット用
@@ -46,46 +31,48 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private SpriteRenderer _renderer;
     private Sequence seq;
 
+    private int relicListNum;
+
     private void Awake()
     {
-
+        //レリックの表示
+        //レリックの数を更新
+        relicListNum = RunManager.Instance.RelicListNum;
+        for (int i = 0; i < relicListNum; i++)
+        {
+            textController.GetRelic(
+                            RunManager.Instance.HaveRelicData[i].RelicSprite
+                                , RunManager.Instance.HaveRelicData[i].RelicName
+                                , RunManager.Instance.HaveRelicData[i].RelicEffect
+                                , RunManager.Instance.HaveRelicData[i].RelicInt
+                                , i
+                                , battleController
+                                );
+        }
         //RunManager
         //Hpを更新する
         playerHp = RunManager.Instance.PlayerHp;
+        Debug.Log(playerHp.ToString() );
         //ゴールドを更新する
         gold = RunManager.Instance.PlayerGold;
         //防御の更新
         playerGuardReset = RunManager.Instance.PlayerGuardReset;
+        Debug.Log(playerGuardReset.ToString());
         //攻撃の更新
-        plusATK = RunManager.Instance.PlayerAttackReset;
+        playerAttack = RunManager.Instance.PlayerAttackReset;
+        Debug.Log(playerAttack.ToString());
         //コストの更新
         costReset = RunManager.Instance.CostReset;
-        //レリックの数を更新
-        //relicListNum = RunManager.Instance.RelicListNum;
+        Debug.Log(costReset.ToString());
+
+
+
+        //RunManager.Instance.HaveRelicData.Count
+
 
         //戦闘開始時
         //プレイヤーのステータスを表示
         textController.StartSetText(playerHp, playerGuard, cost, gold);
-        //レリックの表示
-        if (RunManager.Instance.HaveRelicData.Count > 0)
-        {
-            Debug.Log("レリック持ってる");
-            for (int i = 0; i < RunManager.Instance.HaveRelicData.Count; i++)
-            {
-                textController.GetRelic(
-                    RunManager.Instance.HaveRelicData[i].RelicSprite
-                        , RunManager.Instance.HaveRelicData[i].RelicName
-                        , RunManager.Instance.HaveRelicData[i].RelicEffect
-                        , i
-                        , battleController
-                        );
-            }
-        }
-        else
-        {
-            Debug.Log("レリック持ってない");
-
-        }
     }
 
     /*呼び出し用*/
@@ -112,7 +99,7 @@ public class PlayerController : MonoBehaviour
         {
             //RunManagerのプレイヤーhpを更新する
             RunManager.Instance.PlayerHp = playerHp;
-    }
+        }
         catch
         { }
     }
@@ -164,7 +151,6 @@ public class PlayerController : MonoBehaviour
     //防御力をあげる
     public void GuardUp(int guard)
     {
-        guard = guard / 2;
         playerGuard += guard;
         seq?.Kill();
         seq = DOTween.Sequence();
@@ -205,7 +191,7 @@ public class PlayerController : MonoBehaviour
     }
 
     //防御チェック
-    public int DefenseChack()
+    public int GuardChack()
     {
         return playerGuard;
     }
@@ -214,6 +200,11 @@ public class PlayerController : MonoBehaviour
     public int CostChack()
     {
         return cost;
+    }
+
+    public int AttackUp()
+    {
+        return playerAttack;
     }
     /*プレイヤーのステータスを参照する用ここまで*/
 
@@ -226,10 +217,9 @@ public class PlayerController : MonoBehaviour
         {
             //RunManagerのプレイヤーglを更新する
             RunManager.Instance.PlayerGold = gold;
-    }
+        }
         catch
         {}
-       
     }
     /*BattleControllerが呼び出す関数
      * 呼び出し用ここまで*/

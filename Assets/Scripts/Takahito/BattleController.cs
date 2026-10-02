@@ -193,16 +193,26 @@ public class BattleContollre : MonoBehaviour
     {
         handController.TurnEnd();
         PlayerAttack();
+        
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendInterval(1f);
+
         seq.AppendCallback(() => EnemyAttack());
         seq.AppendInterval(1f);
         seq.AppendCallback(() => UseCardReset());
-
         seq.Play();
+        Debug.Log(enemyControllers.Count);
+        if (enemyControllers.Count <= 0)
+        {
+            //seq?.Kill();
+            //seq = DOTween.Sequence();
+            //seq.AppendInterval(1f);
+            //seq.AppendCallback(() => GameEnd());
+            GameEnd();
+        }
 
-        
+
     }
 
     //プレイヤーの攻撃または防御
@@ -233,7 +243,7 @@ public class BattleContollre : MonoBehaviour
                         for (int j = 0; j < s; j++)
                         {
                             EnemyController controller = attackEnemyList[i, j].GetComponent<EnemyController>();
-                            controller.HpDecrease((int)power);
+                            controller.HpDecrease((int)power + playerController.AttackUp());
                         }
 
                     }
@@ -248,7 +258,7 @@ public class BattleContollre : MonoBehaviour
                         {
                             Debug.Log(power);
                             EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
-                            controller.HpDecrease((int)power);
+                            controller.HpDecrease((int)power + playerController.AttackUp());
                         }
                     }
                     //単体攻撃
@@ -259,7 +269,7 @@ public class BattleContollre : MonoBehaviour
                         power += minPowerCards[i];
                         Debug.Log(power);
                         EnemyController controller = attackEnemyList[i, 0].GetComponent<EnemyController>();
-                        controller.HpDecrease((int)power);
+                        controller.HpDecrease((int)power + playerController.AttackUp());
                     }
                     //エラー確認
                     else
@@ -367,6 +377,10 @@ public class BattleContollre : MonoBehaviour
         //防御リセット
         playerController.DefenseReset();
 
+        if (enemyControllers.Count <= 0) 
+        {
+            return;
+        }
         drawInt = 4;
         deckController.TurnStartHand(drawInt);
     }
@@ -492,7 +506,7 @@ public class BattleContollre : MonoBehaviour
     public void EnemyAttack(int enemyAttack)
     {
         //プレイヤーの防御力が0以下のときはHPを減らす
-        if (playerController.DefenseChack() <= 0)
+        if (playerController.GuardChack() <= 0)
         {
             playerController.HpDecrease(enemyAttack);
         }

@@ -43,10 +43,11 @@ public class TextController : MonoBehaviour
     //テキストに表示する文字
     private string templateText = "<sprite=0>";
 
-    private float useCardtime = 2.0f; //カードを使ったことをテキストに表示する時間
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
+
+    //遅延に関する変数
     private Sequence seq;
     private float interval = 2f;
 
@@ -93,11 +94,11 @@ public class TextController : MonoBehaviour
         goldText.text = templateText + gold;
     }
 
-    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect, int relicCount, BattleContollre battleContollre)
+    public void GetRelic(Sprite relicImage, string relicName ,string relicEffect,int relicInt, int relicCount, BattleContollre battleContollre)
     {
-        Image relic = Instantiate(this.relicImage, new Vector3(110*relicCount, 860, 0), Quaternion.identity, relicList.transform);
-        this.relicImage.sprite = relicImage;
-        relicController.SetRelic(relicName, relicEffect, battleContollre);
+        Image relic = Instantiate(this.relicImage, new Vector3(110 * (relicCount + 1), 850, 0), Quaternion.identity, relicList.transform);
+        relic.sprite = relicImage;
+        relicController.SetRelic(relicName, relicEffect,relicInt, battleContollre);
     }
 
     //使ったカードの効果を一定時間で空白に戻す
