@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9998b170c3824a14584c94fdf13276ab
+guid: 8ce05733138bcb440b8af9f1bbd325a6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -644834636149141368
-    second: circleTriangleDOWN_0
+      213: 6731077079503319816
+    second: -1.0_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: circleTriangleDOWN_0
+      name: -1.0_0
       rect:
         serializedVersion: 2
-        x: 128
-        y: 211
-        width: 1344
-        height: 1191
+        x: 0
+        y: 39
+        width: 190
+        height: 112
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 880567d90561d07f0800000000000000
-      internalID: -644834636149141368
+      spriteID: 803b197e0f6996d50800000000000000
+      internalID: 6731077079503319816
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      circleTriangleDOWN_0: -644834636149141368
+      -1.0_0: 6731077079503319816
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
