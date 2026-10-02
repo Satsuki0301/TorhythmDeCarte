@@ -58,6 +58,7 @@ public class CardController : MonoBehaviour
 
     private void Awake()
     {
+        //カードデータからランダムにカードを作る
         int s = Random.Range(0, 64);
         cost = cardData.dataArray[s].Cost;
         maxPower = cardData.dataArray[s].Maxattack;
@@ -65,17 +66,91 @@ public class CardController : MonoBehaviour
         level = cardData.dataArray[s].Rhythmlevel;
         AType = cardData.dataArray[s].Cardtype;
         SType = cardData.dataArray[s].Subtype;
+        //カードタイプごとにイラストを変化させる
         CardType(AType);
     }
 
-    public void StartSet(BattleContollre battleController)
+    //カードタイプごとのイラスト変化
+    private void CardType(string type)
     {
-        this.battleController = battleController;
+        switch (type)
+        {
+            case cardTypeATK:
+                substrateSR.sprite = substrateSprite[0];
+                break;
+
+            case cardTypeDEF:
+                substrateSR.sprite = substrateSprite[1];
+                break;
+
+            default:
+                Debug.Log("エラー");
+                break;
+        }
+
+        //最大のアタックの数値と最小のアタックの数値、コストのイラストをスクリプトで管理
+        MaxOneSprite();
+        MaxTenSprite();
+        MinOneSprite();
+        MinTenSprite();
+        CostSprite();
+        AttackSprite();
     }
 
-    public void PositionSet(Vector3 vector3)
+    //最大アタックの１の位のイラスト
+    private void MaxOneSprite()
     {
-        pos = vector3;
+        int surplus = maxPower % 10;
+
+        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
+    }
+
+    //最大アタックの10の位のイラスト
+    private void MaxTenSprite()
+    {
+        int maxDivide = maxPower / 10;
+
+        damageMaxTenSR.sprite = damageMaxTenSprite[maxDivide];
+    }
+
+    //最小アタックの１の位のイラスト
+    private void MinOneSprite()
+    {
+        int minSurplus = minPower % 10;
+
+        damageMinOneSR.sprite = damageMinOneSprite[minSurplus];
+    }
+
+    //最小アタックの１０の位のイラスト
+    private void MinTenSprite()
+    {
+        int minDivide = minPower / 10;
+
+        damageMinTenSR.sprite = damageMinTenSprite[minDivide];
+    }
+
+    //コストのイラスト
+    private void CostSprite()
+    {
+        costSR.sprite = costSprite[cost];
+    }
+
+    //カードの攻撃タイプごとにイラストを変化
+    private void AttackSprite()
+    {
+        switch (SType)
+        {
+            case cardSubTypeAll:
+                attackSR.sprite = attackSprite[0];
+                return;
+            case cardSubTypeDouble:
+                attackSR.sprite = attackSprite[1];
+                return;
+            case cardSubTypeSingle:
+                attackSR.sprite = attackSprite[2];
+                return;
+
+        }
     }
 
     //マウスを重ねたらカードを上げる
@@ -140,6 +215,7 @@ public class CardController : MonoBehaviour
 
     private void OnMouseUp()
     {
+        //カードを触っているかつコストが足りていたら
         if (isEnter && CostCheck())
         {
             //プレイヤーにカードを使用
@@ -152,7 +228,6 @@ public class CardController : MonoBehaviour
             }else if(Etag == tagName && AType == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                //AttackCardUse(obj);
                 if (SType == cardSubTypeAll)
                 {
                     AttackAllCardUse();
@@ -201,38 +276,11 @@ public class CardController : MonoBehaviour
     }
 
     /*自分用(private)*/
-    //コストチェック
-    private bool CostCheck()
-    {
-        //コストが足りているか
-        return battleController.CostChack(this.cost);
-    }
-
-    //コスト使用 カードの使用
-    private void AttackCardUse()
-    {
-        //battleControllerのスクリプト呼び出し
-        //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, obj ,this.gameObject);
-    }
-    //コスト使用 カードの使用
-    private void AttackAllCardUse()
-    {
-        //battleControllerのスクリプト呼び出し
-        //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, this.gameObject);
-    }
-
     private void BuffCardUse()
     {
         //battleControllerのスクリプト呼び出し
         //バフカードの値を渡す
         battleController.BuffCardUse(cost, maxPower, minPower, level, SType, AType, this.gameObject);
-    }
-
-    private void CardArrangeCards()
-    {
-        battleController.CollArrangeCards();
     }
 
     //カード削除
@@ -245,31 +293,29 @@ public class CardController : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    private void CardType(string type)
+    //コストチェック
+    private bool CostCheck()
     {
-        switch (type)
-        {
-            case cardTypeATK:
-                substrateSR.sprite = substrateSprite[0];
-                break;
-
-            case cardTypeDEF:
-                substrateSR.sprite = substrateSprite[1];
-                break;
-
-            default:
-                Debug.Log("エラー");
-                break;
-        }
-
-        //最大のアタックの数値と最小のアタックの数値、コストのイラストをスクリプトで管理
-        MaxOneSprite();
-        MaxTenSprite();
-        MinOneSprite();
-        MinTenSprite();
-        CostSprite();
-        AttackSprite();
+        //コストが足りているか
+        return battleController.CostChack(this.cost);
     }
+
+    //コスト使用 カードの使用
+    private void AttackAllCardUse()
+    {
+        //battleControllerのスクリプト呼び出し
+        //アタックカードの値を渡す
+        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, this.gameObject);
+    }
+
+    //コスト使用 カードの使用
+    private void AttackCardUse()
+    {
+        //battleControllerのスクリプト呼び出し
+        //アタックカードの値を渡す
+        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, obj ,this.gameObject);
+    }
+
     private void ChangeCardImage()
     {
         if(this.AType == cardTypeATK)
@@ -290,103 +336,17 @@ public class CardController : MonoBehaviour
 
     }
 
-    //最大アタックの１の位のイラスト
-    private void MaxOneSprite()
-    {
-        int surplus = maxPower % 10;
-
-        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-
-        //switch (surplus)
-        //{
-        //    case 0:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 1:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 2:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 3:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 4:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 5:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 6:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 7:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 8:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    case 9:
-        //        damageMaxOneSR.sprite = damageMaxOneSprite[surplus];
-        //        break;
-        //    default:
-        //        Debug.Log("エラー");
-        //        break;
-        //}
-    }
-
-    //最大アタックの10の位のイラスト
-    private void MaxTenSprite()
-    {
-        int maxDivide = maxPower / 10;
-
-        damageMaxTenSR.sprite = damageMaxTenSprite[maxDivide];
-    }
-
-    //最小アタックの１の位のイラスト
-    private void MinOneSprite()
-    {
-        int minSurplus = minPower % 10;
-
-        damageMinOneSR.sprite = damageMinOneSprite[minSurplus];
-    }
-
-    //最小アタックの１０の位のイラスト
-    private void MinTenSprite()
-    {
-        int minDivide = minPower / 10;
-
-        damageMinTenSR.sprite = damageMinTenSprite[minDivide];
-    }
-
-    //コストのイラスト
-    private void CostSprite()
-    {
-        costSR.sprite = costSprite[cost];
-    }
-    private void AttackSprite()
-    {
-        switch (SType)
-        {
-            case cardSubTypeAll:
-                attackSR.sprite = attackSprite[0];
-                return;
-            case cardSubTypeDouble:
-                attackSR.sprite = attackSprite[1];
-                return;
-            case cardSubTypeSingle:
-                attackSR.sprite = attackSprite[2];
-                return;
-
-        }
-    }
-
-    /*テスト用*/
-    //private void DefenseUp()
-    //{
-    //    battleController.DefenseUp(this.maxPower);
-    //}
-    /*テスト用ここまで*/
+   
     /*自分用ここまで*/
+
+    public void StartSet(BattleContollre battleController)
+    {
+        this.battleController = battleController;
+    }
+
+    public void PositionSet(Vector3 vector3)
+    {
+        pos = vector3;
+    }
 
 }

@@ -42,6 +42,7 @@ public class PlayerController : MonoBehaviour
 
     //ダメージエフェクト
     private float interval = 0.1f;
+    private float guardInterval = 1f;
     private int loop = 3;
     [SerializeField] private Sprite[] damageEffectSprites = new Sprite[0];
     [SerializeField] private SpriteRenderer _renderer;
@@ -91,9 +92,13 @@ public class PlayerController : MonoBehaviour
     //敵からの攻撃でHpを減少
     public void HpDecrease(int decreaseInt)
     {
+        //プレイヤーのHPを減らす
         playerHp -= decreaseInt;
+        //プレイヤーのテキストHPを更新
         textController.PlayerHp(playerHp);
+        //ダメージエフェクトの画像を変化
         _renderer.sprite = damageEffectSprites[0];
+        //ダメージエフェクト
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendCallback(() => _renderer.enabled = true);
@@ -114,20 +119,25 @@ public class PlayerController : MonoBehaviour
     //敵からの攻撃を防ぐ防御
     public void DefenseDecrease(int enemyAttack)
     {
-        //防御力が攻撃力より高いときは防御力を減らすだけ
+        //プレイヤーの防御力がエネミーの攻撃力より高いときは防御力を減らすだけ
         if (enemyAttack < playerGuard)
         {
             Debug.Log("防いだ");
             playerGuard -= enemyAttack;
+            //ダメージエフェクトの画像を変化
             _renderer.sprite = damageEffectSprites[1];
         }
+        //プレイヤーの防御力が低いときはダメージを受ける
         else
         {
+            
             Debug.Log("受けた");
             enemyAttack -= playerGuard;
             playerHp -= enemyAttack;
+            //ダメージエフェクトの画像を変化
             _renderer.sprite = damageEffectSprites[2];
         }
+        //ダメージエフェクト
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendCallback(() => _renderer.enabled = true);
@@ -136,7 +146,7 @@ public class PlayerController : MonoBehaviour
         seq.AppendInterval(interval);
         seq.SetLoops(loop);
         seq.Play();
-
+        //プレイヤーのテキストHPを更新
         textController.PlayerHp(playerHp);
         try
         {
@@ -170,7 +180,7 @@ public class PlayerController : MonoBehaviour
         seq?.Kill();
         seq = DOTween.Sequence();
         seq.AppendCallback(() => textController.PlayerDefense(playerGuard));
-        seq.AppendInterval(interval);
+        seq.AppendInterval(guardInterval);
         seq.Play();
         //textController.PlayerDefense(playerGuard);
     }

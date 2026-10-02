@@ -9,10 +9,10 @@ public class ChangeCard : MonoBehaviour
 
     [SerializeField] private Button changeCardButton;
 
-    //[SerializeField] private GameObject targetObject;
     [SerializeField] private Canvas canvas;
+    //[SerializeField] private GameObject menu;
+    //[SerializeField] private Renderer renderer;
 
-    //List<GameObject> objects = new List<GameObject>();
     private bool isChange = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,12 +29,16 @@ public class ChangeCard : MonoBehaviour
         if (isChange)
         {
             isChange = false;
+            //menu.SetActive(false);
+            //renderer.enabled = false;
             Debug.Log("カードを変更しない");
             //ボタンを触れる
             OnButton(buttons);
             return;
         }
         isChange = true;
+        //menu.SetActive(true);
+        //renderer.enabled = true;
         Debug.Log("カードを変更する");
         //ボタンを触れない
         IsButton(buttons);
