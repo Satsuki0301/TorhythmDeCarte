@@ -18,38 +18,36 @@ public class Test_SpeedSetting : MonoBehaviour
         {
             notesSpeed = 6.0f;
         }
-        speed.text = notesSpeed.ToString("F1");
-    }
-
-    public void Decide()
-    {
-        //RunManager.Instance.NotesSpeed = notesSpeed;
-        Debug.Log("RunManagerÇ÷ÇÃìoò^Ç™äÆóπÇµÇ‹ÇµÇΩÅI notesSpeedÇÕ" + notesSpeed);
+        speed.text = RunManager.Instance.NotesSpeed.ToString("F1");
     }
 
     public void SpeedUpS()
     {
         notesSpeed += 0.1f;
+        RunManager.Instance.NotesSpeed = notesSpeed;
     }
 
     public void SpeedUpL()
     {
         notesSpeed += 1.0f;
+        RunManager.Instance.NotesSpeed = notesSpeed;
     }
 
     public void SpeedDownS()
     {
         notesSpeed -= 0.1f;
+        RunManager.Instance.NotesSpeed = notesSpeed;
     }
 
     public void SpeedDownL()
     {
         notesSpeed -= 1.0f;
+        RunManager.Instance.NotesSpeed = notesSpeed;
     }
 
-    //public float Speed()
-    //{
+    public float Speed()
+    {
 
-    //    return notesSpeed;
-    //}
+        return notesSpeed;
+    }
 }
