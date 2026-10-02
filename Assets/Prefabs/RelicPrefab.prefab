@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -133,4 +133,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f67bf3e54eac4a4d88c8835f6d1c7b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelicController
-  relicButton: {fileID: 0}

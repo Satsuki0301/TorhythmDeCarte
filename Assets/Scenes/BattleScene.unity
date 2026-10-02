@@ -153,7 +153,6 @@ RectTransform:
   - {fileID: 1016309564}
   - {fileID: 590686950}
   - {fileID: 1196521861}
-  - {fileID: 887570740}
   - {fileID: 565635278}
   - {fileID: 533821280}
   - {fileID: 349612351}
@@ -480,7 +479,7 @@ MonoBehaviour:
   playerGuard: 0
   cost: 8
   gold: 0
-  plusATK: 0
+  playerAttack: 0
   damageEffectSprites:
   - {fileID: -9119609629918001555, guid: dd2e22179abac244db4fc1b3ae2189dc, type: 3}
   - {fileID: -6717884257390833292, guid: c369ce143faab1b49b06d79b078d3d92, type: 3}
@@ -2431,18 +2430,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 887570739}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 61837418}
+  m_Father: {fileID: 1186892999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 730, y: -230}
-  m_SizeDelta: {x: 1400, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &887570741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2920,10 +2919,10 @@ MonoBehaviour:
   useCardText: {fileID: 2055145210}
   goldText: {fileID: 2052635493}
   relicList: {fileID: 887570743}
-  relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
+  relicImage: {fileID: 6617124963322906851, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
   cardEffect: {fileID: 565635277}
   cardEffectText: {fileID: 1532062626}
-  relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
+  relicController: {fileID: -780797517843418915, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
 --- !u!4 &1012422660
 Transform:
   m_ObjectHideFlags: 0
@@ -3218,6 +3217,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1859586675}
+  - {fileID: 887570740}
   - {fileID: 61837418}
   - {fileID: 2081920592}
   m_Father: {fileID: 0}
@@ -4579,7 +4579,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -400, y: 100}
+  m_AnchoredPosition: {x: -525, y: 150}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2055145210
@@ -4629,15 +4629,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
