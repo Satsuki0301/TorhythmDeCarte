@@ -481,12 +481,6 @@ MonoBehaviour:
   cost: 8
   gold: 0
   plusATK: 0
-  relicData: {fileID: 11400000, guid: a2811212d18276c4bba34cab70c3a071, type: 2}
-  relicSpriteList:
-  - {fileID: -455235319690905860, guid: ee359e338a350fe4cae49ee7ce6ca6eb, type: 3}
-  - {fileID: -2399560197455047681, guid: 2ba538dac7ee7664c955de8af46cb00d, type: 3}
-  - {fileID: 1823052200907268571, guid: 8d025b57ffb2f8548ab315d3a96dfbfc, type: 3}
-  - {fileID: -4013211919033567160, guid: abbbb64885b52a64696086fc5275db6d, type: 3}
   damageEffectSprites:
   - {fileID: -9119609629918001555, guid: dd2e22179abac244db4fc1b3ae2189dc, type: 3}
   - {fileID: -6717884257390833292, guid: c369ce143faab1b49b06d79b078d3d92, type: 3}
@@ -2571,8 +2565,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3835,8 +3829,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4473,8 +4467,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: 759421b3ae17def4e8c6fca2d09cd911, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
+  m_sharedMaterial: {fileID: -4896367569308994885, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4585,7 +4579,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -400, y: 250}
+  m_AnchoredPosition: {x: -400, y: 100}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2055145210

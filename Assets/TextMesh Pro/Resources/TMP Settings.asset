@@ -24,7 +24,7 @@ MonoBehaviour:
   m_missingGlyphCharacter: 0
   m_ClearDynamicDataOnBuild: 1
   m_warningsDisabled: 0
-  m_defaultFontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_defaultFontAsset: {fileID: 11400000, guid: 6edfcf3b593810f4dbe54dc9957b6eb7, type: 2}
   m_defaultFontAssetPath: Fonts & Materials/
   m_defaultFontSize: 36
   m_defaultAutoSizeMinRatio: 0.5
