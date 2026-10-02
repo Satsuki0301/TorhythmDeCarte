@@ -46,7 +46,7 @@ public class HandController : MonoBehaviour
         //使ったカード自身を手札リストから抜く
         int myIndex = handList.IndexOf(my);
         handList.RemoveAt(myIndex);
-        textController.DeckLog();
+        textController.UseCardNull();
         //手札整理
         Invoke("ArrangeCards", delay);
     }

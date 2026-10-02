@@ -25,8 +25,6 @@ public class DeckController : MonoBehaviour
     //スタートに必要な変数
     private int startHands = 4;
     private const float cardSize = 0.2f;
-    private const int x = -5;
-    private const int y = -4;
 
 
     //固定数値

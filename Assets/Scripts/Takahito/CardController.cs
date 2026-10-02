@@ -22,10 +22,10 @@ public class CardController : MonoBehaviour
     private int maxPower = 0;
     private int minPower = 0;
     private int level = 0;
-    private string AType = "";
-    private string SType = "";
-    private const string Ptag = "player";
-    private const string Etag = "enemy";
+    private string cardType = "";
+    private string attackType = "";
+    private const string pTag = "player";
+    private const string eTag = "enemy";
     
 
     //カードイラストのリスト
@@ -64,10 +64,10 @@ public class CardController : MonoBehaviour
         maxPower = cardData.dataArray[s].Maxattack;
         minPower = cardData.dataArray[s].Minattack;
         level = cardData.dataArray[s].Rhythmlevel;
-        AType = cardData.dataArray[s].Cardtype;
-        SType = cardData.dataArray[s].Subtype;
+        cardType = cardData.dataArray[s].Cardtype;
+        attackType = cardData.dataArray[s].Subtype;
         //カードタイプごとにイラストを変化させる
-        CardType(AType);
+        CardType(cardType);
     }
 
     //カードタイプごとのイラスト変化
@@ -138,7 +138,7 @@ public class CardController : MonoBehaviour
     //カードの攻撃タイプごとにイラストを変化
     private void AttackSprite()
     {
-        switch (SType)
+        switch (attackType)
         {
             case cardSubTypeAll:
                 attackSR.sprite = attackSprite[0];
@@ -157,7 +157,7 @@ public class CardController : MonoBehaviour
     private void OnMouseEnter()
     {
         this.transform.localPosition = new Vector3(pos.x, pos.y+test,pos.z);
-        battleController.MenuActive(cost,level,SType);
+        battleController.MenuActive(cost,level,attackType);
     }
 
     //マウスが離れたらもとに戻す
@@ -176,13 +176,12 @@ public class CardController : MonoBehaviour
             //カードの種類がATKで、カードチェンジが可能な場合はカードを変更する
             if (battleController.IsChangeCard())
             {
-                if (AType == cardTypeATK)
-                {
-                    ChangeCardImage();
-                    battleController.BackChangeCard();
-                    return;
-                }
+
+                ChangeCardImage();
+                battleController.BackChangeCard();
+                return;
             }
+
             //カードを持つ
             else
             {
@@ -196,10 +195,6 @@ public class CardController : MonoBehaviour
                 Debug.Log(minPower);
 
             }
-        }
-        //右クリックしたとき
-        else if (Input.GetMouseButtonDown(1))
-        {
         }
     }
 
@@ -219,20 +214,20 @@ public class CardController : MonoBehaviour
         if (isEnter && CostCheck())
         {
             //プレイヤーにカードを使用
-            if(Ptag == tagName && AType == cardTypeDEF)
+            if(pTag == tagName && cardType == cardTypeDEF)
             {
                 Debug.Log("バフ");
                 BuffCardUse();
                 CardDestroy();
             //敵にカードを使用
-            }else if(Etag == tagName && AType == cardTypeATK)
+            }else if(eTag == tagName && cardType == cardTypeATK)
             {
                 Debug.Log("攻撃");
-                if (SType == cardSubTypeAll)
+                if (attackType == cardSubTypeAll)
                 {
                     AttackAllCardUse();
                 }
-                else if (SType == cardSubTypeSingle || SType == cardSubTypeDouble)
+                else if (attackType == cardSubTypeSingle || attackType == cardSubTypeDouble)
                 {
                     AttackCardUse();
                 }
@@ -280,15 +275,15 @@ public class CardController : MonoBehaviour
     {
         //battleControllerのスクリプト呼び出し
         //バフカードの値を渡す
-        battleController.BuffCardUse(cost, maxPower, minPower, level, SType, AType, this.gameObject);
+        battleController.BuffCardUse(cost, maxPower, minPower, level, attackType, cardType, this.gameObject);
     }
 
     //カード削除
     private void CardDestroy()
     {
-        if (AType == cardTypeDEF)
+        if (cardType == cardTypeDEF)
         {
-            AType = cardTypeATK;
+            cardType = cardTypeATK;
         }
         Destroy(this.gameObject);
     }
@@ -305,7 +300,7 @@ public class CardController : MonoBehaviour
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, attackType, cardType, this.gameObject);
     }
 
     //コスト使用 カードの使用
@@ -313,23 +308,23 @@ public class CardController : MonoBehaviour
     {
         //battleControllerのスクリプト呼び出し
         //アタックカードの値を渡す
-        battleController.CardUse(cost, maxPower, minPower, level, SType, AType, obj ,this.gameObject);
+        battleController.CardUse(cost, maxPower, minPower, level, attackType, cardType, obj ,this.gameObject);
     }
 
     private void ChangeCardImage()
     {
-        if(this.AType == cardTypeATK)
+        if(this.cardType == cardTypeATK)
         {
-            this.AType = cardTypeDEF;
+            this.cardType = cardTypeDEF;
             substrateSR.sprite = substrateSprite[1];
-            Invoke(scriptName, invokeDelay);
+            //Invoke(scriptName, invokeDelay);
             return;
         }
-        else if(this.AType == cardTypeDEF)
+        else if(this.cardType == cardTypeDEF)
         {
-            this.AType = cardTypeATK;
+            this.cardType = cardTypeATK;
             substrateSR.sprite = substrateSprite[0];
-            Invoke(scriptName, invokeDelay);
+            //Invoke(scriptName, invokeDelay);
             return;
         }
         

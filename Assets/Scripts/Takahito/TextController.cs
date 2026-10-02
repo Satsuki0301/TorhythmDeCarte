@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,14 +22,14 @@ public class TextController : MonoBehaviour
 
     //テキストのオブジェクト
     [SerializeField] private TextMeshProUGUI playerHPText;
-    [SerializeField] private TextMeshProUGUI playerDefenseText;
+    [SerializeField] private TextMeshProUGUI playerGuardText;
     [SerializeField] private TextMeshProUGUI costText;
     [SerializeField] private TextMeshProUGUI useCardText;
     [SerializeField] private TextMeshProUGUI goldText;
     [SerializeField] private Canvas relicList;
     [SerializeField] private Image relicImage;
-    [SerializeField] private GameObject menu;
-    [SerializeField] private TextMeshProUGUI menuText;
+    [SerializeField] private GameObject cardEffect;
+    [SerializeField] private TextMeshProUGUI cardEffectText;
     //[SerializeField] private TMP_SpriteAsset test;
 
     [SerializeField] private RelicController relicController;
@@ -40,45 +41,42 @@ public class TextController : MonoBehaviour
     private int gold = 0;
 
     //テキストに表示する文字
-    private string hpTemplateText = "HP:"; //HPのテキスト 
-    private string defenseTemplateText = "防御力:"; //防御力のテキスト
-    private string goldTemplateText = "<sprite=0>"; //所持金のテキスト
     private string templateText = "<sprite=0>";
 
     private float useCardtime = 2.0f; //カードを使ったことをテキストに表示する時間
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
-
-    private int spriteIndex = 1;
+    private Sequence seq;
+    private float interval = 2f;
 
     /*呼び出し用*/
     //スタートのプレイヤーのHP、防御、コスト、ゴールドの更新
-    public void StartSetText(int Hp,  int df, int cs, int gl)
+    public void StartSetText(int Hp,  int gd, int cs, int gl)
     {
         this.playerHP = Hp;
         this.cost = cs;
-        this.playerDefense = df;
+        this.playerDefense = gd;
         this.gold = gl;
         //playerHPText.spriteAsset = test;
         playerHPText.text = templateText + playerHP;
-        playerDefenseText.text = templateText + playerDefense;
+        playerGuardText.text = templateText + playerDefense;
         costText.text = cs.ToString() + "/8";
         goldText.text = templateText + gold;
     }
 
     //HPの更新
-    public void PlayerHp(int HP)
+    public void PlayerHp(int Hp)
     {
-        this.playerHP = HP;
+        this.playerHP = Hp;
         playerHPText.text = templateText + playerHP;
     }
 
     //防御の更新
-    public void PlayerDefense(int defense)
+    public void PlayerGurad(int guard)
     {
-        this.playerDefense = defense;
-        playerDefenseText.text = templateText + playerDefense;
+        this.playerDefense = guard;
+        playerGuardText.text = templateText + playerDefense;
     }
 
     //コストの更新
@@ -89,7 +87,7 @@ public class TextController : MonoBehaviour
     }
 
     //ゴールドの更新
-    public void GoldUp(int gl)
+    public void GoldUpdete(int gl)
     {
         this.gold = gl;
         goldText.text = templateText + gold;
@@ -102,43 +100,50 @@ public class TextController : MonoBehaviour
         relicController.SetRelic(relicName, relicEffect, battleContollre);
     }
 
-    //使ったカード(捨てた)の枚数の更新
-    public void DeckLog()
+    //使ったカードの効果を一定時間で空白に戻す
+    public void UseCardNull()
     {
         //カードを使ったことを表示2秒後に空白にする
         cardMessage = useCardMessage;
         useCardText.text = cardMessage;
-        Invoke("MessageTextReset", useCardtime);
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => MessageTextReset());
+        seq.Play();
     }
 
+    //カードにカーソルが乗っている時にコスト、レベル、攻撃パターンを表示
     public void MenuSet(int cost ,int level, string SType)
     {
-        menu.SetActive(true);
+        cardEffect.SetActive(true);
         switch (SType)
         {
             case "All":
-                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "全体攻撃";
+                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "全体攻撃";
                 return;
             case "Single":
-                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "単体攻撃";
+                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "単体攻撃";
                 return;
             case "Double":
-                menuText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2回攻撃";
+                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2回攻撃";
                 return;
         }
         
 
     }
 
+    //レリックの効果を表示
     public void MenuSet(string Effect)
     {
-        menu.SetActive(true);
-        menuText.text = Effect;
+        cardEffect.SetActive(true);
+        cardEffectText.text = Effect;
     }
 
+    //カードにカーソルが外れた時にコスト、レベル、攻撃パターンを非表示
     public void MenuSet()
     {
-        menu.SetActive(false);
+        cardEffect.SetActive(false);
     }
 
     /*呼び出し用ここまで*/
