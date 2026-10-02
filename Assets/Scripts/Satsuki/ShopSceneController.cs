@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 using TMPro;
 
 /// <summary>
@@ -18,33 +17,39 @@ public class ShopSceneController : MonoBehaviour
     //開発するアイテム量の想定が軽量なためインスペクター指定のほうがよさそう
     [SerializeField] private Sprite[] allItemsSprites;
 
-    //レリックのリスト管理用スクリプト
-    [SerializeField] private RelicListManager relicListManager;
-
-    //ショップシーン用のレリックリストを作成する
-    [SerializeField] public List<RelicListData> shopRelicList = new List<RelicListData>();
-
     //所持しているゴールドを表示するテキスト
     [SerializeField] private TextMeshProUGUI goldText;
 
-    //列挙型で与えられた変数をエクセルからデータ取得して格納
+    //ScriptableObjectの変数をエクセルからデータ取得して格納
     [SerializeField] private Relic relic;
 
+    /// レリックが持つデータ
+    public class RelicListData
+    {
+        public int RelicInt;        //レリックの効果量
+        public string RelicName;    //レリック名
+        public Sprite RelicSprite;  //レリックの画像
+        public string RelicEffect;  //レリックの効果
+    }
+
+    //ショップシーン用のレリックリストを作成する
+    [SerializeField] public List<RelicListData> shopRelicList = new();
+
     //ショップシーンが読み込まれたときに動作する
-    private void Start()
+    private void Awake()
     {
         //所持しているゴールドの枚数をテキスト表示する
         goldText.text = RunManager.Instance.PlayerGold.ToString();
 
         //ランダムな3種類のアイテムを画像出力させ、
         //出現させたレリックのデータをリストに登録する
-        RandomItemSpawn(RandomRelicSet());
+        RandomRelicSpawn(RandomRelicSet());
     }
 
     /// <summary>
     /// インスペクターで指定したアイテムをランダムで３種類指定する
     /// </summary>
-    private void RandomItemSpawn(int[] selectNumbers)
+    private void RandomRelicSpawn(int[] selectNumbers)
     {
         //変更されるカードの画像枚数分
         for (int i = 0; i < itemsQuantity; i++)
@@ -91,6 +96,11 @@ public class ShopSceneController : MonoBehaviour
 
             //レリックの効果のデータ取得
             shopRelicList[i].RelicEffect = relic.dataArray[resultId[i]].Reliceffect;
+
+            Debug.Log(shopRelicList[i].RelicInt);
+            Debug.Log(shopRelicList[i].RelicName);
+            Debug.Log(shopRelicList[i].RelicSprite);
+            Debug.Log(shopRelicList[i].RelicEffect);
         }
 
         return resultId;

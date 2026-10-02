@@ -32,11 +32,15 @@ public class RunManager : MonoBehaviour
     //プレイヤーの基礎コスト(初期値は8)
     public int CostReset = 8;
 
-    //レリックリストの番号
+    //レリックリストの番号(初期値は0)
     public int RelicListNum = 0;
 
-    //レリックのリスト
-    public List<RelicListData> HaveRelicData = new List<RelicListData>(9);
+    //レリックのリスト(初期値はnull)
+    public List<ShopSceneController.RelicListData> HaveRelicData = new();
+
+    //ノーツスピード(初期値は8.0f)
+    //ノーツスピードは、アプリを閉じるまで同じでよいため、初期化は行わない
+    public float NotesSpeed = 8.0f;
 
     /// <summary>
     /// ゲーム起動時に発火
@@ -71,6 +75,6 @@ public class RunManager : MonoBehaviour
         PlayerGold = 0;
         CostReset = 8;
         RelicListNum = 0;
-        HaveRelicData = new List<RelicListData>(9);
+        HaveRelicData.Clear();
     }
 }
