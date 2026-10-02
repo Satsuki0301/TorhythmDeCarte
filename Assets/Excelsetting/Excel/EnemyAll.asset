@@ -1,0 +1,362 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a086207d20995e74bbb1855d3dc79f53, type: 3}
+  m_Name: EnemyAll
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAll
+  SheetName: Assets/Excelsetting/Excel/EnemyAll.xlsx
+  WorksheetName: EnemyAll
+  dataArray:
+  - enemyid: E001
+    enemyname: Slime
+    maxhp: 26
+    minhp: 20
+    maxattack: 8
+    minattack: 5
+    maxguard: 10
+    minguard: 5
+    image: Slime
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 80
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E002
+    enemyname: LivingArmor
+    maxhp: 129
+    minhp: 119
+    maxattack: 25
+    minattack: 13
+    maxguard: 36
+    minguard: 20
+    image: LivingArmor
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 80
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E003
+    enemyname: WhiteCheese
+    maxhp: 41
+    minhp: 33
+    maxattack: 18
+    minattack: 6
+    maxguard: 13
+    minguard: 9
+    image: WhiteCheese
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 65
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E004
+    enemyname: BlueCheese
+    maxhp: 52
+    minhp: 43
+    maxattack: 15
+    minattack: 10
+    maxguard: 11
+    minguard: 5
+    image: BlueCheese
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E005
+    enemyname: YellowCheese
+    maxhp: 61
+    minhp: 55
+    maxattack: 12
+    minattack: 6
+    maxguard: 16
+    minguard: 10
+    image: YellowCheese
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 70
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E006
+    enemyname: CamenSoldier
+    maxhp: 111
+    minhp: 94
+    maxattack: 26
+    minattack: 16
+    maxguard: 26
+    minguard: 20
+    image: CamenSoldier
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 80
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E007
+    enemyname: ShadowLamp
+    maxhp: 96
+    minhp: 74
+    maxattack: 20
+    minattack: 10
+    maxguard: 27
+    minguard: 20
+    image: ShadowLamp
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 55
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E008
+    enemyname: ObserBule
+    maxhp: 41
+    minhp: 29
+    maxattack: 20
+    minattack: 16
+    maxguard: 56
+    minguard: 45
+    image: ObserBule
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 70
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E009
+    enemyname: skullFace
+    maxhp: 100
+    minhp: 85
+    maxattack: 19
+    minattack: 10
+    maxguard: 15
+    minguard: 12
+    image: skullFace
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 60
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E010
+    enemyname: Sorne
+    maxhp: 61
+    minhp: 50
+    maxattack: 34
+    minattack: 15
+    maxguard: 10
+    minguard: 5
+    image: Sorne
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E011
+    enemyname: Emrepolenter
+    maxhp: 156
+    minhp: 135
+    maxattack: 34
+    minattack: 25
+    maxguard: 22
+    minguard: 17
+    image: Emrepolenter
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 60
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E012
+    enemyname: Connaisseur
+    maxhp: 120
+    minhp: 114
+    maxattack: 24
+    minattack: 15
+    maxguard: 30
+    minguard: 25
+    image: Connaisseur
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 45
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E013
+    enemyname: Roquepique
+    maxhp: 99
+    minhp: 87
+    maxattack: 19
+    minattack: 13
+    maxguard: 13
+    minguard: 10
+    image: Roquepique
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 72
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E014
+    enemyname: DieuSwing
+    maxhp: 161
+    minhp: 150
+    maxattack: 24
+    minattack: 16
+    maxguard: 28
+    minguard: 25
+    image: DieuSwing
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 46
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E015
+    enemyname: Peintre Noir
+    maxhp: 84
+    minhp: 74
+    maxattack: 20
+    minattack: 16
+    maxguard: 25
+    minguard: 17
+    image: Peintre Noir
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E016
+    enemyname: Mona Wisp
+    maxhp: 63
+    minhp: 55
+    maxattack: 14
+    minattack: 10
+    maxguard: 15
+    minguard: 10
+    image: Mona Wisp
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 85
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E017
+    enemyname: ChiMerre
+    maxhp: 230
+    minhp: 215
+    maxattack: 23
+    minattack: 13
+    maxguard: 35
+    minguard: 20
+    image: ChiMerre
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 75
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    maxhp: 0
+    minhp: 0
+    maxattack: 0
+    minattack: 0
+    maxguard: 0
+    minguard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
