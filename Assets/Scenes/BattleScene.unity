@@ -783,7 +783,7 @@ MonoBehaviour:
   judge: {fileID: 158852151}
   notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
   notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   battleCamera: {fileID: 1186892998}
   rhythmCamera: {fileID: 282953759}
   NG: {fileID: 210882076}
@@ -874,7 +874,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HSNotesGenerator
   notesR: {fileID: 6949406329707998875, guid: 3ab3b34a78ce5b440a79b60828563d65, type: 3}
   notesB: {fileID: 6949406329707998875, guid: a782ba1786b351348b3df994142ecb9a, type: 3}
-  notesData: {fileID: 11400000, guid: 00ed249b890c50f4cadf54604cca6025, type: 2}
+  notesData: {fileID: 11400000, guid: 16e93181c6195df40b6a57dca08b8b3c, type: 2}
   BC: {fileID: 949847067}
 --- !u!1 &247052483
 GameObject:
@@ -2327,6 +2327,7 @@ MonoBehaviour:
   handController: {fileID: 0}
   changeCardButton: {fileID: 766732280}
   canvas: {fileID: 368458416}
+  _renderer: {fileID: 0}
 --- !u!114 &766732280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2919,14 +2920,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextController
   playerHPText: {fileID: 927524741}
-  playerDefenseText: {fileID: 1480112941}
+  playerGuardText: {fileID: 1480112941}
   costText: {fileID: 2126117285}
   useCardText: {fileID: 2055145210}
   goldText: {fileID: 2052635493}
   relicList: {fileID: 887570743}
   relicImage: {fileID: 4937731316407103512, guid: 23cac04558c0e38429727ee9b4a794a9, type: 3}
-  menu: {fileID: 565635277}
-  menuText: {fileID: 1532062626}
+  cardEffect: {fileID: 565635277}
+  cardEffectText: {fileID: 1532062626}
   relicController: {fileID: -4687707789320646702, guid: da351b1100d15794bb4d79607dcb7727, type: 3}
 --- !u!4 &1012422660
 Transform:

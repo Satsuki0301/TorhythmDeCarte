@@ -36,7 +36,7 @@ public class RunManager : MonoBehaviour
     public int RelicListNum = 0;
 
     //レリックのリスト(ショップは最大3回なので9個のデータを作成する)
-    public List<RelicListData> HaveRelicData = new(9);
+    public List<RelicListData> HaveRelicData = new List<RelicListData>(9);
 
     //ノーツスピード(初期値は8.0f)
     //ノーツスピードは、アプリを閉じるまで同じでよいため、初期化は行わない
@@ -75,6 +75,13 @@ public class RunManager : MonoBehaviour
         PlayerGold = 0;
         CostReset = 8;
         RelicListNum = 0;
-        HaveRelicData.Clear();
+
+        for (int i = 0; i < HaveRelicData.Count; i++)
+        {
+            HaveRelicData[i].RelicInt = 0;
+            HaveRelicData[i].RelicName = "";
+            HaveRelicData[i].RelicSprite = null;
+            HaveRelicData[i].RelicEffect = "";
+        }
     }
 }
