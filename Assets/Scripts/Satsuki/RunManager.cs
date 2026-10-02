@@ -35,8 +35,8 @@ public class RunManager : MonoBehaviour
     //レリックリストの番号(初期値は0)
     public int RelicListNum = 0;
 
-    //レリックのリスト(初期値はnull)
-    public List<ShopSceneController.RelicListData> HaveRelicData = new();
+    //レリックのリスト(ショップは最大3回なので9個のデータを作成する)
+    public List<RelicListData> HaveRelicData = new(9);
 
     //ノーツスピード(初期値は8.0f)
     //ノーツスピードは、アプリを閉じるまで同じでよいため、初期化は行わない

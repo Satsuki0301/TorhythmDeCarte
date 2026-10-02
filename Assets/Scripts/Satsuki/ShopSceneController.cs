@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using NUnit.Framework.Interfaces;
 
 /// <summary>
 /// ショップシーンをコントロールする
@@ -23,17 +24,11 @@ public class ShopSceneController : MonoBehaviour
     //ScriptableObjectの変数をエクセルからデータ取得して格納
     [SerializeField] private Relic relic;
 
-    /// レリックが持つデータ
-    public class RelicListData
-    {
-        public int RelicInt;        //レリックの効果量
-        public string RelicName;    //レリック名
-        public Sprite RelicSprite;  //レリックの画像
-        public string RelicEffect;  //レリックの効果
-    }
+    //レリックリスト作成用スクリプト
+    [SerializeField] private RelicListManager relicListManager;
 
     //ショップシーン用のレリックリストを作成する
-    [SerializeField] public List<RelicListData> shopRelicList = new();
+    [SerializeField] public List<RelicListData> shopRelicList = new List<RelicListData>();
 
     //ショップシーンが読み込まれたときに動作する
     private void Awake()

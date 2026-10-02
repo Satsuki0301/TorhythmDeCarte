@@ -14,12 +14,15 @@ public class ClickToBuy : MonoBehaviour
     [SerializeField] private ShopSceneController shopSceneController;
 
     //ショップに陳列されているレリックデータ(1個分)
-    private ShopSceneController.RelicListData shopRelic;
+    private RelicListData shopRelic;
+
+    //このスクリプトがアタッチされているGameObjectの番号
+    [SerializeField] private int shopRelicListNum;
 
     private void Start()
     {
         //ショップ内のレリックデータをこのスクリプトのリストに登録する
-        shopRelic = shopSceneController.shopRelicList[0];
+        shopRelic = shopSceneController.shopRelicList[shopRelicListNum];
     }
 
     /// <summary>
@@ -36,17 +39,15 @@ public class ClickToBuy : MonoBehaviour
             //購入後のゴールドを表示する処理
             goldText.text = RunManager.Instance.PlayerGold.ToString();
 
-            Debug.Log("処理前");
+            //RunManagerのRelicListNumを呼び出し、格納するリストを徐々に増やしていく
+            int relicListNum = RunManager.Instance.RelicListNum;
 
             //アイテムを追加する処理
             //RunManagerのHaveRelicDataにShopSceneControllerのShopRelicListを追加する処理が必要
-            RunManager.Instance.HaveRelicData[0] = shopRelic;
+            RunManager.Instance.HaveRelicData[relicListNum] = shopRelic;
 
-            Debug.Log(RunManager.Instance.HaveRelicData[0].RelicInt);
-            Debug.Log(RunManager.Instance.HaveRelicData[0].RelicName);
-            Debug.Log(RunManager.Instance.HaveRelicData[0].RelicSprite);
-            Debug.Log(RunManager.Instance.HaveRelicData[0].RelicEffect);
-            Debug.Log("処理後");
+            //RunManagerのRelicListNumを増加させる
+            RunManager.Instance.RelicListNum++;
 
             //クリック時に、アタッチされたオブジェクトを削除
             Destroy(gameObject);
