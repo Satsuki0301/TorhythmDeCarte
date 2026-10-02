@@ -13,37 +13,10 @@ MonoBehaviour:
   m_Name: ExcelExampleImporter
   m_EditorClassIdentifier: 
   templatePath: QuickSheet/ExcelPlugin/Templates
-<<<<<<< HEAD
-<<<<<<< HEAD
-  scriptFilePath: QuickSheet/Example/Data/Runtime
-  editorScriptFilePath: QuickSheet/Example/Data/Editor
-  sheetName: Relic.xlsx
-  workSheetName: Relic
-  columnHeaderList:
-  - type: 3
-    name: RelicId
-    isEnable: 0
-    isArray: 0
-  - type: 1
-    name: RelicName
-    isEnable: 0
-    isArray: 0
-  - type: 1
-    name: RelicEffect
-    isEnable: 0
-    isArray: 0
-  - type: 3
-    name: RelicInt
-    isEnable: 0
-    isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/Relic.xlsx
-=======
-=======
->>>>>>> origin/shogo0787
   scriptFilePath: QuickSheet/ExcelPlugin/Data/Runtime
   editorScriptFilePath: QuickSheet/ExcelPlugin/Data/Editor
-  sheetName: EnemyGallery.xlsx
-  workSheetName: EnemyGalery
+  sheetName: EnemyAll.xlsx
+  workSheetName: EnemyAll
   columnHeaderList:
   - type: 1
     name: EnemyId
@@ -54,15 +27,27 @@ MonoBehaviour:
     isEnable: 0
     isArray: 0
   - type: 3
-    name: Hp
+    name: MaxHp
     isEnable: 0
     isArray: 0
   - type: 3
-    name: Attack
+    name: MinHp
     isEnable: 0
     isArray: 0
   - type: 3
-    name: Guard
+    name: MaxAttack
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: MinAttack
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: MaxGuard
+    isEnable: 0
+    isArray: 0
+  - type: 3
+    name: MinGuard
     isEnable: 0
     isArray: 0
   - type: 1
@@ -93,12 +78,7 @@ MonoBehaviour:
     name: test
     isEnable: 0
     isArray: 0
-  - type: 1
-    name: description
-    isEnable: 0
-    isArray: 0
-  excelFilePath: Assets/Excelsetting/Excel/EnemyGallery.xlsx
->>>>>>> origin/shogo0787
+  excelFilePath: Assets/Excelsetting/Excel/EnemyAll.xlsx
   SheetNames:
-  - Relic
+  - EnemyAll
   currentSelectedSheet: 0

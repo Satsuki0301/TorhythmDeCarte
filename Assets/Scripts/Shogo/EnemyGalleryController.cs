@@ -5,23 +5,27 @@ using UnityEngine.UI;
 public class EnemyGalleryController : MonoBehaviour
 {
     [SerializeField] private EnemyGalery enemyGallery;
-
+    // 敵情報
     [SerializeField] private TMP_Text enemyNameText;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text attackText;
     [SerializeField] private TMP_Text defenseText;
+    //説明、確率
+    [SerializeField] private TMP_Text probabilityText;
+    [SerializeField] private TMP_Text descriptionText;
 
-    [SerializeField] private TMP_Text probabilityText; // 確率
-    [SerializeField] private TMP_Text descriptionText; // 説明
-    [SerializeField] private TMP_Text pageText;        // ページ番号
-
+    // 左右のページ番号
+    [SerializeField] private TMP_Text leftPageText;
+    [SerializeField] private TMP_Text rightPageText;
+    //敵画像、敵一覧
     [SerializeField] private Image enemyImage;
     [SerializeField] private Sprite[] enemySprites;
-
+    //ページ切り替え
     [SerializeField] private Button nextButton;
     [SerializeField] private Button backButton;
 
-    private int currentPage = 0;
+    //敵ターゲット
+    private int currentEnemy = 0;
 
 
     void Start()
@@ -35,39 +39,36 @@ public class EnemyGalleryController : MonoBehaviour
 
     private void EnemyNameController()
     {
-        if (enemyGallery == null ||
-            enemyGallery.dataArray == null ||
-            enemyGallery.dataArray.Length == 0)
+        //敵データが取得できているか
+        if (enemyGallery == null || enemyGallery.dataArray == null || enemyGallery.dataArray.Length == 0)
         {
-            Debug.LogWarning("敵データが見つからない");
+            Debug.LogWarning("敵データがない");
             return;
         }
 
-        EnemyGaleryData enemy = enemyGallery.dataArray[currentPage];
-
         // 敵データ
+        EnemyGaleryData enemy = enemyGallery.dataArray[currentEnemy];
+
+        // 敵情報の管理
         enemyNameText.text = enemy.Enemyname;
         hpText.text = "HP : " + enemy.Hp;
-        attackText.text = "ATTACK : " + enemy.Attack;
-        defenseText.text = "DEFENSE : " + enemy.Guard;
-
-        // 確率
-        probabilityText.text =
-            "攻撃する確率 : " + enemy.Attackpatternrate1 + "%";
-
-        // 説明
+        attackText.text = "攻撃 : " + enemy.Attack;
+        defenseText.text = "防御 : " + enemy.Guard;
+        probabilityText.text = "攻撃する確率 : " + enemy.Attackpatternrate1 + "%";
         descriptionText.text = enemy.Description;
 
-        // ページ番号
-        pageText.text =
-            (currentPage + 1) + " / " + enemyGallery.dataArray.Length;
+        // ページ遷移
+        //currentEnemyの初期値：0
+        leftPageText.text = (currentEnemy * 2 + 1).ToString();
+        rightPageText.text =(currentEnemy * 2 + 2).ToString();
 
-        // 敵画像
-        if (currentPage < enemySprites.Length)
+        // 敵画像切り替え
+        if (currentEnemy < enemySprites.Length)
         {
-            enemyImage.sprite = enemySprites[currentPage];
+            enemyImage.sprite =
+                enemySprites[currentEnemy];
 
-            // 画像本来の大きさで表示
+            //画像の大きさを自動的に変更する
             enemyImage.SetNativeSize();
         }
     }
@@ -75,12 +76,12 @@ public class EnemyGalleryController : MonoBehaviour
 
     private void NextEnemy()
     {
-        currentPage++;
+        currentEnemy++;
 
-        // 最後まで行ったら1ページ目に戻る
-        if (currentPage >= enemyGallery.dataArray.Length)
+        // 最後の敵を超えたら最初へ（21を超えたら）= 初期値0へ
+        if (currentEnemy >= enemyGallery.dataArray.Length)
         {
-            currentPage = 0;
+            currentEnemy = 0;
         }
 
         EnemyNameController();
@@ -89,12 +90,13 @@ public class EnemyGalleryController : MonoBehaviour
 
     private void BackEnemy()
     {
-        currentPage--;
+        currentEnemy--;
 
-        // 1ページ目から戻ったら最後のページへ
-        if (currentPage < 0)
+        // 最初より前なら最後の敵へ (0より小さくなったら) = 最大値dataArray.length - 1へ
+        if (currentEnemy < 0)
         {
-            currentPage = enemyGallery.dataArray.Length - 1;
+          currentEnemy =
+                enemyGallery.dataArray.Length - 1;
         }
 
         EnemyNameController();
