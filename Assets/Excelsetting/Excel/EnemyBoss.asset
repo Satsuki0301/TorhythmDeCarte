@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7a289140627b4042bcc570d3df03313, type: 3}
+  m_Name: EnemyBoss
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBoss
+  SheetName: Assets/Excelsetting/Excel/EnemyBoss.xlsx
+  WorksheetName: EnemyBoss
+  dataArray:
+  - enemyid: E001
+    enemyname: BigSlime
+    hp: 200
+    attack: 8
+    guard: 20
+    image: BigSlime
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 60
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E002
+    enemyname: StreetNighter
+    hp: 452
+    attack: 25
+    guard: 20
+    image: StreetNighter
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 55
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E003
+    enemyname: "Emrepolenter\u03A3"
+    hp: 999
+    attack: 50
+    guard: 25
+    image: "Emrepolenter\u03A3"
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 33
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: E004
+    enemyname: Le Roi du Palais
+    hp: 565
+    attack: 33
+    guard: 25
+    image: Le Roi du Palais
+    attackpatterns: 2
+    attackpattern1: ATK
+    attackpatternrate1: 50
+    attackpattern2: DEF
+    attackpatternrate2: 100
+    test: 1
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    guard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    guard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    guard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    guard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0
+  - enemyid: 
+    enemyname: 
+    hp: 0
+    attack: 0
+    guard: 0
+    image: 
+    attackpatterns: 0
+    attackpattern1: 
+    attackpatternrate1: 0
+    attackpattern2: 
+    attackpatternrate2: 0
+    test: 0

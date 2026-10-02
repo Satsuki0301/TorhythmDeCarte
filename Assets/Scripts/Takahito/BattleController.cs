@@ -81,6 +81,10 @@ public class BattleContollre : MonoBehaviour
     string ATypeATK = "ATK";
     string ATypeDEF = "DEF";
 
+    string battleSceneName = "BattleScene";
+    string bossSceneName = "BossScene";
+
+
 
     //テスト用
     private int drawInt;
@@ -96,7 +100,15 @@ public class BattleContollre : MonoBehaviour
         turnButton.onClick.AddListener(TurnManagement);
 
         //敵を生成
-        EnemyGenerate();
+        if(SceneManager.GetActiveScene().name == battleSceneName)
+        {
+            EnemyGenerate();
+        }
+        else　if(SceneManager.GetActiveScene().name == bossSceneName)
+        {
+            EnemyBossGenerate();
+        }
+            
     }
 
 // Update is called once per frame
@@ -156,6 +168,30 @@ public class BattleContollre : MonoBehaviour
         }
     }
 
+
+    //敵の生成
+    private void EnemyBossGenerate()
+    {
+        //敵の数をランダムで設定
+        int s = 1;
+        //敵の数にお応じて配列の数変動
+        attackEnemyList = new GameObject[8, s];
+
+        //生成位置を敵の数で変動
+        Vector3 pos = new Vector3(
+            (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * s + enemyAreaMin.transform.position.x
+             , enemyArea.transform.position.y
+             , 0);
+        //生成
+        GameObject enemy = Instantiate(enemyObj, pos, Quaternion.identity, enemyArea.transform);
+        enemyObjList.Add(enemy);
+        //enemycontrollerをリストに追加とbattleControllerを設定
+        EnemyController controller = enemy.GetComponent<EnemyController>();
+        enemyControllers.Add(controller);
+        controller.StartSet(this);
+        //敵のCanvasの位置を設定
+        controller.SetCanvasPosition((s - 1) * 30f);
+    }
     /*自分用(private)*/
     //ターン終了のボタンが押された時
     private void TurnManagement()
