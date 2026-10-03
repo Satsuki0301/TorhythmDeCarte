@@ -254,12 +254,14 @@ public class CardController : MonoBehaviour
             }
 
         }
-
         //コストが足りてない
-        if (!CostCheck())
+        else if (!CostCheck())
         {
             battleController.CostOverText();
         }
+
+       
+
         //カードを元の位置に戻す
         transform.position = pos;
         isDragging = false;

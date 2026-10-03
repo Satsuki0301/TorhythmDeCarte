@@ -7,14 +7,6 @@ public class RelicController : MonoBehaviour
     private string Effect;
     private int relicInt;
 
-    public void SetRelic(string getName, string getEffect, int relicInt, BattleContollre battleContoller)
-    {
-        this.Name = getName;
-        this.Effect = getEffect;
-        this.relicInt = relicInt;
-        this.battleContoller = battleContoller;
-    }
-
     //マウスを重ねたらカードを上げる
     private void OnMouseEnter()
     {
@@ -26,4 +18,14 @@ public class RelicController : MonoBehaviour
     {
         battleContoller.MenuActive();
     }
+
+    public void SetRelic(string getName, string getEffect, int relicInt, BattleContollre battleContoller)
+    {
+        this.Name = getName;
+        this.Effect = getEffect;
+        this.relicInt = relicInt;
+        this.battleContoller = battleContoller;
+    }
+
+   
 }

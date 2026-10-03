@@ -74,24 +74,31 @@ public class BattleContollre : MonoBehaviour
     private List<GameObject> enemyObjList = new List<GameObject>();
     private List<EnemyController> enemyControllers = new List<EnemyController>();
 
-    //固定値
-    string STypeAll = "All";
-    string STypeSingle = "Single";
-    string STypeDouble = "Double";
-    string ATypeATK = "ATK";
-    string ATypeDEF = "DEF";
-
-    string battleSceneName = "BattleScene";
-    string bossSceneName = "BossScene";
-
-
-
-    //テスト用
+    //手札の初期値
     private int drawInt;
+    //遅延に関する
     private Sequence seq;
 
     //メトロノームのスクリプト
     [SerializeField] private MetronomeSound metronomeSound;
+
+    //固定値
+    //カードのタイプに関する
+    private string STypeAll = "All";
+    private string STypeSingle = "Single";
+    private string STypeDouble = "Double";
+    private string ATypeATK = "ATK";
+    private string ATypeDEF = "DEF";
+    //シーンに関する
+    private string battleSceneName = "BattleScene";
+    private string bossSceneName = "BossScene";
+    //バトルに出てくる敵の数に関する
+    private int minEnemyInt = 1;
+    private int maxEnemyInt = 4;
+
+
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -142,17 +149,16 @@ public class BattleContollre : MonoBehaviour
     private void EnemyGenerate()
     {
         //敵の数をランダムで設定
-        int s = Random.Range(1,4);
-        //int s = 1;
+        int count = Random.Range(minEnemyInt,maxEnemyInt);
         //敵の数にお応じて配列の数変動
-        attackEnemyList = new GameObject[8, s];
+        attackEnemyList = new GameObject[8, count];
 
         //敵の数だけ繰り返す
-        for (int i = 1; i <= s; i++)
+        for (int i = 1; i <= count; i++)
         {
             //生成位置を敵の数で変動
             Vector3 pos = new Vector3(
-                (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * i + enemyAreaMin.transform.position.x
+                (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (count + 1) * i + enemyAreaMin.transform.position.x
                 , enemyArea.transform.position.y
                 , 0);
             //生成
@@ -172,14 +178,14 @@ public class BattleContollre : MonoBehaviour
     //敵の生成
     private void EnemyBossGenerate()
     {
-        //敵の数をランダムで設定
-        int s = 1;
+        //敵の数
+        int count = 1;
         //敵の数にお応じて配列の数変動
-        attackEnemyList = new GameObject[8, s];
+        attackEnemyList = new GameObject[8, count];
 
         //生成位置を敵の数で変動
         Vector3 pos = new Vector3(
-            (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (s + 1) * s + enemyAreaMin.transform.position.x
+            (enemyAreaMax.transform.position.x - enemyAreaMin.transform.position.x) / (count + 1) * count + enemyAreaMin.transform.position.x
              , enemyArea.transform.position.y
              , 0);
         //生成
@@ -190,7 +196,7 @@ public class BattleContollre : MonoBehaviour
         enemyControllers.Add(controller);
         controller.StartSet(this);
         //敵のCanvasの位置を設定
-        controller.SetCanvasPosition((s - 1) * 30f);
+        controller.SetCanvasPosition((count - 1) * 30f);
     }
     /*自分用(private)*/
     //ターン終了のボタンが押された時
@@ -411,7 +417,7 @@ public class BattleContollre : MonoBehaviour
         //コストリセット
         playerController.CostReset();
         //防御リセット
-        playerController.DefenseReset();
+        playerController.GuardReset();
 
         if (enemyControllers.Count <= 0) 
         {
@@ -540,7 +546,7 @@ public class BattleContollre : MonoBehaviour
         }
         else
         {
-            playerController.DefenseDecrease(enemyAttack);
+            playerController.GuardDecrease(enemyAttack);
         }
     }
 

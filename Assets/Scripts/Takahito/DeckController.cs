@@ -1,4 +1,6 @@
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class DeckController : MonoBehaviour
 {
@@ -26,9 +28,12 @@ public class DeckController : MonoBehaviour
     private int startHands = 4;
     private const float cardSize = 0.2f;
 
+    //カードの位置の変数
+    private Vector3 cardPosition = new Vector3(100, 0, 0);
 
-    //固定数値
-    private float invokeDelay = 0.05f;
+    //遅延をかける変数
+    private float interval = 0.05f;
+    private Sequence seq;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,13 +49,36 @@ public class DeckController : MonoBehaviour
             AddCard(drawCard);
         }
         //手札整理
-        Invoke("ArrangeCards", invokeDelay);
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() =>ArrangeCards());
+        seq.Play();
     }
 
-    // Update is called once per frame
-    void Update()
+    /*自分用(private)*/
+    //カード生成
+    private GameObject Spawn(int i)
     {
+        GameObject card = Instantiate(cardObj, cardPosition, Quaternion.identity, hand.transform);
+        //カードコントローラーに他スクリプトを渡す
+        cardController = card.GetComponent<CardController>();
+        cardController.StartSet(battleController);
+        return card;
     }
+
+    //HandControllerのListに追加の関数
+    private void AddCard(GameObject cardObj)
+    {
+        handController.AddCards(cardObj);
+    }
+
+    //手札整理の関数
+    private void ArrangeCards()
+    {
+        handController.CallArrangeCards();
+    }
+    /*自分用ここまで*/
 
     /*呼び出し用(public)*/
     //ターン開始時の手札配り
@@ -67,31 +95,11 @@ public class DeckController : MonoBehaviour
         }
 
         //手札整理
-        Invoke("ArrangeCards", invokeDelay);
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => ArrangeCards());
+        seq.Play();
     }
     /*呼び出し用ここまで*/
-
-    /*自分用(private)*/
-    //カード生成
-    private GameObject Spawn(int i)
-    {
-        GameObject card = Instantiate(cardObj, new Vector3(100, 0, 0), Quaternion.identity, hand.transform);
-        //カードコントローラーに他スクリプトを渡す
-        cardController = card.GetComponent<CardController>();
-        cardController.StartSet(battleController);
-        return card;
-    }
-
-    //HandControllerのListに追加の関数
-    private void AddCard( GameObject cardObj)
-    {
-        handController.AddCards(cardObj);
-    }
-
-    //手札整理の関数
-    private void ArrangeCards()
-    {
-        handController.CallArrangeCards();
-    }
-    /*自分用ここまで*/
 }

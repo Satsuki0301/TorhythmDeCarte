@@ -27,6 +27,47 @@ public class HandController : MonoBehaviour
     private float delay = 0.05f;
     /*変数ここまで*/
 
+    /*自分用(private)*/
+    //手札の整理
+    private void ArrangeCards()
+    {
+        for (int i = 0; i < handList.Count; i++)
+        {
+            //初期位置から順番にカードの位置をずらしていく
+            handList[i].transform.localPosition = new Vector3((x + i * cardWidth), cardHeight, cardDepth);
+            cardController = handList[i].GetComponent<CardController>();
+            cardController.PositionSet(new Vector3((x + i * cardWidth), cardHeight, cardDepth));
+        }
+    }
+
+    //手札の破棄
+    private void HandDiscard()
+    {
+        //手札をすべて破棄する
+        //手札が0なら飛ばす
+        if (parentObject == null)
+        {
+            return;
+        }
+
+        //後ろから削除しないとエラーになる場合がある
+        //handListからdeckLogListに移す
+        for (int i = handList.Count - 1; i >= 0; i--)
+        {
+            handList.RemoveAt(i);
+        }
+
+        //Handに残っているカードを消す
+        for (int i = parentObject.childCount - 1; i >= 0; i--)
+        {
+            DestroyImmediate(parentObject.GetChild(i).gameObject);
+        }
+
+        //deckLogの更新
+        //statusController.DeckLog(deckLoghList.Count);
+    }
+    /*自分用ここまで*/
+
     /*呼び出し用(public)*/
     //手札のカードリストに追加
     public void AddCards(GameObject cardObj)
@@ -56,50 +97,4 @@ public class HandController : MonoBehaviour
     {
         HandDiscard();
     }
-
-    public List<GameObject> HandList()
-    {
-        return handList;
-    }
-
-    /*自分用(private)*/
-    //手札の整理
-    private void ArrangeCards()
-    {
-        for (int i = 0; i < handList.Count; i++)
-        {
-            //初期位置から順番にカードの位置をずらしていく
-            handList[i].transform.localPosition = new Vector3((x + i * cardWidth), cardHeight, cardDepth);
-            cardController = handList[i].GetComponent<CardController>();
-            cardController.PositionSet(new Vector3((x + i * cardWidth), cardHeight, cardDepth));
-        }
-    }
-
-    //手札の破棄
-    private void HandDiscard()
-    {
-        //手札をすべて破棄する
-        //手札が0なら飛ばす
-        if (parentObject == null)
-        {
-            return;
-        }
-
-        //後ろから削除しないとエラーになる場合がある
-        //handListからdeckLogListに移す
-        for (int i = handList.Count-1; i >= 0; i--)
-        {
-            handList.RemoveAt(i);
-        }
-
-        //Handに残っているカードを消す
-        for (int i = parentObject.childCount - 1; i >= 0; i--)
-        {
-            DestroyImmediate(parentObject.GetChild(i).gameObject);
-        }
-
-        //deckLogの更新
-        //statusController.DeckLog(deckLoghList.Count);
-    }
-    /*自分用ここまで*/
 }

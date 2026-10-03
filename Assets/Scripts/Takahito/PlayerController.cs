@@ -72,8 +72,10 @@ public class PlayerController : MonoBehaviour
 
         //戦闘開始時
         //プレイヤーのステータスを表示
-        textController.StartSetText(playerHp, playerGuard, cost, gold);
+        textController.StartSetText(playerHp, playerGuard,playerAttack, costReset, gold);
     }
+    /*自分用(private)*/
+    /*自分用ここまで(private)*/
 
     /*呼び出し用*/
     /*EnemyControllerが呼び出す関数*/
@@ -105,7 +107,7 @@ public class PlayerController : MonoBehaviour
     }
 
     //敵からの攻撃を防ぐ防御
-    public void DefenseDecrease(int enemyAttack)
+    public void GuardDecrease(int enemyAttack)
     {
         //プレイヤーの防御力がエネミーの攻撃力より高いときは防御力を減らすだけ
         if (enemyAttack < playerGuard)
@@ -169,7 +171,7 @@ public class PlayerController : MonoBehaviour
 
     /* ターン終了呼び出し*/
     //防御のリセット
-    public void DefenseReset()
+    public void GuardReset()
     {
         playerGuard = playerGuardReset;
         textController.PlayerGurad(playerGuard);
@@ -223,7 +225,4 @@ public class PlayerController : MonoBehaviour
     }
     /*BattleControllerが呼び出す関数
      * 呼び出し用ここまで*/
-
-    /*自分用(private)*/
-    /*自分用ここまで(private)*/
 }

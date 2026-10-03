@@ -568,7 +568,7 @@ GameObject:
   - component: {fileID: 8293033059285212967}
   - component: {fileID: 8284494780708126725}
   m_Layer: 5
-  m_Name: defense
+  m_Name: gaurd
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -824,7 +824,7 @@ MonoBehaviour:
   hpCanvas: {fileID: 2279065944953691026}
   attackSetCanvas: {fileID: 9058045677571058256}
   offset: {x: 0, y: 0}
-  defense: {fileID: 8284494780708126725}
+  gaurd: {fileID: 8284494780708126725}
   defenseInt: {fileID: 3633513517274872884}
   enemyData: {fileID: 11400000, guid: 3a6dc68053d2302448d75120f803e07d, type: 2}
   enemyBossData: {fileID: 11400000, guid: a36c2f6515173b24a91eedf627feb252, type: 2}
@@ -856,6 +856,7 @@ MonoBehaviour:
   - {fileID: 5626947472598252252, guid: e5e838613ee7cc5439bf61f54f8379d4, type: 3}
   attackSetImage: {fileID: 1401756521525128159}
   attackSetText: {fileID: 8345051732128016077}
+  damageEffectSprites: []
   _renderer: {fileID: 2558291432309075041}
 --- !u!61 &1643461733114602482
 BoxCollider2D:
@@ -1484,7 +1485,7 @@ GameObject:
   - component: {fileID: 5535023444289348727}
   - component: {fileID: 3633513517274872884}
   m_Layer: 5
-  m_Name: defenseInt
+  m_Name: gaurdInt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
