@@ -62,7 +62,7 @@ public class ShopSceneController : MonoBehaviour
         int[] idNumbers = { 0, 1, 2, 3, 4 };
 
         //配列をシャッフルする
-        for (int i = 0; i < idNumbers.Length - 1; i++)
+        for (int i = 0; i < idNumbers.Length; i++)
         {
             //配列内のランダムな数字を取得する
             int randomNum = Random.Range(0, i + 1);
@@ -90,12 +90,9 @@ public class ShopSceneController : MonoBehaviour
 
             //レリックの効果のデータ取得
             shopRelicList[i].RelicEffect = relic.dataArray[resultId[i]].Reliceffect;
-
-            Debug.Log(shopRelicList[i].RelicInt);
-            Debug.Log(shopRelicList[i].RelicName);
-            Debug.Log(shopRelicList[i].RelicEffect);
         }
 
+        //生成するレリックの番号を返す
         return resultId;
     }
 }
