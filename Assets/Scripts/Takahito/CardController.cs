@@ -35,6 +35,7 @@ public class CardController : MonoBehaviour
     [SerializeField] private Sprite[] damageMinOneSprite = new Sprite[10];
     [SerializeField] private Sprite[] damageMinTenSprite = new Sprite[10];
     [SerializeField] private Sprite[] attackSprite = new Sprite[3];
+    [SerializeField] private Sprite[] guardSprite = new Sprite[3];
     [SerializeField] private Sprite[] substrateSprite = new Sprite[2];
 
     //各イラストのSpriteRenderer
@@ -47,13 +48,11 @@ public class CardController : MonoBehaviour
     [SerializeField] private SpriteRenderer substrateSR = new SpriteRenderer();
 
     //固定数値,固定TypeName
-    private const float invokeDelay = 0.5f;
     private const string cardTypeATK = "ATK";
     private const string cardTypeDEF = "DEF";
     private const string cardSubTypeAll = "All";
     private const string cardSubTypeSingle = "Single";
     private const string cardSubTypeDouble = "Double";
-    private const string scriptName = "CardArrangeCards";
     private const float test = 0.5f;
     private Vector2 baseSizeCollider2D = new Vector2(7, 10);
     private int sizeUpYCollider2D = 3;
@@ -155,6 +154,23 @@ public class CardController : MonoBehaviour
                 return;
             case cardSubTypeSingle:
                 attackSR.sprite = attackSprite[2];
+                return;
+
+        }
+    }
+
+    private void GuardSprite()
+    {
+        switch (attackType)
+        {
+            case cardSubTypeAll:
+                attackSR.sprite = guardSprite[0];
+                return;
+            case cardSubTypeDouble:
+                attackSR.sprite = guardSprite[1];
+                return;
+            case cardSubTypeSingle:
+                attackSR.sprite = guardSprite[2];
                 return;
 
         }
@@ -331,14 +347,14 @@ public class CardController : MonoBehaviour
         {
             this.cardType = cardTypeDEF;
             substrateSR.sprite = substrateSprite[1];
-            //Invoke(scriptName, invokeDelay);
+            GuardSprite();
             return;
         }
         else if(this.cardType == cardTypeDEF)
         {
             this.cardType = cardTypeATK;
             substrateSR.sprite = substrateSprite[0];
-            //Invoke(scriptName, invokeDelay);
+            AttackSprite();
             return;
         }
         

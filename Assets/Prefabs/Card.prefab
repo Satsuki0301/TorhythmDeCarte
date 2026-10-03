@@ -763,6 +763,10 @@ MonoBehaviour:
   - {fileID: -1876575632989397844, guid: 4b01e5cbea9215b48b09a8f68b1b7bb6, type: 3}
   - {fileID: -3236675104909177313, guid: 3fbc0ff280620684ab38a30cfedc3130, type: 3}
   - {fileID: 7441861488978599509, guid: be74a6c33398fe34c8e1471e0938c499, type: 3}
+  guardSprite:
+  - {fileID: -3791818565857312164, guid: efec0f816f19caf4d94540e5d85c9e45, type: 3}
+  - {fileID: 2914270828195421808, guid: a83d97b81de6a6940b44aef57f1aba50, type: 3}
+  - {fileID: 303263666565098529, guid: bf3f58a26dd452f4c924692d06b48aea, type: 3}
   substrateSprite:
   - {fileID: 8574915176529702039, guid: 2255022f01429db4e9e55b43a8f4e17f, type: 3}
   - {fileID: -4973404695210688271, guid: 972b3f357f3f84147bfddd878f871ea8, type: 3}

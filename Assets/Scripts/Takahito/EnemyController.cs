@@ -70,6 +70,9 @@ public class EnemyController : MonoBehaviour
     private Vector3 hpCanvasPosition = new Vector3(0, -10f, 0);
     private Vector3 gaurdPosition = new Vector3(-0.8f, 0, 0);
 
+    private float bossnameCanvasPositionPlus = 1.3f;
+    private float bossattackSetCanvasPositionPlus = 1.2f;
+
     //ダメージエフェクト
     private float interval = 0.1f;
     private int loop = 3;
@@ -139,7 +142,6 @@ public class EnemyController : MonoBehaviour
         this.enemyHp = enemyData.dataArray[s].Hp;
         //アタック
         this.enemyAttack = enemyData.dataArray[s].Attack;
-        Debug.Log(enemyAttack.ToString());
         //ディフェンス
         this.enemyGuard = enemyData.dataArray[s].Guard;
         //画像
@@ -318,10 +320,21 @@ public class EnemyController : MonoBehaviour
     //UI関係の位置をセット
     public void SetCanvasPosition(float pos)
     {
-        nameCanvas.transform.localPosition = nameCanvasPosition;
-        attackSetCanvas.transform.localPosition = attackSetCanvasPosition;
-        hpCanvas.transform.localPosition = hpCanvasPosition;
-        gaurd.transform.localPosition = gaurdPosition;
+        if(SceneManager.GetActiveScene().name == battleSceneName)
+        {
+            nameCanvas.transform.localPosition = nameCanvasPosition;
+            attackSetCanvas.transform.localPosition = attackSetCanvasPosition;
+            hpCanvas.transform.localPosition = hpCanvasPosition;
+            gaurd.transform.localPosition = gaurdPosition;
+        }
+        else if (SceneManager.GetActiveScene().name == bossSceneName)
+        {
+            nameCanvas.transform.localPosition = nameCanvasPosition * bossnameCanvasPositionPlus;
+            attackSetCanvas.transform.localPosition = attackSetCanvasPosition * bossattackSetCanvasPositionPlus;
+            hpCanvas.transform.localPosition = hpCanvasPosition;
+            gaurd.transform.localPosition = gaurdPosition;
+        }
+        
     }
 
     //プレイヤーからの攻撃でHpを減少
