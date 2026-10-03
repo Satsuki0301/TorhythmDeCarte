@@ -139,6 +139,7 @@ public class EnemyController : MonoBehaviour
         this.enemyHp = enemyData.dataArray[s].Hp;
         //アタック
         this.enemyAttack = enemyData.dataArray[s].Attack;
+        Debug.Log(enemyAttack.ToString());
         //ディフェンス
         this.enemyGuard = enemyData.dataArray[s].Guard;
         //画像
@@ -168,6 +169,7 @@ public class EnemyController : MonoBehaviour
         this.enemyHp = enemyBossData.dataArray[s].Hp;
         //アタック
         this.enemyAttack = enemyBossData.dataArray[s].Attack;
+        
         //ディフェンス
         this.enemyGuard = enemyBossData.dataArray[s].Guard;
         //画像
