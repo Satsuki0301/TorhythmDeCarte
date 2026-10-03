@@ -63,6 +63,7 @@ public class PlayerController : MonoBehaviour
         Debug.Log(playerAttack.ToString());
         //コストの更新
         costReset = RunManager.Instance.CostReset;
+        cost = RunManager.Instance.CostReset;
         Debug.Log(costReset.ToString());
 
 

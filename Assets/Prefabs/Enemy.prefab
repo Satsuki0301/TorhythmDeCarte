@@ -788,11 +788,7 @@ MonoBehaviour:
   - {fileID: 3285480270820066544, guid: bfc96a35549b8d84d8075f0184fc2f5f, type: 3}
   - {fileID: -1683484768927383459, guid: 1ec17f109a2ae0a43b658f492770d169, type: 3}
   - {fileID: -6003592932285152769, guid: a29f9f8ef3433824ca0eba68fbda352c, type: 3}
-  bossSpriteList:
-  - {fileID: 5721871497547010234, guid: 0de4970aa935d51488db53614b5eb27e, type: 3}
-  - {fileID: 21300000, guid: 833846921fc568449bdc2171a47ef6c8, type: 3}
-  - {fileID: -1895484575642243014, guid: 9a17c7f7890706242aec9e0eba05c906, type: 3}
-  - {fileID: 8944164588199294103, guid: 4501c744e1e3fa74ab13666735882ca8, type: 3}
+  bossSpriteList: []
   enemyNameText: {fileID: 8448266773286603963}
   spriteName: 
   attackSetSprite:
