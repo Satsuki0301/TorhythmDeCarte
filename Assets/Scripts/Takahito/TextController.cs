@@ -5,20 +5,6 @@ using UnityEngine.UI;
 
 public class TextController : MonoBehaviour
 {
-    public class RelicList
-    {
-        public int relicId { get; }
-        public string relicName { get; }
-        public Sprite sprite { get; }
-        public string relicEffect { get; }
-
-        public RelicList(int relicId, string relicName, Sprite sprite, string relicEffect)
-        {
-            this.relicName = relicName;
-            this.sprite = sprite;
-            this.relicEffect = relicEffect;
-        }
-    }
 
     //テキストのオブジェクト
     [SerializeField] private TextMeshProUGUI playerHPText;
@@ -36,8 +22,10 @@ public class TextController : MonoBehaviour
 
     //テキストに表示する変数
     private int playerHP = 0;　//プレイヤーのHP
-    private int playerDefense = 0; //プレイヤーの防御力
+    private int playerGuard = 0; //プレイヤーの防御力
+    private int playerAttack = 0; //プレイヤーの攻撃力
     private int cost = 0;　//プレイヤーのコスト
+    private int costMax = 0;　//プレイヤーの最大コスト
     private int gold = 0;
 
     //テキストに表示する文字
@@ -46,6 +34,7 @@ public class TextController : MonoBehaviour
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
+    private string costOverMessage = "コストが足りない"; //カードを使った時に表示するテキストの変数
 
     //遅延に関する変数
     private Sequence seq;
@@ -53,16 +42,17 @@ public class TextController : MonoBehaviour
 
     /*呼び出し用*/
     //スタートのプレイヤーのHP、防御、コスト、ゴールドの更新
-    public void StartSetText(int Hp,  int gd, int cs, int gl)
+    public void StartSetText(int hp,  int gd, int atk, int cs, int gl)
     {
-        this.playerHP = Hp;
+        this.playerHP = hp;
+        this.playerGuard = gd;
+        this.playerAttack = atk;
         this.cost = cs;
-        this.playerDefense = gd;
+        this.costMax = cs;
         this.gold = gl;
-        //playerHPText.spriteAsset = test;
         playerHPText.text = templateText + playerHP;
-        playerGuardText.text = templateText + playerDefense;
-        costText.text = cs.ToString() + "/8";
+        playerGuardText.text = templateText + playerGuard;
+        costText.text = cs.ToString() + "/" + costMax;
         goldText.text = templateText + gold;
     }
 
@@ -76,15 +66,15 @@ public class TextController : MonoBehaviour
     //防御の更新
     public void PlayerGurad(int guard)
     {
-        this.playerDefense = guard;
-        playerGuardText.text = templateText + playerDefense;
+        this.playerGuard = guard;
+        playerGuardText.text = templateText + playerGuard;
     }
 
     //コストの更新
     public void PlayerCost(int cost)
     {
         this.cost = cost;
-        costText.text = cost.ToString()+"/8";
+        costText.text = cost.ToString()+ "/" + costMax;
     }
 
     //ゴールドの更新
@@ -114,24 +104,51 @@ public class TextController : MonoBehaviour
         seq.Play();
     }
 
+    public void CostOverText()
+    {
+        cardMessage = costOverMessage;
+        useCardText.text = cardMessage;
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => MessageTextReset());
+        seq.Play();
+    }
+
     //カードにカーソルが乗っている時にコスト、レベル、攻撃パターンを表示
     public void MenuSet(int cost ,int level, string SType)
     {
         cardEffect.SetActive(true);
-        switch (SType)
+        if(playerAttack > 0)
         {
-            case "All":
-                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "全体攻撃";
-                return;
-            case "Single":
-                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "単体攻撃";
-                return;
-            case "Double":
-                cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2回攻撃";
-                return;
+            switch (SType)
+            {
+                case "All":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "全体攻撃" + "\n" + "ダメージUP" + playerAttack;
+                    return;
+                case "Single":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "単体攻撃" + "\n" + "ダメージUP" + playerAttack;
+                    return;
+                case "Double":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2回攻撃" + "\n" + "ダメージUP" + playerAttack;
+                    return;
+            }
         }
-        
-
+        else
+        {
+            switch (SType)
+            {
+                case "All":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "全体攻撃";
+                    return;
+                case "Single":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "単体攻撃";
+                    return;
+                case "Double":
+                    cardEffectText.text = "cost" + cost + "\n" + "level" + level + "\n" + "2回攻撃";
+                    return;
+            }
+        }
     }
 
     //レリックの効果を表示

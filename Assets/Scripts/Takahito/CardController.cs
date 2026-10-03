@@ -55,6 +55,13 @@ public class CardController : MonoBehaviour
     private const string cardSubTypeDouble = "Double";
     private const string scriptName = "CardArrangeCards";
     private const float test = 0.5f;
+    private Vector2 baseSizeCollider2D = new Vector2(7, 10);
+    private int sizeUpYCollider2D = 3;
+    private Vector2 baseOffesetCollider2D = new Vector2(0, 0);
+    private int offesetUpYCollider2D = -1;
+
+
+
 
     private void Awake()
     {
@@ -156,6 +163,8 @@ public class CardController : MonoBehaviour
     //マウスを重ねたらカードを上げる
     private void OnMouseEnter()
     {
+        GetComponent<BoxCollider2D>().size = new Vector2(baseSizeCollider2D.x, baseSizeCollider2D.y + sizeUpYCollider2D); 
+        GetComponent<BoxCollider2D>().offset = new Vector2(baseOffesetCollider2D.x, baseOffesetCollider2D.y + offesetUpYCollider2D); 
         this.transform.localPosition = new Vector3(pos.x, pos.y+test,pos.z);
         battleController.MenuActive(cost,level,attackType);
     }
@@ -163,6 +172,8 @@ public class CardController : MonoBehaviour
     //マウスが離れたらもとに戻す
     private void OnMouseExit()
     {
+        GetComponent<BoxCollider2D>().size = baseSizeCollider2D;
+        GetComponent<BoxCollider2D>().offset = baseOffesetCollider2D;
         this.transform.localPosition = new Vector3(pos.x, pos.y, pos.z);
         battleController.MenuActive();
     }
@@ -178,7 +189,6 @@ public class CardController : MonoBehaviour
             {
 
                 ChangeCardImage();
-                battleController.BackChangeCard();
                 return;
             }
 
@@ -240,11 +250,18 @@ public class CardController : MonoBehaviour
             //エラー
             else
             {
-                Debug.Log("Error");
-                Debug.Log(tagName);
+                Debug.Log("エラー");
             }
 
         }
+        //コストが足りてない
+        else if (!CostCheck())
+        {
+            battleController.CostOverText();
+        }
+
+       
+
         //カードを元の位置に戻す
         transform.position = pos;
         isDragging = false;
@@ -256,9 +273,7 @@ public class CardController : MonoBehaviour
         isEnter = true;
         //当たったオブジェクトのタグを取得
         tagName = collision.gameObject.tag;
-        obj = collision.gameObject;
-        Debug.Log(collision.gameObject + "付いた");
-        
+        obj = collision.gameObject; 
     }
 
     //カードがキャラクターから離れた時
@@ -267,7 +282,6 @@ public class CardController : MonoBehaviour
         isEnter = false;
         tagName = null;
         obj = null;
-        Debug.Log("離れた");
     }
 
     /*自分用(private)*/

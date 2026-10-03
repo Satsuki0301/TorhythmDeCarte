@@ -10,7 +10,6 @@ public class ChangeCard : MonoBehaviour
     [SerializeField] private Button changeCardButton;
 
     [SerializeField] private Canvas canvas;
-    //[SerializeField] private GameObject menu;
     [SerializeField] private Renderer _renderer;
 
     private bool isChange = false;
@@ -66,14 +65,5 @@ public class ChangeCard : MonoBehaviour
     public bool IsChangeCard()
     {
         return isChange;
-    }
-
-    //チェンジカードを終了
-    public void BackChangeCard()
-    {
-        isChange = false;
-        //Canvas�̃{�^�����擾���ĐG���悤�ɂ���
-        Button[] buttons = canvas.GetComponentsInChildren<Button>(true);
-        OnButton(buttons);
     }
 }

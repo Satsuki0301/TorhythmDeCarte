@@ -20,7 +20,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Canvas hpCanvas;
     [SerializeField] private Canvas attackSetCanvas;
     [SerializeField] private Vector2 offset;
-    [SerializeField] private Image defense;
+    [SerializeField] private Image gaurd;
     [SerializeField] private TextMeshProUGUI defenseInt;
 
     //敵のエクセルデータ
@@ -38,6 +38,11 @@ public class EnemyController : MonoBehaviour
     //敵のステータス
     //名前
     private string enemyName;
+    //敵の数
+    private int minEnemyInt = 0;
+    private int maxEnemyInt = 17;
+    private int minBossInt = 0;
+    private int maxBossInt = 4;
     //Hp
     private int enemyMaxHp; //HPバーに必要な最大値
     private int enemyHp; //HP
@@ -45,8 +50,8 @@ public class EnemyController : MonoBehaviour
     private int enemyAttack; //攻撃力
     private string enemyAttackSet; //次の攻撃変数
     //防御数値
-    private int enemyDefense; //防御
-    private int nowDefense = 0;
+    private int enemyGuard; //防御
+    private int nowGuard = 0;
     //攻撃パターン変数
     private int attackPatterns = 0; //敵の攻撃パターン数
     private List<String> attackPatternList = new List<string>(); //攻撃パターンの種類
@@ -55,10 +60,21 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private Image attackSetImage;
     [SerializeField] private TextMeshProUGUI attackSetText;
 
+    //ゴールド数値
+    private int minGoldDrop = 5;
+    private int maxGoldDrop = 16;
+
+    //UI関係の位置の数値
+    private Vector3 nameCanvasPosition = new Vector3(0, 10f, 0);
+    private Vector3 attackSetCanvasPosition = new Vector3(0, 15f, 0);
+    private Vector3 hpCanvasPosition = new Vector3(0, -10f, 0);
+    private Vector3 gaurdPosition = new Vector3(-0.8f, 0, 0);
+
     //ダメージエフェクト
     private float interval = 0.1f;
     private int loop = 3;
-    [SerializeField]private Renderer _renderer;
+    [SerializeField] private Sprite[] damageEffectSprites = new Sprite[0];
+    [SerializeField]private SpriteRenderer _renderer;
     private Sequence seq;
 
     private string nowScene;
@@ -114,7 +130,7 @@ public class EnemyController : MonoBehaviour
     //敵ステータスの初期化
     private void EnemySetStart()
     {
-        int s = Random.Range(0, 17);
+        int s = Random.Range(minEnemyInt, maxEnemyInt);
         //名前
         this.enemyName = enemyData.dataArray[s].Enemyname;
         //HPMax
@@ -124,7 +140,7 @@ public class EnemyController : MonoBehaviour
         //アタック
         this.enemyAttack = enemyData.dataArray[s].Attack;
         //ディフェンス
-        this.enemyDefense = enemyData.dataArray[s].Guard;
+        this.enemyGuard = enemyData.dataArray[s].Guard;
         //画像
         this.spriteName = enemyData.dataArray[s].Image;
         //アタックパターン
@@ -143,7 +159,7 @@ public class EnemyController : MonoBehaviour
 
     private void EnemyBossSetStart()
     {
-        int s = Random.Range(0, 4);
+        int s = Random.Range(minBossInt, maxBossInt);
         //名前
         this.enemyName = enemyBossData.dataArray[s].Enemyname;
         //HPMax
@@ -153,7 +169,7 @@ public class EnemyController : MonoBehaviour
         //アタック
         this.enemyAttack = enemyBossData.dataArray[s].Attack;
         //ディフェンス
-        this.enemyDefense = enemyBossData.dataArray[s].Guard;
+        this.enemyGuard = enemyBossData.dataArray[s].Guard;
         //画像
         this.spriteName = enemyBossData.dataArray[s].Image;
         //アタックパターン
@@ -218,13 +234,13 @@ public class EnemyController : MonoBehaviour
         switch (spriteName)
         {
             case "BigSlime":
-                return enemySpriteList[0];
+                return bossSpriteList[0];
             case "StreetNighter":
-                return enemySpriteList[1];
+                return bossSpriteList[1];
             case "EmrepolenterΣ":
-                return enemySpriteList[2];
+                return bossSpriteList[2];
             case "Le Roi du Palais":
-                return enemySpriteList[3];
+                return bossSpriteList[3];
             default:
                 Debug.Log(spriteName);
                 return null;
@@ -234,10 +250,10 @@ public class EnemyController : MonoBehaviour
     //次の攻撃設定
     private void AttackSet()
     {
-        int s = Random.Range(0, 101);
+        int percent = Random.Range(0, 101);
         for (int i = 0; i < attackPatterns; i++)
         {
-            if (s < behaviorPatternrateList[i])
+            if (percent < behaviorPatternrateList[i])
             {
                 switch (attackPatternList[i])
                 {
@@ -249,7 +265,7 @@ public class EnemyController : MonoBehaviour
                     case "DEF":
                         enemyAttackSet = "DEF";
                         attackSetImage.sprite = attackSetSprite[1];
-                        attackSetText.text = enemyDefense.ToString();
+                        attackSetText.text = enemyGuard.ToString();
                         return;
                     default:
                         Debug.Log("エラー");
@@ -267,32 +283,26 @@ public class EnemyController : MonoBehaviour
         this.enemyHp = enemyHp;
         enemyHpUI.value = enemyHp;
         enemyHpText.text = enemyHp.ToString();
-        defenseInt.text = nowDefense.ToString();
+        defenseInt.text = nowGuard.ToString();
 
     }
 
     //ゴールドのドロップ
     private void GoldDrop()
     {
-        int i = Random.Range(5, 16);
+        int i = Random.Range(minGoldDrop, maxGoldDrop);
         battleContollre.GoldGet(i);
     }
-
-    
-    //private int RelicDrop()
-    //{
-    //    return Random.Range(0, 3);
-    //}
 
     private void Attack()
     {
         battleContollre.EnemyAttack(enemyAttack);
     }
 
-    private void Defense()
+    private void Guard()
     {
-        nowDefense += enemyDefense;
-        defenseInt.text = nowDefense.ToString();
+        nowGuard += enemyGuard;
+        defenseInt.text = nowGuard.ToString();
     }
     /*自分用ここまで*/
 
@@ -306,22 +316,29 @@ public class EnemyController : MonoBehaviour
     //UI関係の位置をセット
     public void SetCanvasPosition(float pos)
     {
-        nameCanvas.transform.localPosition = new Vector3(0, 10f, 0);
-        attackSetCanvas.transform.localPosition = new Vector3(0, 15f, 0);
-        hpCanvas.transform.localPosition = new Vector3(0, -10f, 0);
-        defense.transform.localPosition = new Vector3(-0.8f, 0, 0);
+        nameCanvas.transform.localPosition = nameCanvasPosition;
+        attackSetCanvas.transform.localPosition = attackSetCanvasPosition;
+        hpCanvas.transform.localPosition = hpCanvasPosition;
+        gaurd.transform.localPosition = gaurdPosition;
     }
 
     //プレイヤーからの攻撃でHpを減少
     public void HpDecrease(int damage)
     {
+        _renderer.sprite = damageEffectSprites[1];
         //防御してたら防した分だけ減らす
-        if (nowDefense > 0)
+        if (nowGuard > 0)
         {
-            damage -= nowDefense;
-            if (damage < 0)
+            if(nowGuard > damage)
             {
+                nowGuard -= damage;
                 damage = 0;
+                _renderer.sprite = damageEffectSprites[0];
+            }
+            else
+            {
+                damage -= nowGuard;
+                nowGuard = 0;
             }
         }
         //敵のHpを減らす
@@ -353,15 +370,15 @@ public class EnemyController : MonoBehaviour
     //敵の攻撃
     public void BehaviorPattern()
     {
-        nowDefense = 0;
-        defenseInt.text = nowDefense.ToString();
+        nowGuard = 0;
+        defenseInt.text = nowGuard.ToString();
         switch (enemyAttackSet)
         {
             case "ATK":
                 Attack();
                 break;
             case "DEF":
-                Defense();
+                Guard();
                 break;
             default:
                 Debug.Log("エラー");

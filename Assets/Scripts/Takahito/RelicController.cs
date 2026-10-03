@@ -7,17 +7,6 @@ public class RelicController : MonoBehaviour
     private string Effect;
     private int relicInt;
 
-    public void SetRelic(string getName, string getEffect, int relicInt, BattleContollre battleContoller)
-    {
-        this.Name = getName;
-        this.Effect = getEffect;
-        this.relicInt = relicInt;
-        this.battleContoller = battleContoller;
-        //Debug.Log(Effect);
-
-        //EffectSwitch(Effect);
-    }
-
     //マウスを重ねたらカードを上げる
     private void OnMouseEnter()
     {
@@ -30,43 +19,13 @@ public class RelicController : MonoBehaviour
         battleContoller.MenuActive();
     }
 
-    private void EffectSwitch(string effect)
+    public void SetRelic(string getName, string getEffect, int relicInt, BattleContollre battleContoller)
     {
-        switch (effect)
-        {
-            case "HpUp":
-                HpUp();
-                break;
-            case "AttackUp":
-                AttackUp();
-                break;
-            case "CostUp":
-                CostUp();
-                break;
-            case "GuardUp":
-                GuardUp();
-                break;
-
-        }
+        this.Name = getName;
+        this.Effect = getEffect;
+        this.relicInt = relicInt;
+        this.battleContoller = battleContoller;
     }
 
-    private void HpUp()
-    {
-        RunManager.Instance.PlayerHp += relicInt;
-    }
-
-    private void AttackUp()
-    {
-        RunManager.Instance.PlayerAttackReset += relicInt;
-    }
-
-    private void CostUp()
-    {
-        RunManager.Instance.CostReset += relicInt;
-    }
-
-    private void GuardUp()
-    {
-        RunManager.Instance.PlayerGuardReset += relicInt;
-    }
+   
 }
