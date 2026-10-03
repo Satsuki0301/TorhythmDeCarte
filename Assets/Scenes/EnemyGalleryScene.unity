@@ -651,8 +651,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: enemy name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2004,8 +2004,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u78BA\u7387"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
-  m_sharedMaterial: {fileID: -4896367569308994885, guid: dc4d56c5aa5467749bd60340adccb3dd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
