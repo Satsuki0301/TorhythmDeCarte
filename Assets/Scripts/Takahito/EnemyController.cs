@@ -218,13 +218,13 @@ public class EnemyController : MonoBehaviour
         switch (spriteName)
         {
             case "BigSlime":
-                return enemySpriteList[0];
+                return bossSpriteList[0];
             case "StreetNighter":
-                return enemySpriteList[1];
+                return bossSpriteList[1];
             case "Emrepolenterƒ°":
-                return enemySpriteList[2];
+                return bossSpriteList[2];
             case "Le Roi du Palais":
-                return enemySpriteList[3];
+                return bossSpriteList[3];
             default:
                 Debug.Log(spriteName);
                 return null;

@@ -46,6 +46,7 @@ public class TextController : MonoBehaviour
     private string cardMessage = ""; //カードを使ったこと表示するテキスト
     //固定のテキスト
     private string useCardMessage = "カードを使用した"; //カードを使った時に表示するテキストの変数
+    private string costOverMessage = "コストが足りない"; //カードを使った時に表示するテキストの変数
 
     //遅延に関する変数
     private Sequence seq;
@@ -106,6 +107,17 @@ public class TextController : MonoBehaviour
     {
         //カードを使ったことを表示2秒後に空白にする
         cardMessage = useCardMessage;
+        useCardText.text = cardMessage;
+        seq?.Kill();
+        seq = DOTween.Sequence();
+        seq.AppendInterval(interval);
+        seq.AppendCallback(() => MessageTextReset());
+        seq.Play();
+    }
+
+    public void CostOverText()
+    {
+        cardMessage = costOverMessage;
         useCardText.text = cardMessage;
         seq?.Kill();
         seq = DOTween.Sequence();

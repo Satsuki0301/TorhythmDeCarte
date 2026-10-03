@@ -517,24 +517,16 @@ public class BattleContollre : MonoBehaviour
 
     }
 
+    public void CostOverText()
+    {
+        textController.CostOverText();
+    }
+
     //カードタイプの変換を行うモードのflagを返す
     public bool IsChangeCard()
     {
         return changeCardController.IsChangeCard();
     }
-
-    //カードタイプの変換を行うモードのflagをfalseにする
-    public void BackChangeCard()
-    {
-        changeCardController.BackChangeCard();
-    }
-
-    ////手札整理の呼び出し
-    //public void CollArrangeCards()
-    //{
-    //    handController.CallArrangeCards();
-    //}
-
     /*CardControllerが呼び出す関数ここまで*/
 
     /*EnemyControllerが呼び出す関数*/
