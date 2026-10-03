@@ -122,7 +122,7 @@ public class BattleContollre : MonoBehaviour
     void Update()
     {
         //“G‚ª‚¢‚È‚¢‚È‚çI—¹
-        if (Keyboard.current.wKey.wasPressedThisFrame)
+        if (Keyboard.current.slashKey.wasPressedThisFrame)
         {
             for(int i = 0; i < useCardCount; i++)
             {
